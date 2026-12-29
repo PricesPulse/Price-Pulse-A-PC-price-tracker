@@ -471,3 +471,32 @@ input:focus, select:focus {
     justify-content: flex-start;
   }
 }
+.prebuilt-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s;
+}
+
+.prebuilt-toggle:hover {
+  border-color: var(--accent);
+}
+
+.prebuilt-toggle input {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
