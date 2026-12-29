@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:40:19.838798+00:00",
+  "updated_at": "2026-12-29T07:47:59.493591+00:00",
   "deals": [
     {
       "id": "tinhocngoisao-gpu-1078501619",
@@ -13,35 +13,14 @@
       "discount_pct": 0,
       "specs": [
         "23.8\" Monitor",
-        "FHD IPS",
+        "IPS",
         "144Hz",
-        "New"
+        "FHD"
       ],
       "value_score": 8.5,
-      "ai_verdict": "Fantastic budget entry monitor offering a high refresh rate and IPS panel for a very low price.",
+      "ai_verdict": "Great budget high-refresh rate gaming monitor with vibrant colors from the IPS panel.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.24.avs.ip2403s111_19a01881ef0a47358dd5fcfe84822557.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-ips-aivision-ip2403s-23-8-inch-full-hd-144hz-99-srgb-hdmi-vga-den"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1078906663",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "[Cũ] Card màn hình 1070 8G D5 ECard màn hình 2 Fan. BH 3T Star",
-      "price": 2990000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "GTX 1070 8GB",
-        "2 Fan",
-        "Used",
-        "GDDR5"
-      ],
-      "value_score": 7.5,
-      "ai_verdict": "Solid budget performance with 8GB VRAM, making it a decent value for tight budgets.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.1070.8g.ev.2f.cu_46907f68fbbd47fdb8057549e50748a7.png",
-      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-1070-8g-d5-ecard-man-hinh-2-fan-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-gpu-1078906656",
@@ -59,10 +38,31 @@
         "3 Fan",
         "Used"
       ],
-      "value_score": 7.0,
-      "ai_verdict": "Good cooling and performance for the price, though it faces stiff competition from newer budget cards.",
+      "value_score": 7.5,
+      "ai_verdict": "Strong cooling and decent legacy ray tracing capability for the price point.",
       "image": "https://cdn.hstatic.net/products/200000420363/v.2070.8g.gg.ar.x.cu_56744646dfd54fe3b2755ed7185e4d1b.png",
       "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-gigabyte-rtx2070-8g-aorus-xtreme-3-fan-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1078906663",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "[Cũ] Card màn hình 1070 8G D5 ECard màn hình 2 Fan. BH 3T Star",
+      "price": 2990000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "GTX 1070 8GB",
+        "2 Fan",
+        "Used",
+        "1080p Gaming"
+      ],
+      "value_score": 7.2,
+      "ai_verdict": "Offers reasonable budget 1080p performance with 8GB VRAM, though it's an aging architecture.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.1070.8g.ev.2f.cu_46907f68fbbd47fdb8057549e50748a7.png",
+      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-1070-8g-d5-ecard-man-hinh-2-fan-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-gpu-1077954087",
@@ -80,10 +80,115 @@
         "Infinity 2 OC",
         "New"
       ],
-      "value_score": 7.0,
-      "ai_verdict": "Brand new next-gen entry card with fast GDDR7 memory, offering decent contemporary value.",
+      "value_score": 7.2,
+      "ai_verdict": "Good brand new current-generation entry point featuring fast GDDR7 memory for 1080p gamers.",
       "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.pl.infinity2.oc13_3c93024683d348798c3010907e606a2b.png",
       "url": "https://tinhocngoisao.com/products/card-man-hinh-palit-geforce-rtx-5060-infinity-2-oc-8gb-gddr7-ne75060v19p1-gb2051l-3840-cuda-28gbps-hdmi-2-1b-displayport-2-1b"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1078906646",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "[Cũ] Card màn hình Gigabyte Rtx5060 Winforce Oc 8G 2 Fan. BH 3T STAR",
+      "price": 11590000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "RTX 5060 8GB",
+        "Windforce OC",
+        "2 Fan",
+        "Used"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "Decent secondary market option for the latest gen, but lacks compelling value over brand new.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.gg.wf.oc.2f.cu_acdfabdc5e134d61a91dcaac24a415a4.png",
+      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-gigabyte-rtx5060-winforce-oc-8g-2-fan-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1077954093",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "Card màn hình Palit GeForce RTX 5070 Infinity 3 12GB GDDR7 (NE75070019K9-GB2050S) | 6144 CUDA, 28Gbps, HDMI 2.1b, DisplayPort 2.1b",
+      "price": 25790000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "RTX 5070 12GB",
+        "GDDR7",
+        "Infinity 3",
+        "DisplayPort 2.1b"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "Solid upper-midrange next-gen performance with modern display outputs, though standard market pricing applies.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
+      "url": "https://tinhocngoisao.com/products/card-man-hinh-palit-geforce-rtx-5070-infinity-3-12gb-gddr7-ne75070019k9-gb2050s-6144-cuda-28gbps-hdmi-2-1b-displayport-2-1b"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1077780821",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "[Cũ] VGA MSI RTX 5060 Shadow 2X OC 8G 2 FAN. BH 3T Star",
+      "price": 11590000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "RTX 5060 8GB",
+        "MSI Shadow 2X",
+        "Dual Fan",
+        "Used"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "A reliable dual-fan cooling design for current-gen architecture, competitively priced for a used card.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.msi.sd.2f.cu_0fc6f0852d8446f69334d03d3d5cc327.png",
+      "url": "https://tinhocngoisao.com/products/cu-vga-msi-rtx-5060-shadow-2x-oc-8g-2-fan-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1078906645",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "[Cũ] Card màn hình Colorful Igame RTX 5060 Ultra W Duo Oc 8G-V. BH 3T Star",
+      "price": 11990000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "RTX 5060 8GB",
+        "Colorful Ultra W",
+        "Dual Fan",
+        "Used"
+      ],
+      "value_score": 6.8,
+      "ai_verdict": "Stylish white shroud with current-gen performance, though slightly pricey for used condition.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.clf.ut.2f.cu_bad4c38faa3648569630598ce9ddef2e.png",
+      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-colorful-igame-rtx-5060-ultra-w-duo-oc-8g-v-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-gpu-1078414258",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "gpu",
+      "condition": "new",
+      "title": "Card màn hình Gigabyte GeForce RTX 5060 Ti WINDFORCE MAX OC 16G (GV-N506TWF2MAX OC-16GD) | 16GB GDDR7, 4608 CUDA, PCI-E 5.0",
+      "price": 25890000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "RTX 5060 Ti 16GB",
+        "GDDR7",
+        "Windforce Max",
+        "PCI-E 5.0"
+      ],
+      "value_score": 6.8,
+      "ai_verdict": "Generous 16GB VRAM buffer for the tier, but the current pricing is quite steep.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060ti.16g.gg.wf.max.oc1_686f9a5b2d3648c98797ec226b1278c8.png",
+      "url": "https://tinhocngoisao.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-16g-gv-n506twf2max-oc-16gd-16gb-gddr7-4608-cuda-pci-e-5-0"
     },
     {
       "id": "tinhocngoisao-gpu-1078906680",
@@ -102,51 +207,30 @@
         "Used"
       ],
       "value_score": 6.5,
-      "ai_verdict": "An affordable entry-level used card, though 3GB VRAM is quite limited for modern games.",
+      "ai_verdict": "An affordable entry-level used card, though 3GB of VRAM is heavily limiting for modern gaming.",
       "image": "https://cdn.hstatic.net/products/200000420363/v.1060.3g.bt.2f.cu_3dd53ef9558b45b4b2bb99cef57af2e1.png",
       "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-gtx1060-3g-biostar-2-fan-bh-3t"
     },
     {
-      "id": "tinhocngoisao-gpu-1078906646",
+      "id": "tinhocngoisao-gpu-1078331565",
       "region": "VN",
       "store": "TinHocNgoiSao",
       "category": "gpu",
       "condition": "new",
-      "title": "[Cũ] Card màn hình Gigabyte Rtx5060 Winforce Oc 8G 2 Fan. BH 3T STAR",
-      "price": 11590000,
+      "title": "Card màn hình Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF (GV-N5080WF3OCV2-16GD) | 16GB GDDR7, 256-bit, 10752 CUDA, PCIe 5.0",
+      "price": 61990000,
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "RTX 5060 8GB",
-        "Windforce OC",
-        "2 Fan",
-        "Used"
+        "RTX 5080 16GB",
+        "GDDR7",
+        "SFF Design",
+        "PCIe 5.0"
       ],
       "value_score": 6.5,
-      "ai_verdict": "Pre-owned next-gen card offering modern features, but pricing is close to brand new units.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.gg.wf.oc.2f.cu_acdfabdc5e134d61a91dcaac24a415a4.png",
-      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-gigabyte-rtx5060-winforce-oc-8g-2-fan-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1077780821",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "[Cũ] VGA MSI RTX 5060 Shadow 2X OC 8G 2 FAN. BH 3T Star",
-      "price": 11590000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "RTX 5060 8GB",
-        "MSI Shadow 2X",
-        "Dual Fan",
-        "Used"
-      ],
-      "value_score": 6.5,
-      "ai_verdict": "Decent compact card with light use warranty, though buying brand new might be safer.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.msi.sd.2f.cu_0fc6f0852d8446f69334d03d3d5cc327.png",
-      "url": "https://tinhocngoisao.com/products/cu-vga-msi-rtx-5060-shadow-2x-oc-8g-2-fan-bh-3t-star"
+      "ai_verdict": "High-end powerhouse featuring compact SFF compatibility and next-gen GDDR7 memory.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5080.16g.gg.wf.3f.oc.v2_555d90c5f5614396b6f16a64de56a331.png",
+      "url": "https://tinhocngoisao.com/products/card-man-hinh-gigabyte-geforce-rtx-5080-windforce-oc-v2-sff-gv-n5080wf3ocv2-16gd-16gb-gddr7-256-bit-10752-cuda-pcie-5-0"
     },
     {
       "id": "tinhocngoisao-gpu-1078906675",
@@ -165,51 +249,9 @@
         "Used"
       ],
       "value_score": 6.0,
-      "ai_verdict": "Decent for compact builds, but overpriced for a used 3050 6GB model.",
+      "ai_verdict": "Decent for compact builds, but overpriced for a used 6GB entry-level card.",
       "image": "https://cdn.hstatic.net/products/200000420363/v.3050.6g.msi.lp.oc.2f.cu_bbdf9855fc764674a1c25dc95cbc7cad.png",
       "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-msi-geforce-rtx3050-lp-6g-oc-2-fan-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1078906645",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "[Cũ] Card màn hình Colorful Igame RTX 5060 Ultra W Duo Oc 8G-V. BH 3T Star",
-      "price": 11990000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "RTX 5060 8GB",
-        "Colorful Ultra",
-        "Dual Fan",
-        "Used"
-      ],
-      "value_score": 6.0,
-      "ai_verdict": "Stylished white shroud design, but expensive for a used 8GB mid-range card.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.clf.ut.2f.cu_bad4c38faa3648569630598ce9ddef2e.png",
-      "url": "https://tinhocngoisao.com/products/cu-card-man-hinh-colorful-igame-rtx-5060-ultra-w-duo-oc-8g-v-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1077954093",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "Card màn hình Palit GeForce RTX 5070 Infinity 3 12GB GDDR7 (NE75070019K9-GB2050S) | 6144 CUDA, 28Gbps, HDMI 2.1b, DisplayPort 2.1b",
-      "price": 25790000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "RTX 5070 12GB",
-        "GDDR7",
-        "Infinity 3",
-        "DisplayPort 2.1"
-      ],
-      "value_score": 6.0,
-      "ai_verdict": "Strong upper-mid-range performance with modern connectivity, though initial pricing is steep.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
-      "url": "https://tinhocngoisao.com/products/card-man-hinh-palit-geforce-rtx-5070-infinity-3-12gb-gddr7-ne75070019k9-gb2050s-6144-cuda-28gbps-hdmi-2-1b-displayport-2-1b"
     },
     {
       "id": "tinhocngoisao-gpu-1078727877",
@@ -223,56 +265,14 @@
       "discount_pct": 0,
       "specs": [
         "27\" Monitor",
-        "FHD VA",
-        "75Hz",
-        "Used"
+        "FHD",
+        "VA Panel",
+        "75Hz"
       ],
       "value_score": 5.5,
-      "ai_verdict": "Basic office monitor with slow response time, not recommended for gaming.",
+      "ai_verdict": "A basic used office monitor that doesn't offer standout value for gaming.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.27.de.se2722h.cu_6c4b39febd404bbb9b860bdd0a03001e.png",
       "url": "https://tinhocngoisao.com/products/cu-man-hinh-dell-se2722h-27-fhd-va-75hz-8ms-250nits-hdmi-vga-phang-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1078331565",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "Card màn hình Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF (GV-N5080WF3OCV2-16GD) | 16GB GDDR7, 256-bit, 10752 CUDA, PCIe 5.0",
-      "price": 61990000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "RTX 5080 16GB",
-        "GDDR7",
-        "SFF Design",
-        "PCIe 5.0"
-      ],
-      "value_score": 5.5,
-      "ai_verdict": "High-end performance packed into an SFF-friendly footprint, though quite costly.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5080.16g.gg.wf.3f.oc.v2_555d90c5f5614396b6f16a64de56a331.png",
-      "url": "https://tinhocngoisao.com/products/card-man-hinh-gigabyte-geforce-rtx-5080-windforce-oc-v2-sff-gv-n5080wf3ocv2-16gd-16gb-gddr7-256-bit-10752-cuda-pcie-5-0"
-    },
-    {
-      "id": "tinhocngoisao-gpu-1078414258",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "gpu",
-      "condition": "new",
-      "title": "Card màn hình Gigabyte GeForce RTX 5060 Ti WINDFORCE MAX OC 16G (GV-N506TWF2MAX OC-16GD) | 16GB GDDR7, 4608 CUDA, PCI-E 5.0",
-      "price": 25890000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "RTX 5060 Ti 16GB",
-        "GDDR7",
-        "Windforce Max",
-        "PCIe 5.0"
-      ],
-      "value_score": 5.0,
-      "ai_verdict": "Generous 16GB VRAM capacity, but severely overpriced for a 60-tier graphics card.",
-      "image": "https://cdn.hstatic.net/products/200000420363/v.5060ti.16g.gg.wf.max.oc1_686f9a5b2d3648c98797ec226b1278c8.png",
-      "url": "https://tinhocngoisao.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-16g-gv-n506twf2max-oc-16gd-16gb-gddr7-4608-cuda-pci-e-5-0"
     },
     {
       "id": "tinhocngoisao-gpu-1078875659",
@@ -287,11 +287,11 @@
       "specs": [
         "RTX 5090 32GB",
         "GDDR7",
-        "PCIe 5.0",
-        "BTF OC"
+        "BTF OC",
+        "Flagship"
       ],
       "value_score": 4.0,
-      "ai_verdict": "Extreme enthusiast flagship GPU with a price tag to match; purely for ultra-high-end setups.",
+      "ai_verdict": "Extreme enthusiast hardware with a matching ultra-luxury price tag for extreme workloads.",
       "image": "https://cdn.hstatic.net/products/200000420363/v.5090.32g.as.rog.astral.btf.gaming14_9429818a47684667bdfb39699ba2b338.png",
       "url": "https://tinhocngoisao.com/products/card-man-hinh-asus-rog-astral-geforce-rtx-5090-32gb-gddr7-btf-oc-edition-rog-astral-rtx5090-o32g-btf-gaming-21760-cuda-28gbps-pcie-5-0-argb"
     },
@@ -306,36 +306,15 @@
       "original_price": 15100000,
       "discount_pct": 9,
       "specs": [
-        "26.5\" QHD",
+        "26.5\"",
         "OLED",
         "240Hz",
-        "0.03ms"
+        "1440p"
       ],
-      "value_score": 9.1,
-      "ai_verdict": "Exceptional high-end OLED gaming display with stunning contrast and ultra-fast response times.",
+      "value_score": 9.2,
+      "ai_verdict": "Stunning OLED panel with top-tier gaming specs, offering incredible contrast and responsiveness.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.27.lg.2k.27gx704a-b6_c18661df38b84ee696289df7ac1b3e6f.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-2k-lg-ultragear-27gx704a-b-26-5-inch-qhd-oled-240hz-0-03ms-displayhdr-400-true-black"
-    },
-    {
-      "id": "tinhocngoisao-monitor-1075971913",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Màn hình Gaming 2K MSI MPG 275CQRXF | 27 inch, WQHD, Rapid VA, 240Hz, USB-C PD 98W, Chân CTH",
-      "price": 4590000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "27\" WQHD",
-        "Rapid VA",
-        "240Hz",
-        "USB-C 98W"
-      ],
-      "value_score": 8.8,
-      "ai_verdict": "Feature-packed 2K 240Hz gaming monitor with high-power USB-C charging at a very competitive price.",
-      "image": "https://cdn.hstatic.net/products/200000420363/l.27.msi.2k.mpg275cqrxf_b406312312574e56a75790f9ddc59b15.png",
-      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-2k-msi-mpg-275cqrxf-27-inch-wqhd-rapid-va-240hz-usb-c-pd-98w-chan-cth"
     },
     {
       "id": "tinhocngoisao-monitor-1074848202",
@@ -348,15 +327,36 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "24\" FHD",
+        "24\"",
         "IPS",
-        "260Hz OC",
+        "260Hz",
         "0.3ms"
       ],
-      "value_score": 8.6,
-      "ai_verdict": "Blazing-fast 260Hz overclocked refresh rate makes this a top-tier budget choice for competitive FPS gamers.",
+      "value_score": 9.0,
+      "ai_verdict": "Outstanding value for competitive gamers wanting an ultra-fast 260Hz IPS display.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.24.aoc.24g50z2_513da748e5514a3ba6e1232c7b48e5a8.jpg",
       "url": "https://tinhocngoisao.com/products/ma-n-hi-nh-gaming-aoc-24g50z2-24-inch-full-hd-ips-260hz-oc-0-3ms"
+    },
+    {
+      "id": "tinhocngoisao-monitor-1075971913",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Màn hình Gaming 2K MSI MPG 275CQRXF | 27 inch, WQHD, Rapid VA, 240Hz, USB-C PD 98W, Chân CTH",
+      "price": 4590000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "27\"",
+        "1440p",
+        "VA",
+        "240Hz"
+      ],
+      "value_score": 8.9,
+      "ai_verdict": "Feature-packed 2K curved display with 240Hz and high-wattage USB-C power delivery.",
+      "image": "https://cdn.hstatic.net/products/200000420363/l.27.msi.2k.mpg275cqrxf_b406312312574e56a75790f9ddc59b15.png",
+      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-2k-msi-mpg-275cqrxf-27-inch-wqhd-rapid-va-240hz-usb-c-pd-98w-chan-cth"
     },
     {
       "id": "tinhocngoisao-monitor-1069204291",
@@ -369,12 +369,13 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "27\" QHD",
+        "27\"",
+        "1440p",
         "IPS",
         "240Hz"
       ],
-      "value_score": 8.6,
-      "ai_verdict": "High-tier competitive gaming monitor delivering a crisp 1440p resolution combined with a blazing 240Hz refresh rate.",
+      "value_score": 8.9,
+      "ai_verdict": "Top-tier performance-to-price ratio for a high-resolution 2K 240Hz gaming display.",
       "image": "https://cdn.hstatic.net/products/200000420363/download_-_2026-10-27t111649.074_707f47d58e9b4932adcb039c41ac0c78.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-ai-msi-mag-274qf-x24-27-inch-qhd-ips-240hz-0-5-ms"
     },
@@ -389,14 +390,36 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "24\" FHD",
+        "24\"",
+        "IPS",
+        "144Hz",
+        "Full HD"
+      ],
+      "value_score": 8.8,
+      "ai_verdict": "Extremely budget-friendly entry point into high-refresh-rate gaming.",
+      "image": "https://cdn.hstatic.net/products/200000420363/l.24.dh.dhi-lm24-a221y_f2d30a222d1048f2972dcff7f5a0e593.png",
+      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-dahua-dhi-lm24-a221y-24-inch-full-hd-ips-144hz"
+    },
+    {
+      "id": "tinhocngoisao-monitor-1074968028",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Màn hình Gaming 2K VSP Aivision AG2414QS1 | 24 inch, QHD, 144Hz, IPS, 1ms",
+      "price": 2190000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "24\"",
+        "1440p",
         "IPS",
         "144Hz"
       ],
-      "value_score": 8.5,
-      "ai_verdict": "One of the cheapest ways to get a 144Hz IPS gaming experience on a tight budget.",
-      "image": "https://cdn.hstatic.net/products/200000420363/l.24.dh.dhi-lm24-a221y_f2d30a222d1048f2972dcff7f5a0e593.png",
-      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-dahua-dhi-lm24-a221y-24-inch-full-hd-ips-144hz"
+      "value_score": 8.8,
+      "ai_verdict": "Rare and affordable 24-inch 2K high-refresh monitor offering crisp pixel density.",
+      "image": "https://cdn.hstatic.net/products/200000420363/l.24.avs.2k.ag2414qs1_fd4cf2e9d7f047cf98644a280186c2ee.jpg",
+      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-2k-vsp-aivision-ag2414qs1-24-inch-qhd-144hz-ips-1ms"
     },
     {
       "id": "tinhocngoisao-monitor-1075249582",
@@ -409,13 +432,13 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "27\" QHD",
+        "27\"",
+        "1440p",
         "IPS",
-        "180Hz",
-        "1ms MPRT"
+        "180Hz"
       ],
-      "value_score": 8.5,
-      "ai_verdict": "Excellent price-to-performance ratio for a 27-inch 1440p monitor with a fast 180Hz IPS panel.",
+      "value_score": 8.8,
+      "ai_verdict": "Exceptional value for a 2K 180Hz IPS gaming monitor from a reputable brand.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.27.gg.2k.gs27qa10_9feb753202b145d386b89aee51bc6855.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-gigabyte-2k-gs27qa-27-inch-qhd-ips-180hz-1ms-mprt"
     },
@@ -430,12 +453,13 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "27\" FHD",
+        "27\"",
         "IPS",
-        "360Hz"
+        "360Hz",
+        "Full HD"
       ],
-      "value_score": 8.4,
-      "ai_verdict": "Incredible value for esports enthusiasts seeking ultra-high 360Hz refresh rates on a budget.",
+      "value_score": 8.7,
+      "ai_verdict": "Incredible value for esports enthusiasts seeking an ultra-fast 360Hz refresh rate.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng__82__89966abf327240169922b2d8d19511bb_large_a962f017d0444e87b643d2258658e180.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-vsp-ip2736g-den-27-inch-full-hd-ips-360hz-1ms-phang"
     },
@@ -450,57 +474,15 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "27\" QHD",
+        "27\"",
+        "1440p",
         "IPS",
-        "144Hz",
-        "1ms"
+        "144Hz"
       ],
-      "value_score": 8.4,
-      "ai_verdict": "Excellent budget entry into 1440p gaming with a sharp 27-inch IPS panel and 144Hz refresh rate.",
+      "value_score": 8.7,
+      "ai_verdict": "Great budget-friendly entry into 2K gaming and high-resolution productivity.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-04-15t150523.785_copy_31a211c46ee042e4920848e5cd2d86df.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-msi-pro-mp275q-e14-27-inch-2k-qhd-144hz-ips-1ms-hdr-ready"
-    },
-    {
-      "id": "tinhocngoisao-monitor-1073471397",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Màn hình Gaming LG 27G610A-B | 27 inch, QHD 2K, IPS, 200Hz, 1ms, Chân CTH",
-      "price": 4950000,
-      "original_price": 5150000,
-      "discount_pct": 4,
-      "specs": [
-        "27\" QHD 2K",
-        "IPS",
-        "200Hz",
-        "1ms"
-      ],
-      "value_score": 8.3,
-      "ai_verdict": "Fantastic mid-range 1440p gaming monitor combining high resolution with a fast 200Hz refresh rate.",
-      "image": "https://cdn.hstatic.net/products/200000420363/imageye___-_imgi_63_thum-1600x1062_copy_cedd6bbf93f04885ad215ea0d4ea96f1.jpg",
-      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-lg-27g610a-b-27-inch-qhd-2k-ips-200hz-1ms-chan-cth"
-    },
-    {
-      "id": "tinhocngoisao-monitor-1074968028",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Màn hình Gaming 2K VSP Aivision AG2414QS1 | 24 inch, QHD, 144Hz, IPS, 1ms",
-      "price": 2190000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "24\" QHD",
-        "IPS",
-        "144Hz",
-        "1ms"
-      ],
-      "value_score": 8.3,
-      "ai_verdict": "Rare and sharp 24-inch 1440p resolution paired with 144Hz IPS performance for compact desks.",
-      "image": "https://cdn.hstatic.net/products/200000420363/l.24.avs.2k.ag2414qs1_fd4cf2e9d7f047cf98644a280186c2ee.jpg",
-      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-2k-vsp-aivision-ag2414qs1-24-inch-qhd-144hz-ips-1ms"
     },
     {
       "id": "tinhocngoisao-monitor-1069204040",
@@ -513,13 +495,13 @@
       "original_price": 2900000,
       "discount_pct": 6,
       "specs": [
-        "25\" FHD",
+        "25\"",
         "IPS",
         "200Hz",
         "0.3ms"
       ],
-      "value_score": 8.2,
-      "ai_verdict": "An impressive 200Hz gaming choice with very fast response times at an attractive price point.",
+      "value_score": 8.6,
+      "ai_verdict": "Excellent price-to-performance ratio for a fast 200Hz gaming monitor.",
       "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_b88e35f2800c4194868dcce3944a6306_large_d08055c8da9944ff99944076943bff0a.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-asus-tuf-vg259q5a-25-inch-full-hd-ips-200hz-0-3ms"
     },
@@ -534,36 +516,15 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "24\" FHD",
+        "24\"",
         "IPS",
-        "175Hz OC",
+        "175Hz",
         "1ms"
       ],
-      "value_score": 8.2,
-      "ai_verdict": "Reliable brand-name budget gaming monitor from Gigabyte with a boosted 175Hz refresh rate.",
+      "value_score": 8.6,
+      "ai_verdict": "Great branded budget gaming monitor from Gigabyte with up to 175Hz overclock.",
       "image": "https://cdn.hstatic.net/products/200000420363/gs24f14a_gaming_monitor_01_copy_f0215b47daa34830be0e29577f0f4696.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-gigabyte-gs24f14a-24-inch-full-hd-ips-144hz-oc-175hz-1ms"
-    },
-    {
-      "id": "tinhocngoisao-monitor-1075661092",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Màn hình Văn phòng VSP IP2407S | 24 inch, Full HD, IPS, 144Hz, 1ms, Đen",
-      "price": 1690000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "24\" FHD",
-        "IPS",
-        "144Hz",
-        "1ms"
-      ],
-      "value_score": 8.1,
-      "ai_verdict": "Solid entry-level gaming monitor with dependable IPS colors and a smooth 144Hz refresh rate.",
-      "image": "https://cdn.hstatic.net/products/200000420363/l.24.vsp.ip2407s.144hz15_58a9ac4252b44a2d8da256c293c3950d.png",
-      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-vsp-ip2407s-24-inch-full-hd-ips-144hz-1ms-den"
     },
     {
       "id": "tinhocngoisao-monitor-1074968034",
@@ -576,15 +537,36 @@
       "original_price": 3100000,
       "discount_pct": 10,
       "specs": [
-        "25\" FHD",
+        "25\"",
         "IPS",
         "200Hz",
-        "1ms"
+        "Full HD"
       ],
-      "value_score": 8.0,
-      "ai_verdict": "Great value high-refresh-rate gaming monitor offering 200Hz performance for under 3 million VND.",
+      "value_score": 8.5,
+      "ai_verdict": "Impressive 200Hz refresh rate at a very affordable price point for competitive gamers.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.25.lg.25g523-b_copy_05f1779d50c442e0a4278434dad9b59a.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-lg-ultragear-25g523b-b-25-inch-full-hd-ips-200hz-1ms-gtg"
+    },
+    {
+      "id": "tinhocngoisao-monitor-1075661092",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Màn hình Văn phòng VSP IP2407S | 24 inch, Full HD, IPS, 144Hz, 1ms, Đen",
+      "price": 1690000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "24\"",
+        "IPS",
+        "144Hz",
+        "1ms"
+      ],
+      "value_score": 8.5,
+      "ai_verdict": "Solid budget pick for casual gamers needing a responsive 144Hz IPS panel.",
+      "image": "https://cdn.hstatic.net/products/200000420363/l.24.vsp.ip2407s.144hz15_58a9ac4252b44a2d8da256c293c3950d.png",
+      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-vsp-ip2407s-24-inch-full-hd-ips-144hz-1ms-den"
     },
     {
       "id": "tinhocngoisao-monitor-1074373485",
@@ -597,35 +579,15 @@
       "original_price": 5190000,
       "discount_pct": 2,
       "specs": [
-        "24\" FHD",
+        "24\"",
         "IPS",
         "144Hz",
         "USB-C 96W"
       ],
-      "value_score": 8.0,
-      "ai_verdict": "Excellent feature set for professionals with 144Hz smoothness and 96W Power Delivery via USB-C.",
+      "value_score": 8.4,
+      "ai_verdict": "Feature-packed creator monitor with high refresh rate and powerful 96W USB-C PD.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-05-04t135644.355_a09b3d900f6741eb91973a86e0a53a73.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-do-hoa-asus-proart-pa249cgv-24-inch-ips-144hz-delta-e-2-usb-c-96w"
-    },
-    {
-      "id": "tinhocngoisao-monitor-1072860216",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Màn hình văn phòng VSP IP2408SG | 24 inch, FHD, 120Hz, IPS",
-      "price": 1650000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "24\" FHD",
-        "IPS",
-        "120Hz"
-      ],
-      "value_score": 8.0,
-      "ai_verdict": "Affordable daily driver offering smooth 120Hz motion on a reliable IPS panel.",
-      "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-02-02t084446.910_bf411f67fe534e1d9b47764d2601f9a8.jpg",
-      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-vsp-ip2408sg-24-inch-fhd-120hz-ips"
     },
     {
       "id": "tinhocngoisao-monitor-1069314715",
@@ -638,35 +600,57 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "24\" FHD",
+        "24\"",
         "IPS",
-        "144Hz"
+        "144Hz",
+        "Full HD"
       ],
-      "value_score": 8.0,
-      "ai_verdict": "Great value compact 144Hz IPS monitor from AOC for entry-level gaming setups.",
+      "value_score": 8.4,
+      "ai_verdict": "Compact and cheap 144Hz IPS panel suitable for budget gaming builds.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-01-27t142609.981_092dd2d836c94c249cf731667f17c530.jpg",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-aoc-monitor-24b36x-23-8-inch-full-hd-ips-144hz-16-7m-1ms"
     },
     {
-      "id": "tinhocngoisao-monitor-1075784943",
+      "id": "tinhocngoisao-monitor-1073471397",
       "region": "VN",
       "store": "TinHocNgoiSao",
       "category": "monitor",
       "condition": "new",
-      "title": "Màn hình Văn phòng Asus VY249HG2 | 24 inch, Full HD, IPS, 144Hz, 1ms MPRT",
-      "price": 2050000,
+      "title": "Màn hình Gaming LG 27G610A-B | 27 inch, QHD 2K, IPS, 200Hz, 1ms, Chân CTH",
+      "price": 4950000,
+      "original_price": 5150000,
+      "discount_pct": 4,
+      "specs": [
+        "27\"",
+        "1440p",
+        "IPS",
+        "200Hz"
+      ],
+      "value_score": 8.3,
+      "ai_verdict": "Well-balanced 2K gaming monitor with a fluid 200Hz refresh rate.",
+      "image": "https://cdn.hstatic.net/products/200000420363/imageye___-_imgi_63_thum-1600x1062_copy_cedd6bbf93f04885ad215ea0d4ea96f1.jpg",
+      "url": "https://tinhocngoisao.com/products/man-hinh-gaming-lg-27g610a-b-27-inch-qhd-2k-ips-200hz-1ms-chan-cth"
+    },
+    {
+      "id": "tinhocngoisao-monitor-1071271984",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Màn hình Văn phòng MSI PRO MP243L E14 | 24 inch, FHD, 144Hz, IPS",
+      "price": 1990000,
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "24\" FHD",
+        "24\"",
         "IPS",
         "144Hz",
-        "1ms MPRT"
+        "Full HD"
       ],
-      "value_score": 7.9,
-      "ai_verdict": "Solid everyday gaming and office monitor backed by ASUS build quality.",
-      "image": "https://cdn.hstatic.net/products/200000420363/l.24.as.vy249hg2_fa3a1e6c957b4dc681a3ed7a2d9ec948.png",
-      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-asus-vy249hg2-24-inch-full-hd-ips-144hz-1ms-mprt"
+      "value_score": 8.3,
+      "ai_verdict": "Reliable MSI office monitor with a comfortable 144Hz refresh rate.",
+      "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-01-26t101816.580_b8d6263d6c164cabb736d322cf9e26d8.jpg",
+      "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-msi-pro-mp243l-e14-24-inch-fhd-ips-144hz-hdmi-vga"
     },
     {
       "id": "tinhocngoisao-monitor-1075961845",
@@ -679,15 +663,36 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "32\" FHD",
+        "32\"",
         "VA",
         "250Hz",
-        "1500R Curved"
+        "Curved"
       ],
-      "value_score": 7.9,
-      "ai_verdict": "Massive 32-inch curved display with an ultra-fast 250Hz refresh rate, though limited to 1080p resolution.",
+      "value_score": 8.3,
+      "ai_verdict": "Massive immersive curved screen with high refresh rate, though limited to 1080p resolution.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.32.msi.g32c4x.250hz_88210f1290e54c4ca91e26b6738f3179.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-gaming-msi-g32c4x-32-inch-fhd-va-250hz-1ms-cong-1500r"
+    },
+    {
+      "id": "tinhocngoisao-monitor-1073478990",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Màn hình MSI PRO MP251 E14L | 24.5 inch, Full HD, 144Hz, IPS, HDMI, VGA",
+      "price": 2090000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "24.5\"",
+        "IPS",
+        "144Hz",
+        "Full HD"
+      ],
+      "value_score": 8.3,
+      "ai_verdict": "Good alternative sizing with a standard 144Hz IPS gaming performance.",
+      "image": "https://cdn.hstatic.net/products/200000420363/product_17657644622d63ab177eb87d_copy_0900648356a2418a8207f2fe69f25211.jpg",
+      "url": "https://tinhocngoisao.com/products/man-hinh-msi-pro-mp251-e14l-24-5-inch-full-hd-144hz-ips-hdmi-vga"
     },
     {
       "id": "tinhocngoisao-monitor-1077345087",
@@ -700,36 +705,15 @@
       "original_price": 2390000,
       "discount_pct": 10,
       "specs": [
-        "23.8\" FHD",
+        "23.8\"",
         "IPS",
         "144Hz",
-        "1ms"
+        "Full HD"
       ],
-      "value_score": 7.8,
-      "ai_verdict": "Solid entry-level gaming monitor with a sharp 24-inch 1080p display and smooth 144Hz refresh rate.",
+      "value_score": 8.2,
+      "ai_verdict": "Great entry-level gaming and office option with a smooth 144Hz IPS panel.",
       "image": "https://cdn.hstatic.net/products/200000420363/l.24.lg.24u411b-b_fec01128408d48c8afe350b441e4a916.png",
       "url": "https://tinhocngoisao.com/products/man-hinh-van-phong-lg-24u411b-b-23-8-inch-full-hd-hdr10-ips-144hz-1ms-den"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1065128680",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU AMD Ryzen 5 7500F Tray - Nobox | AM5, 6 nhân/12 luồng, Max 5.0 GHz",
-      "price": 3350000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "Ryzen 5 7500F",
-        "Tray",
-        "AM5",
-        "No Box"
-      ],
-      "value_score": 9.3,
-      "ai_verdict": "An absolute standout value for entering the AM5 platform with strong gaming performance.",
-      "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-02-11t152338.503_8eedecc6d25f402c92a477d171bcf211.png",
-      "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-7500f-1"
     },
     {
       "id": "tinhocngoisao-cpu-1067894247",
@@ -742,13 +726,13 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "i5 12400F Tray",
-        "6C/12T",
-        "4.4 GHz",
-        "LGA 1700"
+        "i5-12400F",
+        "LGA 1700",
+        "Tray",
+        "6C/12T"
       ],
       "value_score": 9.2,
-      "ai_verdict": "Standout value for a budget 6-core processor if you already have a cooler.",
+      "ai_verdict": "Exceptional value for a 6-core gaming CPU in tray condition.",
       "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__7__93ebeb760f42437abd62b333a131361f.jpg",
       "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-12400f-tr"
     },
@@ -764,14 +748,35 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 7 7800X3D",
-        "Tray",
         "AM5",
-        "Top Gaming"
+        "Tray",
+        "Top Gaming CPU"
       ],
       "value_score": 9.1,
-      "ai_verdict": "The ultimate gaming CPU currently available, offered here at a very attractive price.",
+      "ai_verdict": "The absolute king of gaming performance at a competitive tray price.",
       "image": "https://cdn.hstatic.net/products/200000420363/cpu-amd-ryzen-7-7800x3d-tray-new_6f7f79ba738642529f16c67813b080d3.jpg",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-7-7800x3d-tray-new"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1065128680",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU AMD Ryzen 5 7500F Tray - Nobox | AM5, 6 nhân/12 luồng, Max 5.0 GHz",
+      "price": 3350000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "Ryzen 5 7500F",
+        "AM5",
+        "Tray NoBox",
+        "6C/12T"
+      ],
+      "value_score": 9.0,
+      "ai_verdict": "Stellar value for an entry-level AM5 gaming CPU.",
+      "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-02-11t152338.503_8eedecc6d25f402c92a477d171bcf211.png",
+      "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-7500f-1"
     },
     {
       "id": "tinhocngoisao-cpu-1040779286",
@@ -785,12 +790,12 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 5 5500",
+        "AM4",
         "6C/12T",
-        "4.2 GHz",
-        "AM4"
+        "4.2 GHz"
       ],
       "value_score": 8.8,
-      "ai_verdict": "An exceptional budget choice for building a capable entry-level AM4 gaming PC.",
+      "ai_verdict": "Outstanding value for a budget 6-core processor on AM4.",
       "image": "https://cdn.hstatic.net/products/200000420363/r5-gen-5_f301d9ce73554b68b20b982_af086b7dfe174c41b79149d0ae6f9d31.png",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-5500-up-to-4-2ghz-6-cores-12-threads-box-chinh-hang"
     },
@@ -806,12 +811,12 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 7 5700X",
-        "8C/16T",
-        "4.6 GHz",
-        "AM4"
+        "AM4",
+        "Tray NoBox",
+        "8C/16T"
       ],
-      "value_score": 8.7,
-      "ai_verdict": "Outstanding value for an 8-core AM4 drop-in upgrade for content creators and gamers.",
+      "value_score": 8.8,
+      "ai_verdict": "Fantastic value for upgrading AM4 systems with heavy multi-core needs.",
       "image": "https://cdn.hstatic.net/products/200000420363/cp071-4_b9eb51b5fe964c63b3bb643744ce0958_1024x1024_57f3596afa7646f3b3495315a241829c.jpg",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-7-5700x-chinh-hang-no-box-100-000000926"
     },
@@ -826,15 +831,36 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "i5 14400F Tray",
-        "10C/16T",
-        "4.7 GHz",
-        "LGA 1700"
+        "i5-14400F",
+        "LGA 1700",
+        "Tray",
+        "10C/16T"
       ],
-      "value_score": 8.6,
-      "ai_verdict": "Excellent value for a modern 10-core chip handling both gaming and multitasking well.",
+      "value_score": 8.7,
+      "ai_verdict": "Excellent value for a 10-core mid-range gaming processor.",
       "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__2__5c51e94e87644f0bb30b85dffc7b7328.png",
       "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-14400f-tr"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1067913616",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i5 14600K Tray | LGA 1700, 14 nhân/20 luồng, Max 5.3 GHz",
+      "price": 5190000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i5-14600K",
+        "LGA 1700",
+        "Tray",
+        "14C/20T"
+      ],
+      "value_score": 8.6,
+      "ai_verdict": "Excellent performance value for an unlocked 14th gen mid-ranger.",
+      "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__1__64f6a109aacc416a84d6ab3aec5180cb.png",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-14600k-tr"
     },
     {
       "id": "tinhocngoisao-cpu-1046518461",
@@ -848,56 +874,14 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 5 7600",
+        "AM5",
         "6C/12T",
-        "5.1 GHz",
-        "AM5"
+        "5.1 GHz"
       ],
       "value_score": 8.5,
-      "ai_verdict": "Fantastic entry point into the future-proof AM5 platform with strong gaming capability.",
+      "ai_verdict": "Fantastic entry point into the future-proof AM5 platform.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-02-11t165247.221_1a2ded5608d94746bf92e506e0e3c7fd.png",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-7600-box-chinh-hang"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1053102353",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i3 12100F | LGA 1700, 4 nhân/8 luồng, Max 4.3 GHz",
-      "price": 2690000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i3 12100F",
-        "4C/8T",
-        "4.3 GHz",
-        "LGA 1700"
-      ],
-      "value_score": 8.5,
-      "ai_verdict": "A legendary ultra-budget gaming chip that punches well above its price class.",
-      "image": "https://product.hstatic.net/200000420363/product/tai_xuong_52d67a3fdbfe4c92a80f7e1e2070a911.jpg",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-12100f-lga1700-turbo-4-30-ghz-4c-8t-12mb-box-chinh-hang"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1067913616",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i5 14600K Tray | LGA 1700, 14 nhân/20 luồng, Max 5.3 GHz",
-      "price": 5190000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i5 14600K Tray",
-        "14C/20T",
-        "5.3 GHz",
-        "LGA 1700"
-      ],
-      "value_score": 8.4,
-      "ai_verdict": "Great performance-per-dollar for gamers seeking high refresh rates and productivity headroom.",
-      "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__1__64f6a109aacc416a84d6ab3aec5180cb.png",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-14600k-tr"
     },
     {
       "id": "tinhocngoisao-cpu-1050866676",
@@ -910,15 +894,36 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "i5 14600KF",
+        "i5-14600KF",
+        "LGA 1700",
         "14C/20T",
-        "5.3 GHz",
-        "LGA 1700"
+        "5.3 GHz"
       ],
-      "value_score": 8.3,
-      "ai_verdict": "Strong gaming and multitasking performance for mid-to-high tier setups.",
+      "value_score": 8.4,
+      "ai_verdict": "High performance-per-dollar ratio for high-FPS gaming setups.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-02-11t134000.017_47c358536f0f4994a88bba759d8c2086.png",
       "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-14600kf-chinh-hang-up-to-5-3ghz-14-cores-20-threads"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1068138878",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i3 12100 Tray | LGA 1700, 4 nhân/8 luồng, Max 4.3 GHz",
+      "price": 2690000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i3-12100",
+        "LGA 1700",
+        "Tray",
+        "4C/8T"
+      ],
+      "value_score": 8.3,
+      "ai_verdict": "Great budget tray option for basic office or casual PCs.",
+      "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__4__27d1bd87e06640c9bacbe6ab621a8c1a.jpg",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-12100-tr"
     },
     {
       "id": "tinhocngoisao-cpu-1036949464",
@@ -932,14 +937,56 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 5 5600X",
+        "AM4",
         "6C/12T",
-        "4.6 GHz",
-        "AM4"
+        "4.6 GHz"
       ],
       "value_score": 8.2,
-      "ai_verdict": "Excellent value for AM4 gaming upgrades with strong multi-threaded performance.",
+      "ai_verdict": "Excellent gaming performance for AM4 platform upgraders.",
       "image": "https://cdn.hstatic.net/products/200000420363/r5-gen-5_027c969098d941bbb045c81_7a054baea0924a0eaa92a21cdefac2c4.png",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-5600x-3-7ghz-up-to-4-6ghz-am4-6-cores-12-threads"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1053102353",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i3 12100F | LGA 1700, 4 nhân/8 luồng, Max 4.3 GHz",
+      "price": 2690000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i3-12100F",
+        "LGA 1700",
+        "4C/8T",
+        "4.3 GHz"
+      ],
+      "value_score": 8.2,
+      "ai_verdict": "Superb budget pick for entry-level discrete GPU gaming rigs.",
+      "image": "https://product.hstatic.net/200000420363/product/tai_xuong_52d67a3fdbfe4c92a80f7e1e2070a911.jpg",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-12100f-lga1700-turbo-4-30-ghz-4c-8t-12mb-box-chinh-hang"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1068229356",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i3 14100 Tray | LGA 1700, 4 nhân/8 luồng, Max 4.7 GHz",
+      "price": 2790000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i3-14100",
+        "LGA 1700",
+        "Tray",
+        "4C/8T"
+      ],
+      "value_score": 8.1,
+      "ai_verdict": "Great budget choice for an entry-level modern build in tray format.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_37fee2657d0e488386747146ab20c6c5_large_129de3cba0fb4a439a2add7ca237ce2e.png",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-14100-tr"
     },
     {
       "id": "tinhocngoisao-cpu-1073804367",
@@ -952,15 +999,78 @@
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "Ultra 7 265KF",
+        "Core Ultra 7 265KF",
+        "LGA 1851",
         "Tray",
-        "20C/20T",
-        "LGA 1851"
+        "20C/20T"
       ],
-      "value_score": 8.0,
-      "ai_verdict": "Great discount for Intel's newest architecture via tray packaging.",
+      "value_score": 8.1,
+      "ai_verdict": "Competitive tray pricing for Intel's newest architecture.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng__8__4fa1e887746d4139b4dfb3a7a3c74744.png",
       "url": "https://tinhocngoisao.com/products/cpu-intel-core-ultra-7-265kf-tray-chinh-hang-no-box-lga-1851-20-nhan-20-luong-max-5-5ghz"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1038110471",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i5 12400F | LGA 1700, 6 nhân/12 luồng, Max 4.4 GHz",
+      "price": 3550000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i5-12400F",
+        "LGA 1700",
+        "6C/12T",
+        "4.4 GHz"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Great value for a budget gaming PC without integrated graphics.",
+      "image": "https://cdn.hstatic.net/products/200000420363/i5-12th_ef60688e685f4affa651f320_95172b46b0e74a3397888cf57ca4ad1e.jpg",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-12400f-box-chinh-hang-2-50-up-to-4-40ghz"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1051827862",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core i7 14700F | LGA 1700, 20 nhân/28 luồng, Max 5.4 GHz",
+      "price": 8490000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "i7-14700F",
+        "LGA 1700",
+        "20C/28T",
+        "5.4 GHz"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Great high-end choice for heavy workloads without integrated graphics overhead.",
+      "image": "https://cdn.hstatic.net/products/200000420363/chatgpt_image_09_51_58_9_thg_1__2026_86b262c4dba44c529c8d3d0b001edde9.png",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i7-14700f-box-chinh-hang-5-4-ghz-20-cores-28-threads-lga1700"
+    },
+    {
+      "id": "tinhocngoisao-cpu-1057862318",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "cpu",
+      "condition": "new",
+      "title": "CPU Intel Core Ultra 7 265KF | LGA 1851, 20 nhân/20 luồng, Max 5.5 GHz",
+      "price": 7490000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "Core Ultra 7 265KF",
+        "LGA 1851",
+        "20C/20T",
+        "5.5 GHz"
+      ],
+      "value_score": 7.9,
+      "ai_verdict": "High-end next-gen processor offering immense multi-core power.",
+      "image": "https://cdn.hstatic.net/products/200000420363/tinhocngoisao.com1__23__58fb4f39_d8d99f9b7eb5406ab8dd6cb1607afb8e.jpg",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-ultra-7-265kf-up-to-5-5ghz-20-cores-20-threads-30mb-box-chinh-hang"
     },
     {
       "id": "tinhocngoisao-cpu-1036949461",
@@ -974,77 +1084,35 @@
       "discount_pct": 0,
       "specs": [
         "Ryzen 5 5600G",
+        "AM4",
         "6C/12T",
-        "Radeon",
-        "AM4"
+        "Radeon Graphics"
       ],
       "value_score": 7.8,
-      "ai_verdict": "Reliable APU choice for users wanting decent integrated graphics without a discrete GPU.",
+      "ai_verdict": "Reliable APU choice for budget builds needing decent integrated graphics.",
       "image": "https://cdn.hstatic.net/products/200000420363/r5-gen-5_f301d9ce73554b68b20b982_17636c1494bd4e2da4adea11fa38643e.png",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-5600g-3-9ghz-up-to-4-4ghz-am4-6-cores-12-threads-box-chinh-hang"
     },
     {
-      "id": "tinhocngoisao-cpu-1057862318",
+      "id": "tinhocngoisao-cpu-1051827786",
       "region": "VN",
       "store": "TinHocNgoiSao",
       "category": "cpu",
       "condition": "new",
-      "title": "CPU Intel Core Ultra 7 265KF | LGA 1851, 20 nhân/20 luồng, Max 5.5 GHz",
-      "price": 7490000,
+      "title": "CPU Intel Core i7 14700 | LGA 1700, 20 nhân/28 luồng, Max 5.4 GHz",
+      "price": 9290000,
       "original_price": 0,
       "discount_pct": 0,
       "specs": [
-        "Ultra 7 265KF",
-        "20C/20T",
-        "5.5 GHz",
-        "LGA 1851"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "High-end core count for the latest Intel platform, though motherboard costs remain high.",
-      "image": "https://cdn.hstatic.net/products/200000420363/tinhocngoisao.com1__23__58fb4f39_d8d99f9b7eb5406ab8dd6cb1607afb8e.jpg",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-ultra-7-265kf-up-to-5-5ghz-20-cores-20-threads-30mb-box-chinh-hang"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1051827862",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i7 14700F | LGA 1700, 20 nhân/28 luồng, Max 5.4 GHz",
-      "price": 8490000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i7 14700F",
+        "i7-14700",
+        "LGA 1700",
         "20C/28T",
-        "5.4 GHz",
-        "LGA 1700"
+        "5.4 GHz"
       ],
       "value_score": 7.8,
-      "ai_verdict": "Great high-end choice for productivity without needing overclocking support.",
-      "image": "https://cdn.hstatic.net/products/200000420363/chatgpt_image_09_51_58_9_thg_1__2026_86b262c4dba44c529c8d3d0b001edde9.png",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i7-14700f-box-chinh-hang-5-4-ghz-20-cores-28-threads-lga1700"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1068229356",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i3 14100 Tray | LGA 1700, 4 nhân/8 luồng, Max 4.7 GHz",
-      "price": 2790000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i3 14100 Tray",
-        "4C/8T",
-        "4.7 GHz",
-        "LGA 1700"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "Solid baseline performance for everyday office PCs on a budget.",
-      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_37fee2657d0e488386747146ab20c6c5_large_129de3cba0fb4a439a2add7ca237ce2e.png",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-14100-tr"
+      "ai_verdict": "Powerful high-end CPU for demanding productivity and gaming.",
+      "image": "https://cdn.hstatic.net/products/200000420363/i7.14700.b.ch1_91c2b60f01e2487e80bcce91747c464f.jpg",
+      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i7-14700-box-chinh-hang-5-4-ghz-20-cores-28-threads-lga1700"
     },
     {
       "id": "tinhocngoisao-cpu-1072731057",
@@ -1060,123 +1128,12 @@
         "Ryzen 5 7500X3D",
         "AM5",
         "No Box",
-        "Gaming"
+        "6C/12T"
       ],
       "value_score": 7.8,
-      "ai_verdict": "Interesting niche AM5 chip, though the 7500F or 7800X3D often make more sense depending on budget.",
+      "ai_verdict": "Interesting mid-tier X3D option for budget AM5 gaming builds.",
       "image": "https://cdn.hstatic.net/products/200000420363/t_i_xu_ng_-_2026-01-22t084218.939_02abacd55f114e20adafc9177176845f.jpg",
       "url": "https://tinhocngoisao.com/products/cpu-amd-ryzen-5-7500x3d-am5-6-nhan-12-luong-max-4-5-ghz-no-box-100-000001904"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1068138878",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i3 12100 Tray | LGA 1700, 4 nhân/8 luồng, Max 4.3 GHz",
-      "price": 2690000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i3 12100 Tray",
-        "4C/8T",
-        "4.3 GHz",
-        "LGA 1700"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "Solid budget choice with integrated graphics for basic office builds.",
-      "image": "https://product.hstatic.net/200000420363/product/tinhocngoisao.com1__4__27d1bd87e06640c9bacbe6ab621a8c1a.jpg",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i3-12100-tr"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1075978711",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i5 14400 Tray Chính Hãng (No Box, Không kèm Fan) | LGA1700, 10 nhân/16 luồng, Cache 20MB, Max Turbo 4.7GHz",
-      "price": 4290000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i5 14400 Tray",
-        "10C/16T",
-        "No Fan",
-        "LGA 1700"
-      ],
-      "value_score": 7.6,
-      "ai_verdict": "Decent core hybrid architecture for mixed productivity and gaming loads.",
-      "image": "https://cdn.hstatic.net/products/200000420363/i5.14400.tr.ch_1ff50b5130464f5280bd4df19ce194f6.png",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i5-14400-tray-chinh-hang-no-box-khong-kem-fan-lga1700-10-nhan-16-luong-cache-20mb-max-turbo-4-7ghz"
-    },
-    {
-      "id": "tinhocngoisao-cpu-1050822592",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "cpu",
-      "condition": "new",
-      "title": "CPU Intel Core i7 14700KF | LGA 1700, 20 nhân/28 luồng, Max 5.6 GHz",
-      "price": 10290000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [
-        "i7 14700KF",
-        "20C/28T",
-        "5.6 GHz",
-        "LGA 1700"
-      ],
-      "value_score": 7.6,
-      "ai_verdict": "Powerful overclockable option for high-end gaming and heavy productivity rigs.",
-      "image": "https://cdn.hstatic.net/products/200000420363/n22417_png_918003a24b06431e848c3_d6ed1157e8b343f9b9b595de77d9a051.jpg",
-      "url": "https://tinhocngoisao.com/products/cpu-intel-core-i7-14700kf-chinh-hang-up-to-5-6ghz-20-cores-28-threads"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078906693",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Mainboard MSI PRO H610M Bomber DDR4. BH 3T Star",
-      "price": 1090000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.h610m.bb.d4.cu_a5dea1298fcc454d8450b65627d1d43b.png",
-      "url": "https://tinhocngoisao.com/products/cu-mainboard-msi-pro-h610m-bomber-ddr4-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078906667",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Ổ cứng SSD Samsung 1T 980 NVMe Gen3 M2. BH 3T Star",
-      "price": 2690000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/ss.1t.ss.980.m2.cu_5e176502d8df4c95a037bfda16a4549e.jpg",
-      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-samsung-1t-980-nvme-gen3-m2-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078906660",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Ổ cứng SSD 480 Kingston. BH 3T Star",
-      "price": 1090000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/ss.480.kt.cu_e0ff7fde191f4cb1b1377899927c0133.png",
-      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-480-kingston-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-memory-1078906657",
@@ -1188,59 +1145,16 @@
       "price": 3290000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "1TB SSD",
+        "990 Pro",
+        "PCIe Gen4 NVMe",
+        "Used"
+      ],
+      "value_score": 7.5,
+      "ai_verdict": "Top-tier performance from a flagship drive, though it's used with a short warranty.",
       "image": "https://cdn.hstatic.net/products/200000420363/ss.1t.ss.990.pro.m2.cu_f3f9be1408124cf0bfcd1935b84cfdfb.png",
       "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-samsung-1t-990-pro-nvme-m2-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078906649",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Ổ cứng SSD 256G Colorful SL500. BH 3T Star",
-      "price": 550000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/ss.256.clf.sl500.cu_8d0fce54e09346249f9d743e73ab9157.png",
-      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-256g-colorful-sl500-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078727884",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Ổ cứng SSD Enterprise Samsung PM983 1.92TB NGSFF 22110 PCIe 3.0×4 (chuyên dùng cho máy chủ). BH 3T Star",
-      "price": 7890000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/ss.1920g.ss.pm983.cu_7a4eb6c742f542e2983dd22e951ee3d9.jpg",
-      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-enterprise-samsung-pm983-1-92tb-ngsff-22110-pcie-3-0-4-chuyen-dung-cho-may-chu-bh-3t-star"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078727878",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "[Cũ] Ổ cứng SSD Enterprise Samsung PM983 960G NGSFF 22110 PCIe 3.0×4 (chuyên dùng cho máy chủ). BH 3T Star",
-      "price": 3490000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/ss.960g.ss.pm983.cu6_1466ca7184014474b5345b592f7a1458.jpg",
-      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-enterprise-samsung-pm983-960g-ngsff-22110-pcie-3-0-4-chuyen-dung-cho-may-chu-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-memory-1078533179",
@@ -1252,9 +1166,14 @@
       "price": 6399000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "Z890-P WIFI6E",
+        "LGA 1851",
+        "4x DDR5",
+        "ATX"
+      ],
+      "value_score": 7.5,
+      "ai_verdict": "Feature-packed high-end motherboard for next-gen Intel processors.",
       "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
       "url": "https://tinhocngoisao.com/products/mainboard-msi-pro-z890-p-wifi6e-intel-z890-lga-1851-4-khe-ddr5-wi-fi-6e-5gbps-lan-atx"
     },
@@ -1268,11 +1187,58 @@
       "price": 4690000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "B860M Gaming Plus",
+        "LGA 1851",
+        "DDR5",
+        "mATX"
+      ],
+      "value_score": 7.5,
+      "ai_verdict": "A solid mid-range option for building a modern LGA 1851 system.",
       "image": "https://cdn.hstatic.net/products/200000420363/m.msi.b860m.gm.pl.wf6e_894988c531ab456b97aa2aaa2817d276.png",
       "url": "https://tinhocngoisao.com/products/mainboard-msi-b860m-gaming-plus-wifi6e-lga-1851-4-khe-ddr5-matx"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078906693",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Mainboard MSI PRO H610M Bomber DDR4. BH 3T Star",
+      "price": 1090000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "H610M Bomber",
+        "DDR4",
+        "LGA 1700",
+        "Used"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "An affordable used entry-level motherboard for budget Intel builds.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.h610m.bb.d4.cu_a5dea1298fcc454d8450b65627d1d43b.png",
+      "url": "https://tinhocngoisao.com/products/cu-mainboard-msi-pro-h610m-bomber-ddr4-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078727884",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Ổ cứng SSD Enterprise Samsung PM983 1.92TB NGSFF 22110 PCIe 3.0×4 (chuyên dùng cho máy chủ). BH 3T Star",
+      "price": 7890000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "1.92TB Enterprise",
+        "PM983",
+        "NGSFF 22110",
+        "Used"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "High-end enterprise storage tailored for servers rather than standard consumer use.",
+      "image": "https://cdn.hstatic.net/products/200000420363/ss.1920g.ss.pm983.cu_7a4eb6c742f542e2983dd22e951ee3d9.jpg",
+      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-enterprise-samsung-pm983-1-92tb-ngsff-22110-pcie-3-0-4-chuyen-dung-cho-may-chu-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-memory-1078456487",
@@ -1284,11 +1250,58 @@
       "price": 2290000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "B760M-A Wifi",
+        "DDR4",
+        "LGA 1700",
+        "Used"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "Good feature set with Wi-Fi included for a used LGA 1700 motherboard.",
       "image": "https://cdn.hstatic.net/products/200000420363/m.as.b760m-a.wf.d4.cu_41e8d34ac7a34cada23e8a66ff87b18a.png",
       "url": "https://tinhocngoisao.com/products/cu-mainboard-asus-b760m-a-wifi-ddr4-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078906667",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Ổ cứng SSD Samsung 1T 980 NVMe Gen3 M2. BH 3T Star",
+      "price": 2690000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "1TB SSD",
+        "NVMe Gen3",
+        "M.2",
+        "Used"
+      ],
+      "value_score": 6.5,
+      "ai_verdict": "Decent capacity and speed, but pricing is a bit high for a used Gen3 drive.",
+      "image": "https://cdn.hstatic.net/products/200000420363/ss.1t.ss.980.m2.cu_5e176502d8df4c95a037bfda16a4549e.jpg",
+      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-samsung-1t-980-nvme-gen3-m2-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078727878",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Ổ cứng SSD Enterprise Samsung PM983 960G NGSFF 22110 PCIe 3.0×4 (chuyên dùng cho máy chủ). BH 3T Star",
+      "price": 3490000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "960GB Enterprise",
+        "PM983",
+        "NGSFF 22110",
+        "Used"
+      ],
+      "value_score": 6.5,
+      "ai_verdict": "Enterprise-grade reliability, but requires specific server form factor compatibility.",
+      "image": "https://cdn.hstatic.net/products/200000420363/ss.960g.ss.pm983.cu6_1466ca7184014474b5345b592f7a1458.jpg",
+      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-enterprise-samsung-pm983-960g-ngsff-22110-pcie-3-0-4-chuyen-dung-cho-may-chu-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-memory-1078356592",
@@ -1300,9 +1313,14 @@
       "price": 11990000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
+      "specs": [
+        "8TB HDD",
+        "SkyHawk AI",
+        "CMR",
+        "NVR Surveillance"
+      ],
       "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "ai_verdict": "Specialized high-capacity surveillance drive priced for enterprise workloads.",
       "image": "https://cdn.hstatic.net/products/200000420363/h.8t.sg.st8000ve0011_43595222924a47beabc323dc6fd3b90f.png",
       "url": "https://tinhocngoisao.com/products/o-cung-hdd-seagate-skyhawk-ai-8tb-st8000ve001-cmr-chuyen-dung-nvr-ai-3-5-inch"
     },
@@ -1316,9 +1334,14 @@
       "price": 14790000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
+      "specs": [
+        "10TB HDD",
+        "SkyHawk AI",
+        "SATA III",
+        "NVR Surveillance"
+      ],
       "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "ai_verdict": "Massive surveillance storage built for multi-bay AI camera systems.",
       "image": "https://cdn.hstatic.net/products/200000420363/h.10t.sg.st10000ve00011_8f61801a4bc1401b93b0e1ea78c04eab.png",
       "url": "https://tinhocngoisao.com/products/o-cung-hdd-seagate-skyhawk-ai-10tb-st10000ve001-sata-iii-cmr-chuyen-dung-nvr-ai"
     },
@@ -1332,11 +1355,58 @@
       "price": 14890000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
+      "specs": [
+        "12TB HDD",
+        "IronWolf",
+        "7200RPM",
+        "NAS"
+      ],
       "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "ai_verdict": "Reliable high-capacity NAS hard drive optimized for continuous multi-user operation.",
       "image": "https://cdn.hstatic.net/products/200000420363/h.12t.sg.st12000vn0008_0fcc75183fb24922af6923180cbf19c0.png",
       "url": "https://tinhocngoisao.com/products/o-cung-hdd-seagate-ironwolf-12tb-st12000vn0008-sata-iii-7200rpm-3-5-inch-nas"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078906660",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Ổ cứng SSD 480 Kingston. BH 3T Star",
+      "price": 1090000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "480GB SSD",
+        "SATA",
+        "2.5\"",
+        "Used"
+      ],
+      "value_score": 6.0,
+      "ai_verdict": "Slightly expensive for a used SATA SSD of this capacity.",
+      "image": "https://cdn.hstatic.net/products/200000420363/ss.480.kt.cu_e0ff7fde191f4cb1b1377899927c0133.png",
+      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-480-kingston-bh-3t-star"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078906649",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "[Cũ] Ổ cứng SSD 256G Colorful SL500. BH 3T Star",
+      "price": 550000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "256GB SSD",
+        "Colorful SL500",
+        "SATA",
+        "Used"
+      ],
+      "value_score": 6.0,
+      "ai_verdict": "A basic budget SATA drive offering limited value in used condition.",
+      "image": "https://cdn.hstatic.net/products/200000420363/ss.256.clf.sl500.cu_8d0fce54e09346249f9d743e73ab9157.png",
+      "url": "https://tinhocngoisao.com/products/cu-o-cung-ssd-256g-colorful-sl500-bh-3t-star"
     },
     {
       "id": "tinhocngoisao-memory-1078305465",
@@ -1348,27 +1418,16 @@
       "price": 450000000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "Cisco UCS C220",
+        "Xeon Silver 4510",
+        "64GB DDR5",
+        "1U Server"
+      ],
+      "value_score": 6.0,
+      "ai_verdict": "Complete enterprise rack server solution targeted strictly at business deployments.",
       "image": "https://cdn.hstatic.net/products/200000420363/images_51ddf6cdcf9948fdb6a510cdfcc007be.jfif",
       "url": "https://tinhocngoisao.com/products/may-chu-cisco-ucs-c220-m7-1u-sff-cto-server-xeon-silver-4510-2-4ghz-12cores-30mb-64gb-2rx8-ddr5-5600-raid-t-d-1x480gb-ssd-7x4tb-hdd-intel-i350-2x1gbe-nic-2x1200w-psu-rail-kit-tpm-2-0-win-server-std-2025"
-    },
-    {
-      "id": "tinhocngoisao-memory-1078272701",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "RAM PC CORSAIR Vengeance RGB 16GB (1x16GB) | DDR5, 6000MHz, CL38, Intel XMP & AMD EXPO (CMH16GX5M1D6000Z38)",
-      "price": 6990000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/r5.16g.6000.cs.cmh.rgb.z38_8db1cc1d748d4ae7b0b6411481d2f2c9.jpg",
-      "url": "https://tinhocngoisao.com/products/ram-pc-corsair-vengeance-rgb-16gb-1x16gb-ddr5-6000mhz-cl38-intel-xmp-amd-expo-cmh16gx5m1d6000z38"
     },
     {
       "id": "tinhocngoisao-memory-1077935796",
@@ -1380,27 +1439,16 @@
       "price": 459900000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "H3C Server R4900",
+        "Xeon 6505P",
+        "64GB DDR5",
+        "Enterprise"
+      ],
+      "value_score": 6.0,
+      "ai_verdict": "High-end enterprise rack server bundle designed for heavy corporate infrastructure.",
       "image": "https://cdn.hstatic.net/products/200000420363/20260331_15796595_c_2162909_748048_0_baaae37155cd47be899d7df233ec56fe.png",
       "url": "https://tinhocngoisao.com/products/pc-h3c-unisever-r4900-g7-12lff-cto-sv-intel-xeon-6505p-ddr5-64gb-lsi-9560-8i-12g-sas-ssd-480gb-hdd-28tb-nas-sata-windows-sever-standard-2025-64bit-oem"
-    },
-    {
-      "id": "tinhocngoisao-memory-1077785821",
-      "region": "VN",
-      "store": "TinHocNgoiSao",
-      "category": "memory",
-      "condition": "new",
-      "title": "RAM PC OCPC VOLARE 16GB DDR5 6000MHz CL38 (MMVL16GD560C38BK) | 1x16GB, XMP, 1.35V, Đen",
-      "price": 5790000,
-      "original_price": 0,
-      "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
-      "image": "https://cdn.hstatic.net/products/200000420363/r5.16g.6000.ocpc.volare.bl_2fcfaefecef74dc4904c017ba82fc324.jpg",
-      "url": "https://tinhocngoisao.com/products/ram-pc-ocpc-volare-16gb-ddr5-6000mhz-cl38-mmvl16gd560c38bk-1x16gb-xmp-1-35v-den"
     },
     {
       "id": "tinhocngoisao-memory-1077785820",
@@ -1412,9 +1460,14 @@
       "price": 1150000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "256GB SSD",
+        "M.2 NVMe",
+        "1800MB/s",
+        "OCPC"
+      ],
+      "value_score": 5.5,
+      "ai_verdict": "Poor price-to-capacity ratio for a 256GB entry-level NVMe drive.",
       "image": "https://cdn.hstatic.net/products/200000420363/ss.256.ocpc.mfl-200_8bdf0969b04f438d88c76bf2e6f12719.png",
       "url": "https://tinhocngoisao.com/products/o-cung-ssd-ocpc-mfl-200-256gb-ocmfl200g256-m-2-pcie-nvme-doc-1800mb-s-ghi-1000mb-s"
     },
@@ -1428,11 +1481,58 @@
       "price": 1950000,
       "original_price": 0,
       "discount_pct": 0,
-      "specs": [],
-      "value_score": 6.5,
-      "ai_verdict": "Listed at TinHocNgoiSao.",
+      "specs": [
+        "512GB SSD",
+        "Gen 3x4 NVMe",
+        "3500MB/s",
+        "SSTC"
+      ],
+      "value_score": 5.0,
+      "ai_verdict": "Uncompetitive pricing for a 512GB Gen3 NVMe drive, especially being 'No Box'.",
       "image": "https://cdn.hstatic.net/products/200000420363/ss.512.sstc.e130.m2.v2.nb_daaf233a6cc14f299dd4cb9b822a6fcc.png",
       "url": "https://tinhocngoisao.com/products/o-cung-ssd-sstc-oceanic-whitetip-e130-512gb-e130-512gb-no-box-m-2-2280-pcie-gen-3-0-x4-nvme-3500mb-s"
+    },
+    {
+      "id": "tinhocngoisao-memory-1077785821",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "RAM PC OCPC VOLARE 16GB DDR5 6000MHz CL38 (MMVL16GD560C38BK) | 1x16GB, XMP, 1.35V, Đen",
+      "price": 5790000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "16GB (1x16GB)",
+        "DDR5 6000MHz",
+        "CL38",
+        "OCPC Volare"
+      ],
+      "value_score": 4.5,
+      "ai_verdict": "Significantly overpriced relative to standard multi-channel DDR5 kits.",
+      "image": "https://cdn.hstatic.net/products/200000420363/r5.16g.6000.ocpc.volare.bl_2fcfaefecef74dc4904c017ba82fc324.jpg",
+      "url": "https://tinhocngoisao.com/products/ram-pc-ocpc-volare-16gb-ddr5-6000mhz-cl38-mmvl16gd560c38bk-1x16gb-xmp-1-35v-den"
+    },
+    {
+      "id": "tinhocngoisao-memory-1078272701",
+      "region": "VN",
+      "store": "TinHocNgoiSao",
+      "category": "memory",
+      "condition": "new",
+      "title": "RAM PC CORSAIR Vengeance RGB 16GB (1x16GB) | DDR5, 6000MHz, CL38, Intel XMP & AMD EXPO (CMH16GX5M1D6000Z38)",
+      "price": 6990000,
+      "original_price": 0,
+      "discount_pct": 0,
+      "specs": [
+        "16GB (1x16GB)",
+        "DDR5 6000MHz",
+        "CL38 RGB",
+        "Corsair Vengeance"
+      ],
+      "value_score": 4.0,
+      "ai_verdict": "Extremely overpriced for a single stick of 16GB DDR5 memory.",
+      "image": "https://cdn.hstatic.net/products/200000420363/r5.16g.6000.cs.cmh.rgb.z38_8db1cc1d748d4ae7b0b6411481d2f2c9.jpg",
+      "url": "https://tinhocngoisao.com/products/ram-pc-corsair-vengeance-rgb-16gb-1x16gb-ddr5-6000mhz-cl38-intel-xmp-amd-expo-cmh16gx5m1d6000z38"
     },
     {
       "id": "us-ebay-gpu-3",
@@ -1452,7 +1552,7 @@
       ],
       "value_score": 9.4,
       "ai_verdict": "Unbeatable 16GB VRAM price-per-dollar for 1440p gaming on eBay.",
-      "image": "",
+      "image": "https://tse3.mm.bing.net/th/id/OIP.A7KdRKQvC9RmB3isWfPciAHaHN?w=182&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.com/sch/i.html?_nkw=rx+7800+xt&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
@@ -1473,7 +1573,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Strong 1440p raster & ray-tracing value on the used eBay market.",
-      "image": "",
+      "image": "https://tse1.mm.bing.net/th/id/OIF.MJfVjjYWkBTSwLIaQl9glw?w=173&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.com/sch/i.html?_nkw=rtx+4070+super&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
@@ -1494,7 +1594,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Flagship-tier 1440p/4K raster performance at $80 off list.",
-      "image": "",
+      "image": "https://tse1.mm.bing.net/th?id=OIF.7MP6zizvXUpU%2bCt7DH%2fecw&w=196&h=176&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.amazon.com/s?k=RX+9070+XT"
     },
     {
@@ -1515,7 +1615,7 @@
       ],
       "value_score": 9.2,
       "ai_verdict": "Manufacturer-refurbished 4070 Ti with warranty well below original MSRP.",
-      "image": "",
+      "image": "https://tse4.mm.bing.net/th/id/OIP.ApMqXLuesLGWEZhJ9OigqQHaHa?w=183&h=183&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.com/sch/i.html?_nkw=rtx+4070+ti+refurbished&LH_BIN=1&LH_ItemCondition=2000"
     },
     {
@@ -1536,7 +1636,7 @@
       ],
       "value_score": 9.1,
       "ai_verdict": "Best budget 16GB brand-new GPU deal under $350.",
-      "image": "",
+      "image": "https://tse4.mm.bing.net/th?id=OIF.siEN11Et3oE3%2bqT6SoDK%2fw&w=162&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.microcenter.com/search/search_results.aspx?Ntt=RX+9060+XT"
     },
     {
@@ -1557,11 +1657,11 @@
       ],
       "value_score": 8.9,
       "ai_verdict": "Solid MSRP-under-cut on brand new Blackwell 1440p card.",
-      "image": "",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
       "url": "https://www.newegg.com/p/pl?d=RTX+5070"
     },
     {
-      "id": "us-sd-gpu-796309",
+      "id": "us-sd-gpu-220726",
       "region": "US",
       "store": "Slickdeals",
       "category": "gpu",
@@ -1572,17 +1672,17 @@
       "discount_pct": 15,
       "specs": [
         "14\" 2.8K OLED",
-        "RTX 5060",
         "Ultra 7 255H",
-        "32GB RAM"
+        "RTX 5060",
+        "32GB LPDDR5x"
       ],
-      "value_score": 8.2,
-      "ai_verdict": "Certified refurbished status makes this high-end portable performer a much more enticing value buy.",
-      "image": "",
+      "value_score": 8.5,
+      "ai_verdict": "Excellent refurbished value for a portable powerhouse featuring a gorgeous OLED display and generous RAM.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060.8g.gg.wf.oc.2f.cu_acdfabdc5e134d61a91dcaac24a415a4.png",
       "url": "https://slickdeals.net/f/20592129-cert-refurb-open-box-hp-omen-transcend-14-14-2-8k-oled-120hz-intel-ultra-7-255h-rtx-5060-32gb-lpddr5x-1tb-ssd-1159-08?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-186618",
+      "id": "us-sd-gpu-313196",
       "region": "US",
       "store": "BestBuy",
       "category": "gpu",
@@ -1593,17 +1693,58 @@
       "discount_pct": 15,
       "specs": [
         "16\" OLED Touch",
-        "Ryzen AI 9",
-        "32GB RAM",
+        "Ryzen AI 9 465",
+        "32GB LPDDR5",
         "512GB SSD"
       ],
-      "value_score": 8.1,
-      "ai_verdict": "Excellent refurbished 2-in-1 value featuring a gorgeous OLED screen and heavy-duty RAM.",
-      "image": "",
+      "value_score": 8.2,
+      "ai_verdict": "Fantastic refurbished 2-in-1 deal offering high-end AI processing and a gorgeous OLED screen.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
       "url": "https://slickdeals.net/f/20586381-hp-omnibook-x-flip-2-in-1-2026-16-fhd-oled-touch-ryzen-ai-9-465-32gb-lpddr5-512gb-ssd-1049-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-372883",
+      "id": "us-sd-gpu-311350",
+      "region": "US",
+      "store": "Slickdeals",
+      "category": "gpu",
+      "condition": "new",
+      "title": "$39.99: Football Manager 27 @ Loaded",
+      "price": 39.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "PC Game",
+        "Football Manager 27",
+        "Digital Code"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Good discount for fans of the franchise looking to grab the latest title.",
+      "image": "https://tse2.mm.bing.net/th?id=OIF.CQjRs143nwYYE8GCEB%2fXYw&w=148&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20592717-39-99-football-manager-27-loaded?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-gpu-760829",
+      "region": "US",
+      "store": "Walmart",
+      "category": "gpu",
+      "condition": "new",
+      "title": "Lenovo Legion 5a: 15.3\" WQXGA 165Hz OLED, Ryzen 7 253, RTX 5050, 16GB DDR5, 512GB SSD",
+      "price": 1099.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "15.3\" WQXGA 165Hz OLED",
+        "Ryzen 7 253",
+        "RTX 5050",
+        "16GB DDR5"
+      ],
+      "value_score": 7.8,
+      "ai_verdict": "A gorgeous high-resolution OLED screen paired with modern hardware makes this a solid all-around deal.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
+      "url": "https://slickdeals.net/f/20598927-lenovo-legion-5a-15-3-wqxga-165hz-oled-ryzen-7-253-rtx-5050-16gb-ddr5-512gb-ssd-1099-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-gpu-44845",
       "region": "US",
       "store": "eBay",
       "category": "gpu",
@@ -1614,17 +1755,38 @@
       "discount_pct": 15,
       "specs": [
         "16\" FHD+ Touch",
-        "Ryzen AI 7",
+        "Ryzen AI 7 445",
         "16GB RAM",
         "1TB SSD"
       ],
-      "value_score": 8.0,
-      "ai_verdict": "Great refurbished productivity value with modern AI silicon and generous storage for the price.",
-      "image": "",
+      "value_score": 7.5,
+      "ai_verdict": "A capable and affordable refurbished productivity machine with modern AI processing capabilities.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
       "url": "https://slickdeals.net/f/20600199-acer-swift-go-16-ai-refurb-16-fhd-ips-120hz-touch-ryzen-ai-7-445-16gb-lpddr5-1tb-ssd-539-51?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-169909",
+      "id": "us-sd-gpu-664609",
+      "region": "US",
+      "store": "eBay",
+      "category": "gpu",
+      "condition": "refurbished",
+      "title": "(eBay) iPhone 14 Plus 128GB Various Colors Unlocked Refurbished - Very Good",
+      "price": 289.88,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "iPhone 14 Plus",
+        "128GB Storage",
+        "Unlocked",
+        "Refurbished"
+      ],
+      "value_score": 7.5,
+      "ai_verdict": "A reliable budget-friendly entry into larger-screen iPhones via the refurbished market.",
+      "image": "https://tse3.mm.bing.net/th/id/OIP.pTMGD0hI-xUBuSVFyCq7nAHaFI?w=277&h=192&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20540979-ebay-iphone-14-plus-128gb-various-colors-unlocked-refurbished-very-good-289-88-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-gpu-790521",
       "region": "US",
       "store": "eBay",
       "category": "gpu",
@@ -1637,15 +1799,15 @@
         "14\" 2K Touch",
         "Snapdragon X Plus",
         "16GB RAM",
-        "512GB SSD"
+        "512GB Storage"
       ],
-      "value_score": 7.6,
-      "ai_verdict": "Impressive battery life and sharp display make this refurbished ARM laptop a solid budget traveler.",
-      "image": "",
+      "value_score": 7.3,
+      "ai_verdict": "Affordable ARM-based laptop option providing great battery life for basic web and office tasks.",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.tk_tfEwx-K3fcls81QiUCQHaGK?w=239&h=198&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://slickdeals.net/f/20556132-refurbished-hp-omnibook-5-14-he00-2k-touch-snapdragon-x-plus-16gb-ram-512gb-storage-w11h-479-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-817915",
+      "id": "us-sd-gpu-272011",
       "region": "US",
       "store": "BestBuy",
       "category": "gpu",
@@ -1655,18 +1817,18 @@
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "14\" 3K OLED",
-        "RTX 5070",
+        "14\" 3K OLED 120Hz",
         "Ultra 9 285H",
+        "RTX 5070",
         "32GB RAM"
       ],
-      "value_score": 7.5,
-      "ai_verdict": "An absolute powerhouse in a 14-inch chassis with top-tier specs, though commanding a premium price tag.",
-      "image": "",
+      "value_score": 7.2,
+      "ai_verdict": "Premium ultraportable gaming performance with top-tier specs, albeit at a very high price point.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
       "url": "https://slickdeals.net/f/20593611-hp-omen-transcend-14-14-120hz-3k-oled-intel-ultra-9-285h-rtx-5070-32gb-lpddr5-1tb-ssd-1899-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-285692",
+      "id": "us-sd-gpu-979774",
       "region": "US",
       "store": "Slickdeals",
       "category": "gpu",
@@ -1677,59 +1839,38 @@
       "discount_pct": 15,
       "specs": [
         "16\" WUXGA 180Hz",
-        "RTX 5070",
         "Ultra 7 355",
-        "16GB RAM"
+        "RTX 5070",
+        "16GB DDR5"
       ],
-      "value_score": 7.4,
-      "ai_verdict": "Solid gaming performance with an RTX 5070, though the display resolution is capped at 1080p-plus.",
-      "image": "",
+      "value_score": 7.0,
+      "ai_verdict": "Solid mid-range gaming laptop featuring an RTX 5070 and a fast 180Hz display.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
       "url": "https://slickdeals.net/f/20588649-acer-nitro-v-16s-ai-2026-16-wuxga-ips-180hz-intel-ultra-7-355-rtx-5070-16gb-ddr5-1tb-ssd-1499-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-352495",
+      "id": "us-sd-gpu-360804",
       "region": "US",
-      "store": "eBay",
+      "store": "Slickdeals",
       "category": "gpu",
       "condition": "new",
-      "title": "HP OMEN MAX: 16\" FHD+ IPS 165Hz, Ryzen AI 9 HX 375, RTX 5070, 16GB DDR5, 1TB SSD",
-      "price": 1739.99,
+      "title": "Lenovo IdeaPad Slim 3: 15.3\" FHD+ IPS Touch, Ryzen 170, 16GB DDR5, 512GB SSD",
+      "price": 579.99,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "16\" FHD+ 165Hz",
-        "RTX 5070",
-        "Ryzen AI 9",
-        "1TB SSD"
+        "15.3\" FHD+ Touch",
+        "Ryzen 170",
+        "16GB DDR5",
+        "512GB SSD"
       ],
-      "value_score": 7.3,
-      "ai_verdict": "High-end processor and GPU combo, though held back slightly by a 1080p-class screen resolution.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20359023-hp-omen-max-16-fhd-ips-165hz-ryzen-ai-9-hx-375-rtx-5070-16gb-ddr5-1tb-ssd-1739-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 7.0,
+      "ai_verdict": "Decent modern everyday laptop offering up-to-date processing power on a budget.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
+      "url": "https://slickdeals.net/f/20597079-lenovo-ideapad-slim-3-15-3-fhd-ips-touch-ryzen-170-16gb-ddr5-512gb-ssd-579-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-811313",
-      "region": "US",
-      "store": "Walmart",
-      "category": "gpu",
-      "condition": "new",
-      "title": "Lenovo Legion 5a: 15.3\" WQXGA 165Hz OLED, Ryzen 7 253, RTX 5050, 16GB DDR5, 512GB SSD",
-      "price": 1099.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "15.3\" OLED 165Hz",
-        "RTX 5050",
-        "Ryzen 7 253",
-        "16GB RAM"
-      ],
-      "value_score": 7.2,
-      "ai_verdict": "The gorgeous OLED display elevates this package, making it a solid mid-tier portable option.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20598927-lenovo-legion-5a-15-3-wqxga-165hz-oled-ryzen-7-253-rtx-5050-16gb-ddr5-512gb-ssd-1099-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-gpu-326384",
+      "id": "us-sd-gpu-178226",
       "region": "US",
       "store": "Slickdeals",
       "category": "gpu",
@@ -1741,58 +1882,16 @@
       "specs": [
         "15\" FHD+ Touch",
         "Ryzen 7 8840HS",
-        "16GB RAM",
-        "512GB SSD"
-      ],
-      "value_score": 7.0,
-      "ai_verdict": "A reliable everyday productivity laptop with capable integrated graphics, though nothing groundbreaking.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20597667-lenovo-ideapad-slim-3-15-fhd-ips-touch-ryzen-7-8840hs-16gb-ddr5-512gb-ssd-599-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-gpu-455823",
-      "region": "US",
-      "store": "Slickdeals",
-      "category": "gpu",
-      "condition": "new",
-      "title": "Lenovo IdeaPad Slim 3: 15.3\" FHD+ IPS Touch, Ryzen 170, 16GB DDR5, 512GB SSD",
-      "price": 579.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "15.3\" FHD+",
-        "Ryzen 170",
-        "16GB RAM",
+        "16GB DDR5",
         "512GB SSD"
       ],
       "value_score": 6.9,
-      "ai_verdict": "Decent daily driver for office tasks and media consumption, though standard pricing for specs.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20597079-lenovo-ideapad-slim-3-15-3-fhd-ips-touch-ryzen-170-16gb-ddr5-512gb-ssd-579-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "ai_verdict": "A reliable everyday laptop for general tasks, though nothing groundbreaking for the price.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
+      "url": "https://slickdeals.net/f/20597667-lenovo-ideapad-slim-3-15-fhd-ips-touch-ryzen-7-8840hs-16gb-ddr5-512gb-ssd-599-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-129610",
-      "region": "US",
-      "store": "eBay",
-      "category": "gpu",
-      "condition": "new",
-      "title": "ASUS V16: 16\" FHD+ IPS 144Hz, Ryzen 7 155, RTX 5050, 16GB DDR5, 512GB SSD",
-      "price": 949.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "16\" FHD+ 144Hz",
-        "RTX 5050",
-        "Ryzen 7 155",
-        "16GB RAM"
-      ],
-      "value_score": 6.8,
-      "ai_verdict": "A decent entry-level RTX 50-series laptop, though storage and RAM are a bit basic for the price.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20602368-asus-v16-16-fhd-ips-144hz-ryzen-7-155-rtx-5050-16gb-ddr5-512gb-ssd-949-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-gpu-418713",
+      "id": "us-sd-gpu-335196",
       "region": "US",
       "store": "eBay",
       "category": "gpu",
@@ -1805,51 +1904,75 @@
         "16\" FHD+ 165Hz",
         "RTX 5050",
         "Ryzen 7 170",
-        "16GB RAM"
+        "16GB DDR5"
       ],
-      "value_score": 6.7,
-      "ai_verdict": "Fairly priced for a modern RTX 5050 machine, but standard IPS screen lacks the punch of OLED competitors.",
-      "image": "",
+      "value_score": 6.8,
+      "ai_verdict": "Competitively priced RTX 5050 machine, though storage and RAM capacities are quite standard.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
       "url": "https://slickdeals.net/f/20593824-gigabyte-gaming-a16-16-fhd-ips-165hz-rtx-5050-ryzen-7-170-16gb-ddr5-512gb-ssd-969-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-706444",
+      "id": "us-sd-gpu-675774",
       "region": "US",
       "store": "eBay",
       "category": "gpu",
-      "condition": "refurbished",
-      "title": "(eBay) iPhone 14 Plus 128GB Various Colors Unlocked Refurbished - Very Good",
-      "price": 289.88,
+      "condition": "new",
+      "title": "HP OMEN MAX: 16\" FHD+ IPS 165Hz, Ryzen AI 9 HX 375, RTX 5070, 16GB DDR5, 1TB SSD",
+      "price": 1739.99,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "Smartphone",
-        "128GB Storage",
-        "Unlocked"
+        "16\" FHD+ 165Hz",
+        "Ryzen AI 9 HX 375",
+        "RTX 5070",
+        "1TB SSD"
       ],
-      "value_score": 6.5,
-      "ai_verdict": "Decent price for an older generation iPhone, but unrelated to PC hardware/GPU deals.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20540979-ebay-iphone-14-plus-128gb-various-colors-unlocked-refurbished-very-good-289-88-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 6.8,
+      "ai_verdict": "Powerful high-end CPU and GPU combo, though the screen resolution feels a bit low for the price tag.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
+      "url": "https://slickdeals.net/f/20359023-hp-omen-max-16-fhd-ips-165hz-ryzen-ai-9-hx-375-rtx-5070-16gb-ddr5-1tb-ssd-1739-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-gpu-203567",
+      "id": "us-sd-gpu-441803",
       "region": "US",
-      "store": "BestBuy",
+      "store": "eBay",
       "category": "gpu",
       "condition": "new",
-      "title": "$1599.99 5060",
-      "price": 1599.99,
+      "title": "ASUS V16: 16\" FHD+ IPS 144Hz, Ryzen 7 155, RTX 5050, 16GB DDR5, 512GB SSD",
+      "price": 949.99,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "RTX 5060",
-        "Laptop Deal"
+        "16\" FHD+ 144Hz",
+        "Ryzen 7 155",
+        "RTX 5050",
+        "16GB DDR5"
       ],
-      "value_score": 5.0,
-      "ai_verdict": "Listing details are sparse, making it hard to recommend compared to fully specified alternatives.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20586960-1599-99-5060?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 6.5,
+      "ai_verdict": "Decent entry-level gaming laptop price, but the FHD+ display is a bit basic for the cost.",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
+      "url": "https://slickdeals.net/f/20602368-asus-v16-16-fhd-ips-144hz-ryzen-7-155-rtx-5050-16gb-ddr5-512gb-ssd-949-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-895782",
+      "region": "US",
+      "store": "BestBuy",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Samsung - 27\" Odyssey OLED G8 (G81SF), 4K UHD, 240Hz, 0.03ms, AMD FreeSync Premium Pro, Glare Free, HDR 400 Gaming Monitor for",
+      "price": 288.0,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" OLED",
+        "240Hz",
+        "4K UHD",
+        "0.03ms"
+      ],
+      "value_score": 9.8,
+      "ai_verdict": "An absolute steal for a flagship 4K OLED monitor with blazing-fast response times.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20598321-samsung-27-odyssey-oled-g8-g81sf-4k-uhd-240hz-0-03ms-amd-freesync-premium-pro-glare-free-hdr-400-gaming-monitor-for-288?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
       "id": "us-ebay-mon-1",
@@ -1869,7 +1992,7 @@
       ],
       "value_score": 9.6,
       "ai_verdict": "Certified refurb direct from Acer at 50% off with 2-year warranty.",
-      "image": "",
+      "image": "https://tse4.mm.bing.net/th/id/OIP.JhBFlxE6lGWnFUV32WZhggHaGi?w=239&h=210&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.com/sch/i.html?_nkw=Acer+Nitro+XV272U+refurbished&LH_BIN=1"
     },
     {
@@ -1890,29 +2013,29 @@
       ],
       "value_score": 9.5,
       "ai_verdict": "OLED 240Hz panel under $500 via Amazon's Woot outlet.",
-      "image": "",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
       "url": "https://computers.woot.com"
     },
     {
-      "id": "us-sd-monitor-603043",
+      "id": "us-sd-monitor-785099",
       "region": "US",
       "store": "BestBuy",
       "category": "monitor",
       "condition": "new",
-      "title": "Samsung - 27\" Odyssey OLED G8 (G81SF), 4K UHD, 240Hz, 0.03ms, AMD FreeSync Premium Pro, Glare Free, HDR 400 Gaming Monitor for",
-      "price": 288.0,
+      "title": "YMMV - LG - UltraGear 45\" OLED Dual Mode (5K2K WUHD 165Hz, WFHD 330Hz) 0.03ms G-Sync/FreeSync Premium Pro Gaming Monitor - Black",
+      "price": 399.0,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "27\" OLED",
-        "4K UHD",
-        "240Hz",
+        "45\" OLED",
+        "Dual Mode",
+        "5K2K / WFHD",
         "0.03ms"
       ],
       "value_score": 9.5,
-      "ai_verdict": "Stunning price for a top-tier 4K 240Hz OLED gaming monitor, absolute standout deal.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20598321-samsung-27-odyssey-oled-g8-g81sf-4k-uhd-240hz-0-03ms-amd-freesync-premium-pro-glare-free-hdr-400-gaming-monitor-for-288?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "ai_verdict": "Insane dual-mode flexibility and massive scale for an unbelievable clearance price.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20559696-ymmv-lg-ultragear-45-oled-dual-mode-5k2k-wuhd-165hz-wfhd-330hz-0-03ms-g-sync-freesync-premium-pro-gaming-monitor-black-399?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
       "id": "us-bb-mon-1",
@@ -1932,7 +2055,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Esports-grade 360Hz QD-OLED with $270 instant discount.",
-      "image": "",
+      "image": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/spi/ng/monitor-alienware-aw2725df-black-relsize-500-ng.psd?fmt=jpg&wid=500&hei=367",
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AW2725DF"
     },
     {
@@ -1953,29 +2076,29 @@
       ],
       "value_score": 9.2,
       "ai_verdict": "Great color accuracy and 240Hz OLED clarity at $150 off.",
-      "image": "",
+      "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp",
       "url": "https://www.bhphotovideo.com/c/search?q=MSI+271QPX"
     },
     {
-      "id": "us-sd-monitor-62235",
+      "id": "us-sd-monitor-363794",
       "region": "US",
-      "store": "BestBuy",
+      "store": "eBay",
       "category": "monitor",
-      "condition": "new",
-      "title": "YMMV - LG - UltraGear 45\" OLED Dual Mode (5K2K WUHD 165Hz, WFHD 330Hz) 0.03ms G-Sync/FreeSync Premium Pro Gaming Monitor - Black",
-      "price": 399.0,
+      "condition": "refurbished",
+      "title": "Cert Refurb: 27\" MSI MAG 274QPCT 1440p QD-OLED 240Hz Gaming Monitor",
+      "price": 242.99,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "45\" OLED",
-        "Dual Mode",
-        "5K2K / WFHD",
-        "0.03ms"
+        "27\" QD-OLED",
+        "240Hz",
+        "1440p QHD",
+        "Refurbished"
       ],
-      "value_score": 9.2,
-      "ai_verdict": "Staggering price for a massive dual-mode high-end OLED display.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20559696-ymmv-lg-ultragear-45-oled-dual-mode-5k2k-wuhd-165hz-wfhd-330hz-0-03ms-g-sync-freesync-premium-pro-gaming-monitor-black-399?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 9.1,
+      "ai_verdict": "Outstanding value for an OLED 1440p 240Hz monitor, even as a certified refurb.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20574258-cert-refurb-27-msi-mag-274qpct-1440p-qd-oled-240hz-gaming-monitor-242-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
       "id": "us-ebay-mon-2",
@@ -1995,200 +2118,11 @@
       ],
       "value_score": 8.9,
       "ai_verdict": "Reliable 1440p IPS workhorse for budget builds under $140.",
-      "image": "",
+      "image": "https://tse4.mm.bing.net/th/id/OIP.83Dn4pbsDHAd0yBZwju4JAHaHa?w=217&h=217&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.com/sch/i.html?_nkw=Dell+G2724D&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
-      "id": "us-sd-monitor-543918",
-      "region": "US",
-      "store": "Newegg",
-      "category": "monitor",
-      "condition": "new",
-      "title": "27\" HKC 1440p QHD 320Hz Fast IPS Gaming Monitor (G27H4P)",
-      "price": 184.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "27\"",
-        "1440p",
-        "320Hz",
-        "Fast IPS"
-      ],
-      "value_score": 8.8,
-      "ai_verdict": "Extremely fast 320Hz IPS panel at a very aggressive price point for competitive gamers.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20599953-27-hkc-1440p-qhd-320hz-fast-ips-gaming-monitor-g27h4p-184-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-529608",
-      "region": "US",
-      "store": "Amazon",
-      "category": "monitor",
-      "condition": "new",
-      "title": "27\" AOC 1440p QHD 300Hz Mini-LED VA Gaming Monitor (Q27G4SMN)",
-      "price": 249.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "27\" Mini-LED",
-        "1440p",
-        "300Hz",
-        "VA Panel"
-      ],
-      "value_score": 8.5,
-      "ai_verdict": "Exceptional value for a high-refresh Mini-LED monitor offering deep blacks and high brightness.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20599971-27-aoc-1440p-qhd-300hz-mini-led-va-gaming-monitor-q27g4smn-249-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-21119",
-      "region": "US",
-      "store": "eBay",
-      "category": "monitor",
-      "condition": "refurbished",
-      "title": "Cert Refurb: 27\" MSI MAG 274QPCT 1440p QD-OLED 240Hz Gaming Monitor",
-      "price": 242.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "27\" QD-OLED",
-        "1440p",
-        "240Hz",
-        "Refurbished"
-      ],
-      "value_score": 8.2,
-      "ai_verdict": "Fantastic way to get into OLED gaming at a lower refurbished price point.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20574258-cert-refurb-27-msi-mag-274qpct-1440p-qd-oled-240hz-gaming-monitor-242-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-734964",
-      "region": "US",
-      "store": "Amazon",
-      "category": "monitor",
-      "condition": "new",
-      "title": "$86.90: GIGABYTE G25F2A 24.5\" FHD IPS Gaming Monitor, 240Hz, 1ms GTG, FreeSync Premium, Height & Tilt Adjustable at Amazon",
-      "price": 86.9,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "24.5\"",
-        "1080p",
-        "240Hz",
-        "IPS"
-      ],
-      "value_score": 8.0,
-      "ai_verdict": "A very affordable entry-level 240Hz monitor for esports enthusiasts on a tight budget.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20598423-86-90-gigabyte-g25f2a-24-5-fhd-ips-gaming-monitor-240hz-1ms-gtg-freesync-premium-height-tilt-adjustable-at-amazon?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-452523",
-      "region": "US",
-      "store": "Amazon",
-      "category": "monitor",
-      "condition": "new",
-      "title": "Samsung 27” Odyssey G5 (G50F) Series QHD Gaming Monitor 180Hz Refresh Rate, Fast IPS Panel, HDR10, NVIDIA G-Sync Compatible, AMD FreeSync™ (LS27FG502ENXZA)",
-      "price": 159.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "27\"",
-        "1440p",
-        "180Hz",
-        "Fast IPS"
-      ],
-      "value_score": 8.0,
-      "ai_verdict": "Reliable name-brand 1440p high-refresh gaming monitor at a solid price.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20592252-samsung-27-odyssey-g5-g50f-series-qhd-gaming-monitor-180hz-refresh-rate-fast-ips-panel-hdr10-nvidia-g-sync-compatible-amd-freesync-ls27fg502enxza-159-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-219048",
-      "region": "US",
-      "store": "Amazon",
-      "category": "monitor",
-      "condition": "new",
-      "title": "27\" AOC GU27B36 4K UHD IPS Dual Mode 160Hz/320Hz Gaming Monitor",
-      "price": 229.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "27\" Dual Mode",
-        "4K UHD",
-        "320Hz",
-        "IPS"
-      ],
-      "value_score": 7.9,
-      "ai_verdict": "Versatile dual-mode display allowing a tradeoff between high resolution and ultra-high refresh.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20596089-27-aoc-gu27b36-4k-uhd-ips-dual-mode-160hz-320hz-gaming-monitor-229-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-393805",
-      "region": "US",
-      "store": "Walmart",
-      "category": "monitor",
-      "condition": "new",
-      "title": "MSI MAG 321UPXW 32\" 4K 165Hz QD-OLED Gaming Monitor",
-      "price": 599.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "32\" QD-OLED",
-        "4K UHD",
-        "165Hz",
-        "Gaming"
-      ],
-      "value_score": 7.9,
-      "ai_verdict": "Great balance of high 4K resolution and OLED picture quality at a reasonable cost.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20549331-msi-mag-321upxw-32-4k-165hz-qd-oled-gaming-monitor-599-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-122175",
-      "region": "US",
-      "store": "eBay",
-      "category": "monitor",
-      "condition": "refurbished",
-      "title": "Cert Open Box 32\" LG UltraGear 1440p QHD IPS 200Hz Gaming Monitor",
-      "price": 161.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "32\"",
-        "1440p",
-        "200Hz",
-        "IPS"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "Great open-box deal for a large 1440p high-refresh IPS display.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20596482-cert-open-box-32-lg-ultragear-1440p-qhd-ips-200hz-gaming-monitor-161-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-481681",
-      "region": "US",
-      "store": "Amazon",
-      "category": "monitor",
-      "condition": "new",
-      "title": "$854.99* | 49\" Samsung Odyssey G93SC DQHD QD-OLED 240Hz Ultrawide Curved Monitor at Amazon",
-      "price": 854.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "49\" Ultrawide",
-        "DQHD",
-        "QD-OLED",
-        "240Hz"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "Massive super-ultrawide QD-OLED display delivering unmatched immersion for sim racers and multitaskers.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20598003-854-99-49-samsung-odyssey-g93sc-dqhd-qd-oled-240hz-ultrawide-curved-monitor-at-amazon?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-monitor-33444",
+      "id": "us-sd-monitor-6843",
       "region": "US",
       "store": "Micro Center",
       "category": "monitor",
@@ -2199,38 +2133,143 @@
       "discount_pct": 15,
       "specs": [
         "34.2\" QD-OLED",
-        "1440p",
         "280Hz",
+        "2K WQHD",
         "Curved"
       ],
-      "value_score": 7.8,
-      "ai_verdict": "Competitive pricing for a high-refresh-rate ultrawide OLED.",
-      "image": "",
+      "value_score": 8.6,
+      "ai_verdict": "Brilliant balance of high refresh rate and stunning QD-OLED contrast for a reasonable cost.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
       "url": "https://slickdeals.net/f/20554947-msi-mag-341cqp-qd-oled-x28-34-2-2k-wqhd-3440-x-1440-280hz-curved-screen-ultawide-gaming-monitor-579-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-monitor-64737",
+      "id": "us-sd-monitor-951390",
       "region": "US",
-      "store": "Slickdeals",
+      "store": "Newegg",
       "category": "monitor",
       "condition": "new",
-      "title": "INNOCN 27\" 4K 240Hz QD-OLED Gaming Monitor, G-SYNC Compatible - GA27W1Q",
-      "price": 551.99,
+      "title": "27\" HKC 1440p QHD 320Hz Fast IPS Gaming Monitor (G27H4P)",
+      "price": 184.99,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "27\" QD-OLED",
-        "4K UHD",
-        "240Hz",
-        "G-SYNC"
+        "27\" Fast IPS",
+        "320Hz",
+        "1440p QHD",
+        "0.5ms"
       ],
-      "value_score": 7.6,
-      "ai_verdict": "High-end 4K OLED monitor with exceptional clarity and color performance.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20571078-innocn-27-4k-240hz-qd-oled-gaming-monitor-g-sync-compatible-ga27w1q-551-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 8.5,
+      "ai_verdict": "An incredible 320Hz refresh rate at this price makes it a stellar deal for competitive esports players.",
+      "image": "https://tse2.mm.bing.net/th?id=OIF.KvEBsvsuE0Sgpt%2b6%2fMQ2zA&w=220&h=220&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20599953-27-hkc-1440p-qhd-320hz-fast-ips-gaming-monitor-g27h4p-184-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-monitor-341242",
+      "id": "us-sd-monitor-528712",
+      "region": "US",
+      "store": "Walmart",
+      "category": "monitor",
+      "condition": "new",
+      "title": "MSI MAG 321UPXW 32\" 4K 165Hz QD-OLED Gaming Monitor",
+      "price": 599.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "32\" QD-OLED",
+        "165Hz",
+        "4K UHD",
+        "Gaming Monitor"
+      ],
+      "value_score": 8.5,
+      "ai_verdict": "Fantastic way to get crisp 4K resolution combined with perfect OLED contrast levels without breaking the bank.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20549331-msi-mag-321upxw-32-4k-165hz-qd-oled-gaming-monitor-599-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-411819",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Amazon Basics 27\" Gaming Monitor, FHD 1080P, 165Hz -",
+      "price": 64.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" FHD",
+        "165Hz",
+        "IPS Panel",
+        "Budget"
+      ],
+      "value_score": 8.3,
+      "ai_verdict": "Extremely affordable entry point into high-refresh-rate gaming with a decent IPS panel.",
+      "image": "https://tse3.mm.bing.net/th?id=OIF.7LXtQ%2fhvYmrv1SmcpTOEng&w=170&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20593812-amazon-basics-27-gaming-monitor-fhd-1080p-165hz-64-99-woot?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-291497",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "$854.99* | 49\" Samsung Odyssey G93SC DQHD QD-OLED 240Hz Ultrawide Curved Monitor at Amazon",
+      "price": 854.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "49\" QD-OLED",
+        "240Hz",
+        "DQHD",
+        "Ultrawide Curved"
+      ],
+      "value_score": 8.3,
+      "ai_verdict": "Massive super-ultrawide OLED screen offers an unmatched immersive experience for sim racers and enthusiasts.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20598003-854-99-49-samsung-odyssey-g93sc-dqhd-qd-oled-240hz-ultrawide-curved-monitor-at-amazon?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-112142",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "27\" AOC 1440p QHD 300Hz Mini-LED VA Gaming Monitor (Q27G4SMN)",
+      "price": 249.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" Mini-LED",
+        "300Hz",
+        "1440p QHD",
+        "VA Panel"
+      ],
+      "value_score": 8.2,
+      "ai_verdict": "High refresh rate paired with Mini-LED backlight offers fantastic HDR performance for the price.",
+      "image": "https://tse3.mm.bing.net/th/id/OIP.D2oXmhJkDNwy1rUjjsjX7wHaHa?w=154&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20599971-27-aoc-1440p-qhd-300hz-mini-led-va-gaming-monitor-q27g4smn-249-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-928922",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "27\" AOC GU27B36 4K UHD IPS Dual Mode 160Hz/320Hz Gaming Monitor",
+      "price": 229.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" Dual Mode",
+        "320Hz",
+        "4K UHD",
+        "IPS Panel"
+      ],
+      "value_score": 8.1,
+      "ai_verdict": "Versatile dual-mode functionality lets you choose between high resolution and ultra-high refresh rate.",
+      "image": "https://tse3.mm.bing.net/th?id=OIF.Z6FUl6UTA%2bb5qzbxmgGM5Q&w=152&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20596089-27-aoc-gu27b36-4k-uhd-ips-dual-mode-160hz-320hz-gaming-monitor-229-99-free-shipping?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-852680",
       "region": "US",
       "store": "Amazon",
       "category": "monitor",
@@ -2241,35 +2280,98 @@
       "discount_pct": 15,
       "specs": [
         "34\" QD-OLED",
-        "1440p",
         "240Hz",
-        "Ultrawide"
+        "3440x1440",
+        "Curved"
       ],
-      "value_score": 7.6,
-      "ai_verdict": "Solid price for Alienware's popular curved QD-OLED gaming display.",
-      "image": "",
+      "value_score": 8.1,
+      "ai_verdict": "Great price for a premier ultrawide QD-OLED gaming monitor with inky blacks.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
       "url": "https://slickdeals.net/f/20551278-560-amz-34-alienware-aw3425dw-240hz-3440x1440-ultrawide-qd-oled-curved-gaming-monitor?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-monitor-261595",
+      "id": "us-sd-monitor-491366",
       "region": "US",
       "store": "Amazon",
       "category": "monitor",
       "condition": "new",
-      "title": "LG 32G650B-B 32-inch Ultragear QHD IPS 300Hz 1ms USB Type-C Gaming Monitor | (2560 x 1440), DisplayHDR 400",
-      "price": 299.99,
+      "title": "$86.90: GIGABYTE G25F2A 24.5\" FHD IPS Gaming Monitor, 240Hz, 1ms GTG, FreeSync Premium, Height & Tilt Adjustable at Amazon",
+      "price": 86.9,
       "original_price": 0,
       "discount_pct": 15,
       "specs": [
-        "32\"",
-        "1440p",
-        "300Hz",
-        "IPS"
+        "24.5\" FHD",
+        "240Hz",
+        "IPS Panel",
+        "1ms GTG"
       ],
-      "value_score": 7.5,
-      "ai_verdict": "Large screen real estate combined with a blazing fast 300Hz refresh rate.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20598048-lg-32g650b-b-32-inch-ultragear-qhd-ips-300hz-1ms-usb-type-c-gaming-monitor-2560-x-1440-displayhdr-400-299-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+      "value_score": 8.0,
+      "ai_verdict": "Rock-bottom pricing for a 240Hz IPS gaming monitor if you are okay with 1080p resolution.",
+      "image": "https://tse4.mm.bing.net/th/id/OIF.TGAk5tT4KMerLu4RbRvxxg?w=171&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20598423-86-90-gigabyte-g25f2a-24-5-fhd-ips-gaming-monitor-240hz-1ms-gtg-freesync-premium-height-tilt-adjustable-at-amazon?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-104612",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Alienware 34\" AW3425DW 3440x1440 240Hz QD-OLED Curved Gaming Monitor",
+      "price": 559.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "34\" QD-OLED",
+        "240Hz",
+        "3440x1440",
+        "Curved"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Top-tier ultrawide OLED gaming performance, though other options currently offer similar specs for less.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20594172-alienware-34-aw3425dw-3440x1440-240hz-qd-oled-curved-gaming-monitor-559-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-562805",
+      "region": "US",
+      "store": "Amazon",
+      "category": "monitor",
+      "condition": "new",
+      "title": "Samsung 27” Odyssey G5 (G50F) Series QHD Gaming Monitor 180Hz Refresh Rate, Fast IPS Panel, HDR10, NVIDIA G-Sync Compatible, AMD FreeSync™ (LS27FG502ENXZA)",
+      "price": 159.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" Fast IPS",
+        "180Hz",
+        "1440p QHD",
+        "G-Sync"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Reliable name-brand 1440p gaming monitor with solid color reproduction and smooth motion.",
+      "image": "https://tse4.mm.bing.net/th/id/OIF.8LFChPenhjguskxXUPHNwA?w=246&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20592252-samsung-27-odyssey-g5-g50f-series-qhd-gaming-monitor-180hz-refresh-rate-fast-ips-panel-hdr10-nvidia-g-sync-compatible-amd-freesync-ls27fg502enxza-159-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-monitor-511454",
+      "region": "US",
+      "store": "BestBuy",
+      "category": "monitor",
+      "condition": "new",
+      "title": "$649.99 ASUS ROG Strix 27\" 4K OLED 240Hz 0.03ms Gaming Monitor with FreeSync Premium Pro and HDR (DisplayPort, HDMI) - Black",
+      "price": 649.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "27\" 4K OLED",
+        "240Hz",
+        "0.03ms",
+        "HDR"
+      ],
+      "value_score": 8.0,
+      "ai_verdict": "Exceptional pixel density and OLED motion clarity, though slightly undercut by alternative brand sales.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
+      "url": "https://slickdeals.net/f/20553573-649-99-asus-rog-strix-27-4k-oled-240hz-0-03ms-gaming-monitor-with-freesync-premium-pro-and-hdr-displayport-hdmi-black?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
       "id": "us-ebay-cpu-1",
@@ -2289,7 +2391,7 @@
       ],
       "value_score": 9.4,
       "ai_verdict": "Elite gaming FPS per dollar under $300 on the used market.",
-      "image": "",
+      "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d-front.jpg",
       "url": "https://www.ebay.com/sch/i.html?_nkw=7800X3D&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
@@ -2310,11 +2412,11 @@
       ],
       "value_score": 9.2,
       "ai_verdict": "Fastest gaming processor on the market discounted below MSRP.",
-      "image": "",
+      "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg",
       "url": "https://www.amazon.com/s?k=9800X3D"
     },
     {
-      "id": "us-sd-cpu-128925",
+      "id": "us-sd-cpu-646177",
       "region": "US",
       "store": "eBay",
       "category": "cpu",
@@ -2330,12 +2432,12 @@
         "512GB SSD"
       ],
       "value_score": 7.8,
-      "ai_verdict": "Powerful next-gen specs and gorgeous OLED display, though still a pricey investment.",
-      "image": "",
+      "ai_verdict": "Powerful next-gen mobile processor paired with a gorgeous OLED touchscreen.",
+      "image": "https://cdn.hstatic.net/products/200000420363/_new_-_nh-sp-web_d2f151be31dd46088b68f9a92b71e7d8.png",
       "url": "https://slickdeals.net/f/20596443-hp-omnibook-x-flip-2-in-1-16-2k-oled-touchscreen-amd-ryzen-ai-9-465-2026-32gb-512gb-1050?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-cpu-308810",
+      "id": "us-sd-cpu-237607",
       "region": "US",
       "store": "Slickdeals",
       "category": "cpu",
@@ -2348,15 +2450,15 @@
         "Ryzen 7 7730U",
         "16GB RAM",
         "512GB SSD",
-        "Windows 11 Pro"
+        "Triple 4K"
       ],
       "value_score": 6.5,
-      "ai_verdict": "Decent mini PC bundle for office tasks, but pricing is not aggressively discounted.",
-      "image": "",
+      "ai_verdict": "Decent mini PC bundle, but better standalone CPU values exist for the price.",
+      "image": "https://tse3.mm.bing.net/th/id/OIF.OTQpXOkfIIPh3S0m838SBQ?w=160&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://slickdeals.net/f/20601264-prime-acemagic-k1-windows-11-pro-ryzen-7-7730u-cpu-16gb-ram-512gb-ssd-with-triple-4k-display-417-99-ac?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-cpu-619941",
+      "id": "us-sd-cpu-922492",
       "region": "US",
       "store": "Amazon",
       "category": "cpu",
@@ -2369,11 +2471,11 @@
         "Ryzen PRO 7330U",
         "8GB RAM",
         "256GB SSD",
-        "Triple Display"
+        "Triple-Display"
       ],
-      "value_score": 5.8,
-      "ai_verdict": "Low RAM and storage make it less appealing even at this lower price point.",
-      "image": "",
+      "value_score": 5.5,
+      "ai_verdict": "Low RAM and modest specs make this a hard sell even at a discounted price.",
+      "image": "https://tse3.mm.bing.net/th/id/OIF.OTQpXOkfIIPh3S0m838SBQ?w=165&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://slickdeals.net/f/20601258-prime-acemagic-windows-11-pro-ryzen-pro-7330u-8gb-ram-256gb-ssd-28w-with-triple-display-269-99-ac?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
@@ -2394,7 +2496,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Sweet-spot low-latency AM5/Intel DDR5 kit at a steep discount.",
-      "image": "",
+      "image": "https://cdn.hstatic.net/products/200000420363/m.msi.pro.z890-p.wf6e.d5_d584a49fb658476fa7bafdbc052c78fa.png",
       "url": "https://www.newegg.com/p/pl?d=DDR5+6000+CL30+32GB"
     },
     {
@@ -2415,74 +2517,11 @@
       ],
       "value_score": 9.2,
       "ai_verdict": "Flagship Gen4 DRAM NVMe drive at budget-tier 2TB pricing.",
-      "image": "",
+      "image": "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$",
       "url": "https://www.ebay.com/sch/i.html?_nkw=Samsung+990+Pro+2TB+refurbished&LH_BIN=1"
     },
     {
-      "id": "us-sd-memory-481614",
-      "region": "US",
-      "store": "Slickdeals",
-      "category": "memory",
-      "condition": "new",
-      "title": "SPATIUM M560 PCIe 5.0 NVMe M.2 2TB SSD",
-      "price": 279.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "PCIe 5.0",
-        "NVMe M.2",
-        "2TB SSD",
-        "High Speed"
-      ],
-      "value_score": 7.8,
-      "ai_verdict": "Blazing fast PCIe 5.0 storage for enthusiasts needing top-tier transfer speeds.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20592204-spatium-m560-pcie-5-0-nvme-m-2-2tb-ssd-279-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-memory-390116",
-      "region": "US",
-      "store": "Slickdeals",
-      "category": "memory",
-      "condition": "refurbished",
-      "title": "(Grade A Refurb) Lenovo ThinkPad P14s Gen 2: 14\" FHD IPS. i5-1135G7, NVIDIA Quadro T500 (4GB), 16GB DDR4, 256GB SSD",
-      "price": 299.99,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "14\" FHD IPS",
-        "i5-1135G7",
-        "16GB DDR4",
-        "256GB SSD"
-      ],
-      "value_score": 7.5,
-      "ai_verdict": "Decent budget refurbished business laptop for daily productivity.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20597013-grade-a-refurb-lenovo-thinkpad-p14s-gen-2-14-fhd-ips-i5-1135g7-nvidia-quadro-t500-4gb-16gb-ddr4-256gb-ssd-299-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-memory-593893",
-      "region": "US",
-      "store": "BestBuy",
-      "category": "memory",
-      "condition": "new",
-      "title": "MSI Claw 8 AI+ A2VM Gaming Handheld: 8\" FHD+, Ultra 7-258V, Arc 140V, 32GB, 1TB",
-      "price": 1050.0,
-      "original_price": 0,
-      "discount_pct": 15,
-      "specs": [
-        "8\" FHD+ 120Hz",
-        "Intel Ultra 7",
-        "32GB RAM",
-        "1TB SSD"
-      ],
-      "value_score": 7.2,
-      "ai_verdict": "Solid handheld upgrade with generous RAM, though heavily priced.",
-      "image": "",
-      "url": "https://slickdeals.net/f/20597601-msi-claw-8-ai-a2vm-gaming-handheld-8-fhd-ultra-7-258v-arc-140v-32gb-1tb-1050-free-s-h?utm_source=rss&utm_content=def&utm_medium=RSS2"
-    },
-    {
-      "id": "us-sd-memory-57594",
+      "id": "us-sd-memory-234663",
       "region": "US",
       "store": "BestBuy",
       "category": "memory",
@@ -2497,13 +2536,76 @@
         "RTX 5070",
         "16GB DDR5"
       ],
-      "value_score": 7.0,
-      "ai_verdict": "High-end gaming laptop performance, but steep pricing even as a refurb.",
-      "image": "",
+      "value_score": 8.0,
+      "ai_verdict": "Powerful gaming performance with high-end hardware, though it carries a typical early-adopter price.",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5070.12g.pl.infinity3_d04dd92d2026475ba0d1a7292f266a46.png",
       "url": "https://slickdeals.net/f/20579121-asus-tuf-a16-16-fhd-165hz-ips-ryzen-9-8940hx-rtx-5070-16gb-ddr5-512gb-ssd-1499-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-memory-109107",
+      "id": "us-sd-memory-537854",
+      "region": "US",
+      "store": "BestBuy",
+      "category": "memory",
+      "condition": "new",
+      "title": "MSI Claw 8 AI+ A2VM Gaming Handheld: 8\" FHD+, Ultra 7-258V, Arc 140V, 32GB, 1TB",
+      "price": 1050.0,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "8\" FHD+",
+        "Ultra 7-258V",
+        "32GB RAM",
+        "1TB SSD"
+      ],
+      "value_score": 7.5,
+      "ai_verdict": "A solid handheld upgrade with plenty of RAM and storage, though the price point is steep.",
+      "image": "https://tse4.mm.bing.net/th/id/OIF.6VDuoLS25kQCNT2xJFdnMQ?w=170&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20597601-msi-claw-8-ai-a2vm-gaming-handheld-8-fhd-ultra-7-258v-arc-140v-32gb-1tb-1050-free-s-h?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-memory-493574",
+      "region": "US",
+      "store": "Slickdeals",
+      "category": "memory",
+      "condition": "refurbished",
+      "title": "(Grade A Refurb) Lenovo ThinkPad P14s Gen 2: 14\" FHD IPS. i5-1135G7, NVIDIA Quadro T500 (4GB), 16GB DDR4, 256GB SSD",
+      "price": 299.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "14\" FHD IPS",
+        "i5-1135G7",
+        "16GB RAM",
+        "256GB SSD"
+      ],
+      "value_score": 7.0,
+      "ai_verdict": "A reliable refurbished business laptop offering good build quality for basic productivity.",
+      "image": "https://tse2.mm.bing.net/th/id/OIP.kN6Zm093MlCUhrDdkYRtFAHaGm?w=208&h=186&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20597013-grade-a-refurb-lenovo-thinkpad-p14s-gen-2-14-fhd-ips-i5-1135g7-nvidia-quadro-t500-4gb-16gb-ddr4-256gb-ssd-299-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-memory-760163",
+      "region": "US",
+      "store": "Slickdeals",
+      "category": "memory",
+      "condition": "new",
+      "title": "SPATIUM M560 PCIe 5.0 NVMe M.2 2TB SSD",
+      "price": 279.99,
+      "original_price": 0,
+      "discount_pct": 15,
+      "specs": [
+        "PCIe 5.0",
+        "NVMe M.2",
+        "2TB SSD",
+        "High Speed"
+      ],
+      "value_score": 6.5,
+      "ai_verdict": "Blazing fast PCIe 5.0 storage speeds, though pricing is still hard to justify over PCIe 4.0 options.",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.mq4rxFiA1FN3rIxq3QDazAHaF7?w=275&h=220&c=7&r=0&o=7&pid=1.7&rm=3",
+      "url": "https://slickdeals.net/f/20592204-spatium-m560-pcie-5-0-nvme-m-2-2tb-ssd-279-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
+    },
+    {
+      "id": "us-sd-memory-252521",
       "region": "US",
       "store": "Amazon",
       "category": "memory",
@@ -2515,16 +2617,16 @@
       "specs": [
         "Thunderbolt 5",
         "NVMe Enclosure",
-        "CubeDock",
-        "Silver"
+        "Silver",
+        "CubeDock"
       ],
-      "value_score": 6.5,
-      "ai_verdict": "A niche and pricey dock for early adopters of Thunderbolt 5.",
-      "image": "",
+      "value_score": 6.0,
+      "ai_verdict": "This premium Thunderbolt 5 dock offers cutting-edge connectivity but remains quite expensive for general users.",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.AM5mI1YgnP4VPefPSo5KVwHaI8?w=142&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://slickdeals.net/f/20601561-satechi-thunderbolt-5-cubedock-with-built-in-nvme-ssd-enclosure-silver-ymmv-287-99?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
-      "id": "us-sd-memory-806964",
+      "id": "us-sd-memory-801368",
       "region": "US",
       "store": "eBay",
       "category": "memory",
@@ -2539,9 +2641,9 @@
         "512GB SSD",
         "Refurbished"
       ],
-      "value_score": 6.0,
-      "ai_verdict": "Basic entry-level desktop suited only for light web browsing.",
-      "image": "",
+      "value_score": 5.5,
+      "ai_verdict": "Basic refurbished desktop setup that works for light tasks, but performance is strictly entry-level.",
+      "image": "https://tse2.mm.bing.net/th?id=OIF.%2bwyuNFuruqL0kcGzrUX%2btA&w=197&h=197&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://slickdeals.net/f/20597268-acer-xc-1715-twln-ub11-intel-n150-8gb-512gb-ssd-refurbished-156-3-free-ship?utm_source=rss&utm_content=def&utm_medium=RSS2"
     },
     {
@@ -2562,7 +2664,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Top EU price-per-frame GPU in the 600 EUR bracket.",
-      "image": "",
+      "image": "https://tse3.mm.bing.net/th/id/OIF.vycIq5lt49jg4VFfCEWFcA?w=160&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.mindfactory.de/search_result.php?search_query=RX+9070+XT"
     },
     {
@@ -2583,7 +2685,7 @@
       ],
       "value_score": 9.1,
       "ai_verdict": "Efficient 1440p GPU with 30% used savings on eBay Germany.",
-      "image": "",
+      "image": "https://tse2.mm.bing.net/th/id/OIP.v8zqZCjz6xjx0RidV1ZO9AHaEh?w=267&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.de/sch/i.html?_nkw=RTX+4070&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
@@ -2604,7 +2706,7 @@
       ],
       "value_score": 9.0,
       "ai_verdict": "Open-box Warehouse deal with full Amazon EU return protection.",
-      "image": "",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.NezOJDhOnDhO_022BJ29oQHaHa?w=175&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.amazon.de/s?k=RX+7800+XT"
     },
     {
@@ -2625,7 +2727,7 @@
       ],
       "value_score": 8.9,
       "ai_verdict": "16GB VRAM Blackwell card discounted below 450 EUR.",
-      "image": "",
+      "image": "https://cdn.hstatic.net/products/200000420363/v.5060ti.16g.gg.wf.max.oc1_686f9a5b2d3648c98797ec226b1278c8.png",
       "url": "https://www.caseking.de/search?q=RTX+5060+Ti+16GB"
     },
     {
@@ -2646,7 +2748,7 @@
       ],
       "value_score": 9.5,
       "ai_verdict": "True local-dimming HDR1000 monitor at entry-level IPS pricing.",
-      "image": "",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.SQsU4u5z0HiUBWeIR4FxggHaIE?w=169&h=185&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.de/sch/i.html?_nkw=AOC+Q27G3XMN&LH_BIN=1"
     },
     {
@@ -2667,7 +2769,7 @@
       ],
       "value_score": 9.4,
       "ai_verdict": "Sharp Nano IPS 180Hz panel at nearly 30% off in Europe.",
-      "image": "",
+      "image": "https://tse2.mm.bing.net/th/id/OIP.l6SP5w6HX48GYecf2tH48wHaFj?w=268&h=201&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.alternate.de/listing.xhtml?q=27GS85Q"
     },
     {
@@ -2688,7 +2790,7 @@
       ],
       "value_score": 9.3,
       "ai_verdict": "Strong EU OLED price drop saving 180 EUR.",
-      "image": "",
+      "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp",
       "url": "https://www.amazon.de/s?k=MSI+271QPX"
     },
     {
@@ -2709,7 +2811,7 @@
       ],
       "value_score": 9.1,
       "ai_verdict": "Top gaming CPU in Europe discounted below launch price.",
-      "image": "",
+      "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg",
       "url": "https://www.mindfactory.de/search_result.php?search_query=9800X3D"
     },
     {
@@ -2730,7 +2832,7 @@
       ],
       "value_score": 9.0,
       "ai_verdict": "Great cheap entry onto the upgradable AM5 platform.",
-      "image": "",
+      "image": "https://tse1.mm.bing.net/th?id=OIF.bJxVZz%2fVwyHW2um7N1uIyA&w=169&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.ebay.de/sch/i.html?_nkw=Ryzen+7600X&LH_BIN=1&LH_ItemCondition=3000"
     },
     {
@@ -2751,7 +2853,7 @@
       ],
       "value_score": 9.2,
       "ai_verdict": "High-endurance 2TB gaming SSD well below normal EU pricing.",
-      "image": "",
+      "image": "https://tse2.mm.bing.net/th?id=OIF.9T%2b6BjAabcCka7YVz9533A&w=249&h=187&c=7&r=0&o=7&pid=1.7&rm=3",
       "url": "https://www.cyberport.de/suche.html?query=SN850X+2TB"
     }
   ]
