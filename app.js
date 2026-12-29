@@ -15,6 +15,7 @@ const CURRENCY_CONFIG = {
   PL: { locale: "pl-PL", currency: "PLN", maxDigits: 0 },
   RO: { locale: "ro-RO", currency: "RON", maxDigits: 0 },
   CZ: { locale: "cs-CZ", currency: "CZK", maxDigits: 0 },
+  HU: { locale: "hu-HU", currency: "HUF", maxDigits: 0 },
   JP: { locale: "ja-JP", currency: "JPY", maxDigits: 0 },
   KR: { locale: "ko-KR", currency: "KRW", maxDigits: 0 },
   TW: { locale: "zh-TW", currency: "TWD", maxDigits: 0 },
@@ -34,12 +35,14 @@ const CURRENCY_CONFIG = {
 let allDeals = [];
 let activeCategory = "all";
 let activeCondition = "all";
+let activeStore = "all";
 
 const regionSelect = document.getElementById("regionSelect");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const minPriceInput = document.getElementById("minPrice");
 const maxPriceInput = document.getElementById("maxPrice");
+const storePillsEl = document.getElementById("storePills");
 const dealsList = document.getElementById("dealsList");
 const resultsCount = document.getElementById("resultsCount");
 const lastUpdatedEl = document.getElementById("lastUpdated");
@@ -51,6 +54,19 @@ function formatMoney(amount, region) {
     currency: cfg.currency,
     maximumFractionDigits: cfg.maxDigits
   }).format(amount);
+}
+
+function updateStorePills() {
+  const region = regionSelect.value;
+  const stores = [...new Set(
+    allDeals.filter((d) => d.region === region).map((d) => d.store)
+  )].sort();
+
+  const buttons = [`<button class="store-pill ${activeStore === "all" ? "active" : ""}" data-store="all">All Stores</button>`];
+  stores.forEach((st) => {
+    buttons.push(`<button class="store-pill ${activeStore === st ? "active" : ""}" data-store="${escapeHtml(st)}">${escapeHtml(st)}</button>`);
+  });
+  storePillsEl.innerHTML = buttons.join("");
 }
 
 async function loadDeals() {
@@ -68,6 +84,7 @@ async function loadDeals() {
     console.warn("Failed to fetch deals.json:", err);
     allDeals = [];
   }
+  updateStorePills();
   renderDeals();
 }
 
@@ -83,6 +100,7 @@ function renderDeals() {
     if (item.region !== region) return false;
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
     if (activeCondition !== "all" && cond !== activeCondition) return false;
+    if (activeStore !== "all" && item.store !== activeStore) return false;
     if (!isNaN(minP) && item.price < minP) return false;
     if (!isNaN(maxP) && item.price > maxP) return false;
 
@@ -110,7 +128,7 @@ function renderDeals() {
   resultsCount.textContent = `Showing ${filtered.length} deal${filtered.length === 1 ? "" : "s"} in ${region}`;
 
   if (filtered.length === 0) {
-    dealsList.innerHTML = `<div class="empty-state">No hardware deals match your filters right now. Try switching Condition or clearing your search!</div>`;
+    dealsList.innerHTML = `<div class="empty-state">No hardware deals match your filters right now. Try switching Store, Condition, or clearing your search!</div>`;
     return;
   }
 
@@ -193,7 +211,21 @@ document.getElementById("conditionPills").addEventListener("click", (e) => {
   renderDeals();
 });
 
-[regionSelect, sortSelect].forEach((el) => el.addEventListener("change", renderDeals));
+storePillsEl.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("store-pill")) return;
+  document.querySelectorAll(".store-pill").forEach((p) => p.classList.remove("active"));
+  e.target.classList.add("active");
+  activeStore = e.target.dataset.store;
+  renderDeals();
+});
+
+regionSelect.addEventListener("change", () => {
+  activeStore = "all";
+  updateStorePills();
+  renderDeals();
+});
+
+sortSelect.addEventListener("change", renderDeals);
 [searchInput, minPriceInput, maxPriceInput].forEach((el) => el.addEventListener("input", renderDeals));
 
 loadDeals();
