@@ -10,6 +10,7 @@
   --accent-hover: #e59b62;
   --good: #52b788;
   --mid: #e9c46a;
+  --used: #8ecae6;
   --img-bg: #faf6f2;
 }
 
@@ -29,7 +30,6 @@ body {
   padding: 0 20px;
 }
 
-/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -119,7 +119,6 @@ input:focus, select:focus {
   padding-left: 36px;
 }
 
-/* Controls Panel */
 .main-content {
   padding-top: 24px;
   padding-bottom: 48px;
@@ -135,13 +134,26 @@ input:focus, select:focus {
   gap: 14px;
 }
 
-.category-pills {
+.category-pills, .condition-pills {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.pill {
+.condition-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pill, .cond-pill {
   background: var(--bg-input);
   color: var(--text-muted);
   border: 1px solid var(--border);
@@ -153,7 +165,12 @@ input:focus, select:focus {
   transition: all 0.2s;
 }
 
-.pill:hover {
+.cond-pill {
+  padding: 5px 13px;
+  font-size: 0.82rem;
+}
+
+.pill:hover, .cond-pill:hover {
   color: var(--text-main);
   border-color: var(--accent);
 }
@@ -161,6 +178,12 @@ input:focus, select:focus {
 .pill.active {
   background: var(--accent);
   color: #16100c;
+  border-color: var(--accent);
+}
+
+.cond-pill.active {
+  background: #3a2a20;
+  color: var(--text-main);
   border-color: var(--accent);
 }
 
@@ -204,7 +227,6 @@ input:focus, select:focus {
   color: var(--text-muted);
 }
 
-/* Deal List Cards */
 .deals-list {
   display: flex;
   flex-direction: column;
@@ -277,6 +299,32 @@ input:focus, select:focus {
   text-transform: uppercase;
 }
 
+.cond-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.cond-new {
+  background: rgba(82, 183, 136, 0.14);
+  color: var(--good);
+  border: 1px solid rgba(82, 183, 136, 0.3);
+}
+
+.cond-refurbished {
+  background: rgba(233, 196, 106, 0.14);
+  color: var(--mid);
+  border: 1px solid rgba(233, 196, 106, 0.3);
+}
+
+.cond-used {
+  background: rgba(142, 202, 230, 0.14);
+  color: var(--used);
+  border: 1px solid rgba(142, 202, 230, 0.3);
+}
+
 .top-tag {
   background: rgba(217, 138, 78, 0.18);
   color: var(--accent);
@@ -314,7 +362,6 @@ input:focus, select:focus {
   color: var(--text-muted);
 }
 
-/* Right Price & AI Score Column */
 .deal-action {
   display: flex;
   flex-direction: column;
