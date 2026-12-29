@@ -26,32 +26,33 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Search RTX 5070, OLED, eBay, Mindfactory..." />
+          <input type="text" id="searchInput" placeholder="Search RTX 5070, OLED, Mindfactory, GearVN..." />
         </div>
 
         <select id="regionSelect" aria-label="Select Region">
           <optgroup label="Southeast Asia">
             <option value="VN" selected>🇻🇳 Vietnam (VND)</option>
-            <option value="SG">🇸🇬 Singapore (SGD)</option>
-            <option value="MY">🇲🇾 Malaysia (MYR)</option>
             <option value="TH">🇹🇭 Thailand (THB)</option>
-            <option value="PH">🇵🇭 Philippines (PHP)</option>
             <option value="ID">🇮🇩 Indonesia (IDR)</option>
+            <option value="PH">🇵🇭 Philippines (PHP)</option>
+            <option value="MY">🇲🇾 Malaysia (MYR)</option>
+            <option value="SG">🇸🇬 Singapore (SGD)</option>
           </optgroup>
           <optgroup label="North America">
             <option value="US">🇺🇸 United States (USD)</option>
             <option value="CA">🇨🇦 Canada (CAD)</option>
           </optgroup>
           <optgroup label="EU / Western &amp; Central Europe">
-            <option value="EU">🇪🇺 EU - DE / FR / NL (EUR)</option>
+            <option value="EU">🇪🇺 EU - DE / FR / NL / ES / IT (EUR)</option>
           </optgroup>
           <optgroup label="United Kingdom">
             <option value="UK">🇬🇧 United Kingdom (GBP)</option>
           </optgroup>
           <optgroup label="Eastern Europe">
             <option value="PL">🇵🇱 Poland (PLN)</option>
+            <option value="CZ">🇨🇿 Czechia / SK (CZK)</option>
             <option value="RO">🇷🇴 Romania (RON)</option>
-            <option value="CZ">🇨🇿 Czechia (CZK)</option>
+            <option value="HU">🇭🇺 Hungary (HUF)</option>
           </optgroup>
           <optgroup label="East Asia">
             <option value="JP">🇯🇵 Japan (JPY)</option>
@@ -102,6 +103,11 @@
           <button class="cond-pill" data-cond="refurbished">🔧 Refurbished</button>
           <button class="cond-pill" data-cond="used">📦 Used</button>
         </div>
+      </div>
+
+      <div class="store-row" id="storeRow">
+        <span class="filter-label">Stores:</span>
+        <div class="store-pills" id="storePills"></div>
       </div>
 
       <div class="filter-row">
