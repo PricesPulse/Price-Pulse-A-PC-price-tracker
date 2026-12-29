@@ -43,21 +43,16 @@ SLICKDEALS_FEEDS = [
 ]
 
 REGIONAL_RSS_FEEDS = [
-    # UK
     ("UK", "£", "https://www.hotukdeals.com/rss/new", [("Scan", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("Currys", ["currys"]), ("Box", ["box.co.uk"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
     ("UK", "£", "https://www.hotukdeals.com/rss/hot", [("Scan", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("Currys", ["currys"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
-    # EU (DE, FR, NL)
     ("EU", "€", "https://www.mydealz.de/rss/new", [("Mindfactory", ["mindfactory"]), ("Caseking", ["caseking"]), ("Alternate", ["alternate"]), ("Cyberport", ["cyberport"]), ("Notebooksbilliger", ["notebooksbilliger", "nbb"]), ("eBay DE", ["ebay"]), ("Amazon DE", ["amazon"])], "MyDealz EU"),
     ("EU", "€", "https://www.dealabs.com/rss/new", [("LDLC", ["ldlc"]), ("TopAchat", ["topachat"]), ("Materiel.net", ["materiel"]), ("Amazon FR", ["amazon"]), ("eBay FR", ["ebay"])], "Dealabs FR"),
     ("EU", "€", "https://nl.pepper.com/rss/new", [("Megekko", ["megekko"]), ("Alternate NL", ["alternate"]), ("Coolblue", ["coolblue"]), ("Amazon NL", ["amazon"])], "Pepper NL"),
-    # Poland
     ("PL", "zł", "https://www.pepper.pl/rss/new", [("x-kom", ["x-kom"]), ("Morele", ["morele"]), ("Komputronik", ["komputronik"]), ("Allegro", ["allegro"]), ("Amazon PL", ["amazon"])], "Pepper PL"),
-    # Australia
     ("AU", "$", "https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PCCaseGear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])], "OzBargain"),
 ]
 
 # ---------------- SUBREGION METADATA & POPULAR LOCAL STORES ----------------
-# rate = approx local currency per 1 USD; round_to = clean local price rounding
 SUBREGION_CONFIG = {
     "US": {"rate": 1.0, "round_to": 1, "stores": {
         "new": [("Amazon", "https://www.amazon.com/s?k={q}"), ("Newegg", "https://www.newegg.com/p/pl?d={q}"), ("BestBuy", "https://www.bestbuy.com/site/searchpage.jsp?st={q}"), ("Micro Center", "https://www.microcenter.com/search/search_results.aspx?Ntt={q}"), ("B&H Photo", "https://www.bhphotovideo.com/c/search?q={q}")],
@@ -191,26 +186,21 @@ SUBREGION_CONFIG = {
     }},
 }
 
-# Global hardware catalog used to populate localized New/Refurbished/Used picks per region
 GLOBAL_HARDWARE_MODELS = [
-    # GPUs
     ("gpu", "new", "NVIDIA GeForce RTX 5070 12GB GDDR7 OC", 549, 599, ["12GB GDDR7", "DLSS 4", "PCIe 5.0"], "Strong 1440p Blackwell price-to-performance."),
     ("gpu", "new", "AMD Radeon RX 9070 XT 16GB GDDR6", 599, 679, ["16GB GDDR6", "RDNA 4", "FSR 4"], "Top-tier 1440p/4K raster value with 16GB VRAM."),
     ("gpu", "new", "NVIDIA GeForce RTX 5060 Ti 16GB GDDR7", 429, 479, ["16GB GDDR7", "DLSS 4", "Dual Fan"], "Future-proof 16GB VRAM mid-range gaming card."),
     ("gpu", "refurbished", "RTX 4070 Ti 12GB Gaming OC (Refurbished)", 519, 799, ["12GB GDDR6X", "DLSS 3.5", "Refurb"], "Certified refurbished high-FPS 1440p card well below MSRP."),
     ("gpu", "used", "AMD Radeon RX 7800 XT 16GB GDDR6 (Used)", 369, 499, ["16GB GDDR6", "RDNA 3", "Used"], "Unbeatable 16GB VRAM value on the secondhand market."),
     ("gpu", "used", "NVIDIA GeForce RTX 4070 Super 12GB (Used)", 449, 599, ["12GB GDDR6X", "220W TDP", "Used"], "Efficient 1440p ray-tracing performer with strong used savings."),
-    # Monitors
     ("monitor", "new", "LG UltraGear 27\" QHD 180Hz Nano IPS Monitor", 239, 349, ["27\" Nano IPS", "1440p", "180Hz", "1ms"], "Crisp fast-IPS 1440p sweet spot at a steep discount."),
     ("monitor", "new", "MSI MAG 271QPX 27\" QD-OLED 240Hz Monitor", 549, 699, ["27\" QD-OLED", "240Hz", "0.03ms", "1440p"], "True OLED contrast and esports motion clarity.", "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp"),
     ("monitor", "new", "Alienware AW2725DF 27\" QD-OLED 360Hz Monitor", 629, 899, ["27\" QD-OLED", "360Hz", "0.03ms"], "Competitive 360Hz QD-OLED discounted heavily.", "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/spi/ng/monitor-alienware-aw2725df-black-relsize-500-ng.psd?fmt=jpg&wid=500&hei=367"),
     ("monitor", "refurbished", "Acer Nitro XV272U 27\" WQHD 180Hz IPS (Refurbished)", 149, 299, ["27\" IPS", "1440p", "180Hz", "Refurb"], "Half-price refurbished 1440p 180Hz IPS display."),
     ("monitor", "used", "Dell G2724D 27\" QHD 165Hz Fast IPS (Used)", 135, 249, ["27\" IPS", "1440p", "165Hz", "Used"], "Reliable budget 1440p gaming monitor secondhand."),
-    # CPUs
     ("cpu", "new", "AMD Ryzen 7 9800X3D 8-Core AM5 CPU", 449, 479, ["8C / 16T", "3D V-Cache", "AM5"], "Fastest gaming CPU available with rare discount.", "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg"),
     ("cpu", "new", "AMD Ryzen 5 7600 6-Core AM5 Processor", 179, 229, ["6C / 12T", "AM5", "5.1 GHz"], "Best entry-level AM5 gaming CPU value."),
     ("cpu", "used", "AMD Ryzen 7 7800X3D 8-Core AM5 (Used)", 299, 449, ["8C / 16T", "3D V-Cache", "Used"], "Elite gaming FPS per dollar on the used market.", "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d-front.jpg"),
-    # Memory / Storage
     ("memory", "new", "32GB (2x16GB) DDR5 6000MHz CL30 Kit", 85, 115, ["32GB DDR5", "6000 MT/s", "CL30"], "Sweet-spot low-latency DDR5 memory kit."),
     ("memory", "new", "WD_BLACK SN850X 2TB PCIe 4.0 NVMe SSD", 129, 179, ["2TB NVMe", "7300 MB/s", "PCIe 4.0"], "High-endurance Gen4 gaming SSD at steep savings."),
     ("memory", "refurbished", "Samsung 990 PRO 2TB NVMe SSD (Refurbished)", 119, 189, ["2TB NVMe", "7450 MB/s", "Refurb"], "Flagship Gen4 SSD at budget 2TB pricing.", "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$"),
@@ -234,36 +224,38 @@ def detect_condition(text):
     t = (text or "").lower()
     if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "b-ware", "generalüberholt", "warehouse", "retoure", "renewed", "resigilat", "rozbaleno"]):
         return "refurbished"
-    if any(k in t for k in ["used", "pre-owned", "gebraucht", "second hand", "bekas", "usado", "używane"]):
+    if any(k in t for k in ["[cũ]", "hàng cũ", "cũ ", "(cũ)", "used", "pre-owned", "gebraucht", "second hand", "2nd", "like new", "bekas", "usado", "używane"]):
         return "used"
     return "new"
 
 
 def detect_category(title, default_cat="auto"):
     t = (title or "").lower().strip()
-    if re.search(r"^(pc |bộ pc|bộ máy|máy bộ|combo |laptop)", t):
+    if re.search(r"^(pc |bộ pc|bộ máy|máy bộ|máy chủ|combo |laptop)", t):
         return None
     bad_words = [
         "laptop", "notebook", "macbook", "máy tính xách tay", "arm ", "giá treo", "tay đỡ",
         "cáp ", "dây ", "cable", "tản nhiệt", "keo tản", "vệ sinh", "desk", "chair",
         "giá đỡ", "riser", "vỏ máy", "chuột ", "bàn phím", "tai nghe", "mouse", "keyboard",
         "ghế ", "balo", "túi ", "lót chuột", "soundbar", "speaker", "webcam", "prebuilt",
-        "desktop pc", "gaming pc", "mini pc", "all-in-one"
+        "desktop pc", "gaming pc", "mini pc", "all-in-one", "mainboard", "bo mạch",
+        "máy chủ", "server", "hdd ", "nas ", "aio ", "cooler"
     ]
     if any(b in t for b in bad_words):
         return None
 
-    if default_cat in ("gpu", "monitor", "cpu", "memory"):
-        return default_cat
-
-    if any(k in t for k in ["card màn hình", "card man hinh", "card đồ họa", "grafikkarte", "vga", "rtx ", "rtx4", "rtx5", "gtx", "radeon", "rx 6", "rx 7", "rx 9"]):
-        return "gpu"
-    if any(k in t for k in ["màn hình", "man hinh", "monitor", "oled", "qd-oled", "ultragear", "odyssey"]):
+    # Always trust explicit hardware keywords in title first
+    if any(k in t for k in ["màn hình", "man hinh", "monitor", "qd-oled", "ultragear", "odyssey"]):
         return "monitor"
+    if any(k in t for k in ["card màn hình", "card man hinh", "card đồ họa", "grafikkarte", "vga", "rtx", "gtx", "radeon", "rx 6", "rx 7", "rx 9"]):
+        return "gpu"
     if any(k in t for k in ["cpu ", "vi xử lý", "prozessor", "ryzen ", "core i3", "core i5", "core i7", "core i9", "core ultra"]):
         return "cpu"
-    if any(k in t for k in ["ddr4", "ddr5", "ssd ", "nvme", "ổ cứng", "arbeitsspeicher"]):
+    if any(k in t for k in ["ddr4", "ddr5", "ssd ", "nvme", "ram pc", "ổ cứng ssd", "arbeitsspeicher"]):
         return "memory"
+
+    if default_cat in ("gpu", "monitor", "cpu", "memory"):
+        return default_cat
     return None
 
 
@@ -560,7 +552,7 @@ def build_region_listings(region_code):
     return listings
 
 
-# ---------------- GEMINI AI RANKER (For Live Scraped Deals) ----------------
+# ---------------- GEMINI AI RANKER ----------------
 def rate_live_bucket_with_gemini(client, region, category, items):
     if not items:
         return []
@@ -568,6 +560,7 @@ def rate_live_bucket_with_gemini(client, region, category, items):
     needs_ai = [d for d in candidates if not d.get("specs")]
 
     if client and needs_ai:
+        batch = needs_ai[:20]  # Keep batch at 20 so JSON never gets truncated
         payload = [
             {
                 "id": d["id"],
@@ -577,7 +570,7 @@ def rate_live_bucket_with_gemini(client, region, category, items):
                 "price": d["price"],
                 "discount_pct": d["discount_pct"],
             }
-            for d in needs_ai[:30]
+            for d in batch
         ]
         prompt = (
             f"You are a PC hardware expert evaluating {category.upper()} deals in {region}.\n"
@@ -596,7 +589,7 @@ def rate_live_bucket_with_gemini(client, region, category, items):
             )
             raw = re.sub(r"^```json|```$", "", resp.text.strip(), flags=re.MULTILINE).strip()
             rated_map = {item["id"]: item for item in json.loads(raw)}
-            for d in needs_ai:
+            for d in batch:
                 if d["id"] in rated_map:
                     ai = rated_map[d["id"]]
                     d["specs"] = ai.get("specs", [])[:4]
@@ -630,13 +623,13 @@ def main():
 
     final_deals = []
 
-    # 1. Vietnam (100% live VN stores + Gemini AI top 20 per category)
+    # 1. Vietnam
     for cat in ("gpu", "monitor", "cpu", "memory"):
         cat_vn = [d for d in vn_items if d["category"] == cat]
         if cat_vn:
             final_deals.extend(rate_live_bucket_with_gemini(client, "VN", cat, cat_vn))
 
-    # 2. All 26 International Subregions (Live RSS where available + localized local-store deals)
+    # 2. All 26 International Subregions
     for reg in SUBREGION_CONFIG:
         live_pool = us_live if reg == "US" else rss_by_region.get(reg, [])
         base_pool = build_region_listings(reg)
@@ -644,7 +637,6 @@ def main():
         for cat in ("gpu", "monitor", "cpu", "memory"):
             cat_pool = [d for d in combined if d["category"] == cat]
             if cat_pool:
-                # Only call Gemini on live RSS items (baseline items already have specs)
                 final_deals.extend(rate_live_bucket_with_gemini(client, reg, cat, cat_pool))
 
     resolve_missing_images(final_deals, vn_items)
