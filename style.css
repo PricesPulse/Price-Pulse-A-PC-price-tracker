@@ -1,17 +1,42 @@
 :root {
   --bg-main: #16100c;
+  --bg-nav: rgba(22, 16, 12, 0.92);
   --bg-card: #221914;
   --bg-card-hover: #2a1f19;
   --bg-input: #1b130f;
   --border: #382920;
+  --border-hover: #543d30;
+  --pill-active-bg: #3a2a20;
+  --store-badge-bg: #31231b;
+  --store-badge-border: #493428;
   --text-main: #f6f1ec;
   --text-muted: #b7a79b;
   --accent: #d98a4e;
   --accent-hover: #e59b62;
+  --accent-text: #16100c;
   --good: #52b788;
   --mid: #e9c46a;
   --used: #8ecae6;
   --img-bg: #faf6f2;
+}
+
+/* Turquoise & Navy theme for Handhelds, Laptops & Phones */
+body.mode-mobile {
+  --bg-main: #071124;
+  --bg-nav: rgba(7, 17, 36, 0.92);
+  --bg-card: #0f1e3d;
+  --bg-card-hover: #152952;
+  --bg-input: #0a162e;
+  --border: #1e3766;
+  --border-hover: #2b4d8c;
+  --pill-active-bg: #17345e;
+  --store-badge-bg: #112a4a;
+  --store-badge-border: #20497a;
+  --text-main: #f2f9fc;
+  --text-muted: #9eb7d4;
+  --accent: #2ec4b6;
+  --accent-hover: #4be0d2;
+  --accent-text: #061326;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,6 +47,7 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -34,10 +60,17 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(22, 16, 12, 0.92);
+  background: var(--bg-nav);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0;
+  padding: 14px 0 12px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .nav-inner {
@@ -59,7 +92,8 @@ body {
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(217, 138, 78, 0.7);
+  box-shadow: 0 0 14px var(--accent);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .brand h1 {
@@ -107,7 +141,7 @@ input, select {
   font-family: inherit;
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.3s;
 }
 
 input:focus, select:focus {
@@ -119,6 +153,64 @@ input:focus, select:focus {
   padding-left: 36px;
 }
 
+/* Sliding Mode Switch */
+.mode-slider-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mode-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.slider-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--accent);
+  border-radius: 999px;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+  z-index: 1;
+}
+
+.mode-slider.mobile-active .slider-thumb {
+  transform: translateX(100%);
+}
+
+.mode-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-btn.active {
+  color: var(--accent-text);
+}
+
+/* Controls Panel */
 .main-content {
   padding-top: 24px;
   padding-bottom: 48px;
@@ -132,6 +224,7 @@ input:focus, select:focus {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .category-pills, .condition-pills, .store-pills {
@@ -177,14 +270,43 @@ input:focus, select:focus {
 
 .pill.active {
   background: var(--accent);
-  color: #16100c;
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
 .cond-pill.active, .store-pill.active {
-  background: #3a2a20;
+  background: var(--pill-active-bg);
   color: var(--text-main);
   border-color: var(--accent);
+}
+
+.prebuilt-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s;
+}
+
+.prebuilt-toggle:hover {
+  border-color: var(--accent);
+}
+
+.prebuilt-toggle input {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .filter-row {
@@ -242,17 +364,17 @@ input:focus, select:focus {
   grid-template-columns: 128px 1fr auto;
   gap: 18px;
   align-items: center;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.25s ease;
 }
 
 .deal-card:hover {
   background: var(--bg-card-hover);
-  border-color: #543d30;
+  border-color: var(--border-hover);
   transform: translateY(-2px);
 }
 
 .deal-card.top-pick {
-  border-color: rgba(217, 138, 78, 0.55);
+  border-color: var(--accent);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -289,9 +411,9 @@ input:focus, select:focus {
 }
 
 .store-badge {
-  background: #31231b;
+  background: var(--store-badge-bg);
   color: var(--accent);
-  border: 1px solid #493428;
+  border: 1px solid var(--store-badge-border);
   font-size: 0.74rem;
   font-weight: 700;
   padding: 3px 9px;
@@ -332,6 +454,10 @@ input:focus, select:focus {
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 6px;
+}
+
+body.mode-mobile .top-tag {
+  background: rgba(46, 196, 182, 0.18);
 }
 
 .deal-title {
@@ -420,13 +546,13 @@ input:focus, select:focus {
 .buy-btn {
   display: inline-block;
   background: var(--accent);
-  color: #16100c;
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.86rem;
   padding: 9px 16px;
   border-radius: 10px;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
   text-align: center;
   width: 100%;
 }
@@ -470,33 +596,8 @@ input:focus, select:focus {
     text-align: left;
     justify-content: flex-start;
   }
+  .mode-btn {
+    font-size: 0.78rem;
+    padding: 8px 8px;
+  }
 }
-.prebuilt-toggle {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 13px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-main);
-  cursor: pointer;
-  user-select: none;
-  transition: border-color 0.2s;
-}
-
-.prebuilt-toggle:hover {
-  border-color: var(--accent);
-}
-
-.prebuilt-toggle input {
-  width: 15px;
-  height: 15px;
-  padding: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
