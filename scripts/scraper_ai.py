@@ -17,6 +17,7 @@ HEADERS = {
 }
 TOP_PER_CATEGORY = 20
 
+# ---------------- VIETNAM LIVE FEEDS ----------------
 HARAVAN_FEEDS = [
     {"store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
     {"store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
@@ -30,54 +31,189 @@ HARAVAN_FEEDS = [
     {"store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 4},
 ]
 
+# ---------------- LIVE RSS FEEDS (US, UK, EU, AU, PL) ----------------
 SLICKDEALS_FEEDS = [
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rtx", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=radeon", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=gaming+monitor", "monitor"),
-    ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=oled+monitor", "monitor"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=ryzen", "cpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=nvme+ssd", "memory"),
-    ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=ddr5+ram", "memory"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=ebay+gpu", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=refurbished+monitor", "monitor"),
 ]
 
-MYDEALZ_FEEDS = [
-    "https://www.mydealz.de/rss/new",
-    "https://www.mydealz.de/rss/hot",
+REGIONAL_RSS_FEEDS = [
+    # UK
+    ("UK", "£", "https://www.hotukdeals.com/rss/new", [("Scan", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("Currys", ["currys"]), ("Box", ["box.co.uk"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
+    ("UK", "£", "https://www.hotukdeals.com/rss/hot", [("Scan", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("Currys", ["currys"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
+    # EU (DE, FR, NL)
+    ("EU", "€", "https://www.mydealz.de/rss/new", [("Mindfactory", ["mindfactory"]), ("Caseking", ["caseking"]), ("Alternate", ["alternate"]), ("Cyberport", ["cyberport"]), ("Notebooksbilliger", ["notebooksbilliger", "nbb"]), ("eBay DE", ["ebay"]), ("Amazon DE", ["amazon"])], "MyDealz EU"),
+    ("EU", "€", "https://www.dealabs.com/rss/new", [("LDLC", ["ldlc"]), ("TopAchat", ["topachat"]), ("Materiel.net", ["materiel"]), ("Amazon FR", ["amazon"]), ("eBay FR", ["ebay"])], "Dealabs FR"),
+    ("EU", "€", "https://nl.pepper.com/rss/new", [("Megekko", ["megekko"]), ("Alternate NL", ["alternate"]), ("Coolblue", ["coolblue"]), ("Amazon NL", ["amazon"])], "Pepper NL"),
+    # Poland
+    ("PL", "zł", "https://www.pepper.pl/rss/new", [("x-kom", ["x-kom"]), ("Morele", ["morele"]), ("Komputronik", ["komputronik"]), ("Allegro", ["allegro"]), ("Amazon PL", ["amazon"])], "Pepper PL"),
+    # Australia
+    ("AU", "$", "https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PCCaseGear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])], "OzBargain"),
 ]
 
-US_EU_BASELINE = [
-    # US - GPUs
-    {"id": "us-ebay-gpu-1", "region": "US", "store": "eBay", "category": "gpu", "condition": "used", "title": "NVIDIA GeForce RTX 4070 Super 12GB GDDR6X (Tested Working)", "price": 469.00, "original_price": 599.99, "discount_pct": 22, "specs": ["12GB GDDR6X", "RTX 4070S", "DLSS 3.5", "Tested"], "value_score": 9.3, "ai_verdict": "Strong 1440p raster & ray-tracing value on the used eBay market.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=rtx+4070+super&LH_BIN=1&LH_ItemCondition=3000"},
-    {"id": "us-ebay-gpu-2", "region": "US", "store": "eBay", "category": "gpu", "condition": "refurbished", "title": "ZOTAC GAMING GeForce RTX 4070 Ti 12GB Trinity OC (Certified Refurbished)", "price": 549.99, "original_price": 799.99, "discount_pct": 31, "specs": ["12GB GDDR6X", "Triple Fan", "2-Yr Warranty", "Refurb"], "value_score": 9.2, "ai_verdict": "Manufacturer-refurbished 4070 Ti with warranty well below original MSRP.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=rtx+4070+ti+refurbished&LH_BIN=1&LH_ItemCondition=2000"},
-    {"id": "us-ebay-gpu-3", "region": "US", "store": "eBay", "category": "gpu", "condition": "used", "title": "AMD Radeon RX 7800 XT 16GB GDDR6 Gaming Graphics Card", "price": 389.00, "original_price": 499.99, "discount_pct": 22, "specs": ["16GB GDDR6", "RDNA 3", "1440p Ultra", "Used"], "value_score": 9.4, "ai_verdict": "Unbeatable 16GB VRAM price-per-dollar for 1440p gaming on eBay.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=rx+7800+xt&LH_BIN=1&LH_ItemCondition=3000"},
-    {"id": "us-newegg-gpu-1", "region": "US", "store": "Newegg", "category": "gpu", "condition": "new", "title": "MSI Ventus 2X GeForce RTX 5070 12GB GDDR7 OC", "price": 549.99, "original_price": 599.99, "discount_pct": 8, "specs": ["12GB GDDR7", "DLSS 4", "PCIe 5.0", "New"], "value_score": 8.9, "ai_verdict": "Solid MSRP-under-cut on brand new Blackwell 1440p card.", "image": "", "url": "https://www.newegg.com/p/pl?d=RTX+5070"},
-    {"id": "us-amz-gpu-1", "region": "US", "store": "Amazon", "category": "gpu", "condition": "new", "title": "Sapphire PULSE AMD Radeon RX 9070 XT 16GB GDDR6", "price": 599.99, "original_price": 679.99, "discount_pct": 12, "specs": ["16GB GDDR6", "RDNA 4", "FSR 4", "Triple Fan"], "value_score": 9.3, "ai_verdict": "Flagship-tier 1440p/4K raster performance at $80 off list.", "image": "", "url": "https://www.amazon.com/s?k=RX+9070+XT"},
-    {"id": "us-mc-gpu-1", "region": "US", "store": "Micro Center", "category": "gpu", "condition": "new", "title": "ASRock Challenger Radeon RX 9060 XT 16GB GDDR6", "price": 349.99, "original_price": 399.99, "discount_pct": 13, "specs": ["16GB GDDR6", "Dual Fan", "1440p", "New"], "value_score": 9.1, "ai_verdict": "Best budget 16GB brand-new GPU deal under $350.", "image": "", "url": "https://www.microcenter.com/search/search_results.aspx?Ntt=RX+9060+XT"},
-    # US - Monitors
-    {"id": "us-ebay-mon-1", "region": "US", "store": "eBay", "category": "monitor", "condition": "refurbished", "title": "Acer Nitro XV272U 27\" WQHD 180Hz IPS Gaming Monitor (Acer Certified Refurbished)", "price": 149.99, "original_price": 299.99, "discount_pct": 50, "specs": ["27\" IPS", "1440p", "180Hz", "2-Yr Warranty"], "value_score": 9.6, "ai_verdict": "Certified refurb direct from Acer at 50% off with 2-year warranty.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=Acer+Nitro+XV272U+refurbished&LH_BIN=1"},
-    {"id": "us-woot-mon-1", "region": "US", "store": "Woot", "category": "monitor", "condition": "refurbished", "title": "LG UltraGear 27\" OLED QHD 240Hz 0.03ms Gaming Monitor (Factory Reconditioned)", "price": 479.99, "original_price": 849.99, "discount_pct": 44, "specs": ["27\" OLED", "1440p", "240Hz", "0.03ms"], "value_score": 9.5, "ai_verdict": "OLED 240Hz panel under $500 via Amazon's Woot outlet.", "image": "", "url": "https://computers.woot.com"},
-    {"id": "us-bb-mon-1", "region": "US", "store": "BestBuy", "category": "monitor", "condition": "new", "title": "Alienware AW2725DF 27\" QD-OLED 360Hz 1440p Gaming Monitor", "price": 629.99, "original_price": 899.99, "discount_pct": 30, "specs": ["27\" QD-OLED", "360Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Esports-grade 360Hz QD-OLED with $270 instant discount.", "image": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/spi/ng/monitor-alienware-aw2725df-black-relsize-500-ng.psd?fmt=jpg&wid=500&hei=367", "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AW2725DF"},
-    {"id": "us-bh-mon-1", "region": "US", "store": "B&H Photo", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX 27\" QD-OLED 240Hz 1440p Monitor", "price": 549.99, "original_price": 699.99, "discount_pct": 21, "specs": ["27\" QD-OLED", "240Hz", "HDMI 2.1", "USB-C"], "value_score": 9.2, "ai_verdict": "Great color accuracy and 240Hz OLED clarity at $150 off.", "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp", "url": "https://www.bhphotovideo.com/c/search?q=MSI+271QPX"},
-    {"id": "us-ebay-mon-2", "region": "US", "store": "eBay", "category": "monitor", "condition": "used", "title": "Dell G2724D 27\" QHD 165Hz Fast IPS Gaming Monitor (Used)", "price": 135.00, "original_price": 249.99, "discount_pct": 46, "specs": ["27\" Fast IPS", "1440p", "165Hz", "Used"], "value_score": 8.9, "ai_verdict": "Reliable 1440p IPS workhorse for budget builds under $140.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=Dell+G2724D&LH_BIN=1&LH_ItemCondition=3000"},
-    # US - CPUs & Memory
-    {"id": "us-amz-cpu-1", "region": "US", "store": "Amazon", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8-Core 16-Thread AM5 Gaming CPU", "price": 439.00, "original_price": 479.00, "discount_pct": 8, "specs": ["8C / 16T", "3D V-Cache", "AM5", "New"], "value_score": 9.2, "ai_verdict": "Fastest gaming processor on the market discounted below MSRP.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg", "url": "https://www.amazon.com/s?k=9800X3D"},
-    {"id": "us-ebay-cpu-1", "region": "US", "store": "eBay", "category": "cpu", "condition": "used", "title": "AMD Ryzen 7 7800X3D 8-Core AM5 Processor (Used - Clean Pull)", "price": 299.00, "original_price": 449.00, "discount_pct": 33, "specs": ["8C / 16T", "3D V-Cache", "AM5", "Used"], "value_score": 9.4, "ai_verdict": "Elite gaming FPS per dollar under $300 on the used market.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d-front.jpg", "url": "https://www.ebay.com/sch/i.html?_nkw=7800X3D&LH_BIN=1&LH_ItemCondition=3000"},
-    {"id": "us-newegg-mem-1", "region": "US", "store": "Newegg", "category": "memory", "condition": "new", "title": "TEAMGROUP T-Create Expert 32GB (2x16GB) DDR5 6000 CL30", "price": 84.99, "original_price": 109.99, "discount_pct": 23, "specs": ["32GB DDR5", "6000 MT/s", "CL30", "EXPO/XMP"], "value_score": 9.3, "ai_verdict": "Sweet-spot low-latency AM5/Intel DDR5 kit at a steep discount.", "image": "", "url": "https://www.newegg.com/p/pl?d=DDR5+6000+CL30+32GB"},
-    {"id": "us-ebay-mem-1", "region": "US", "store": "eBay", "category": "memory", "condition": "refurbished", "title": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD (Geek Squad Certified Refurbished)", "price": 124.99, "original_price": 189.99, "discount_pct": 34, "specs": ["2TB NVMe", "7450 MB/s", "PCIe 4.0", "Refurb"], "value_score": 9.2, "ai_verdict": "Flagship Gen4 DRAM NVMe drive at budget-tier 2TB pricing.", "image": "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$", "url": "https://www.ebay.com/sch/i.html?_nkw=Samsung+990+Pro+2TB+refurbished&LH_BIN=1"},
+# ---------------- SUBREGION METADATA & POPULAR LOCAL STORES ----------------
+# rate = approx local currency per 1 USD; round_to = clean local price rounding
+SUBREGION_CONFIG = {
+    "US": {"rate": 1.0, "round_to": 1, "stores": {
+        "new": [("Amazon", "https://www.amazon.com/s?k={q}"), ("Newegg", "https://www.newegg.com/p/pl?d={q}"), ("BestBuy", "https://www.bestbuy.com/site/searchpage.jsp?st={q}"), ("Micro Center", "https://www.microcenter.com/search/search_results.aspx?Ntt={q}"), ("B&H Photo", "https://www.bhphotovideo.com/c/search?q={q}")],
+        "refurbished": [("eBay", "https://www.ebay.com/sch/i.html?_nkw={q}+refurbished&LH_BIN=1&LH_ItemCondition=2000"), ("Woot", "https://computers.woot.com"), ("Newegg Refurb", "https://www.newegg.com/p/pl?d={q}+refurbished")],
+        "used": [("eBay", "https://www.ebay.com/sch/i.html?_nkw={q}&LH_BIN=1&LH_ItemCondition=3000")],
+    }},
+    "CA": {"rate": 1.38, "round_to": 5, "stores": {
+        "new": [("Canada Computers", "https://www.canadacomputers.com/en/search?s={q}"), ("Memory Express", "https://www.memoryexpress.com/Search/Products?Search={q}"), ("Newegg CA", "https://www.newegg.ca/p/pl?d={q}"), ("Amazon CA", "https://www.amazon.ca/s?k={q}"), ("BestBuy CA", "https://www.bestbuy.ca/en-ca/search?search={q}")],
+        "refurbished": [("eBay CA", "https://www.ebay.ca/sch/i.html?_nkw={q}+refurbished&LH_BIN=1"), ("BestBuy CA", "https://www.bestbuy.ca/en-ca/search?search={q}+refurbished")],
+        "used": [("eBay CA", "https://www.ebay.ca/sch/i.html?_nkw={q}&LH_BIN=1&LH_ItemCondition=3000")],
+    }},
+    "EU": {"rate": 0.94, "round_to": 1, "stores": {
+        "new": [("Mindfactory", "https://www.mindfactory.de/search_result.php?search_query={q}"), ("Caseking", "https://www.caseking.de/search?q={q}"), ("Alternate", "https://www.alternate.de/listing.xhtml?q={q}"), ("Megekko", "https://www.megekko.nl/zoeken/{q}"), ("LDLC", "https://www.ldlc.com/recherche/{q}/"), ("Amazon DE", "https://www.amazon.de/s?k={q}")],
+        "refurbished": [("Amazon DE", "https://www.amazon.de/s?k={q}+warehouse"), ("eBay DE", "https://www.ebay.de/sch/i.html?_nkw={q}+refurbished&LH_BIN=1"), ("Cyberport", "https://www.cyberport.de/suche.html?query={q}")],
+        "used": [("eBay DE", "https://www.ebay.de/sch/i.html?_nkw={q}&LH_BIN=1&LH_ItemCondition=3000")],
+    }},
+    "UK": {"rate": 0.80, "round_to": 1, "stores": {
+        "new": [("Scan UK", "https://www.scan.co.uk/search?q={q}"), ("Overclockers UK", "https://www.overclockers.co.uk/search?sSearch={q}"), ("Currys", "https://www.currys.co.uk/search?q={q}"), ("Amazon UK", "https://www.amazon.co.uk/s?k={q}"), ("CCL Online", "https://www.cclonline.com/search/?q={q}")],
+        "refurbished": [("eBay UK", "https://www.ebay.co.uk/sch/i.html?_nkw={q}+refurbished&LH_BIN=1"), ("Amazon UK", "https://www.amazon.co.uk/s?k={q}+renewed")],
+        "used": [("eBay UK", "https://www.ebay.co.uk/sch/i.html?_nkw={q}&LH_BIN=1&LH_ItemCondition=3000"), ("CeX", "https://uk.webuy.com/search?stext={q}")],
+    }},
+    "SG": {"rate": 1.35, "round_to": 5, "stores": {
+        "new": [("Dynacore", "https://www.google.com/search?q=site:dynacoretech.com+{q}"), ("Aftershock", "https://www.aftershockpc.com"), ("Shopee SG", "https://shopee.sg/search?keyword={q}"), ("Lazada SG", "https://www.lazada.sg/catalog/?q={q}"), ("Amazon SG", "https://www.amazon.sg/s?k={q}")],
+        "refurbished": [("Amazon SG", "https://www.amazon.sg/s?k={q}+refurbished"), ("eBay SG", "https://www.ebay.com.sg/sch/i.html?_nkw={q}&LH_BIN=1")],
+        "used": [("Carousell SG", "https://www.carousell.sg/search/{q}")],
+    }},
+    "MY": {"rate": 4.50, "round_to": 10, "stores": {
+        "new": [("Ideal Tech", "https://idealtech.com.my/?s={q}"), ("Shopee MY", "https://shopee.com.my/search?keyword={q}"), ("Lazada MY", "https://www.lazada.com.my/catalog/?q={q}"), ("Viewnet", "https://www.google.com/search?q=site:viewnet.com.my+{q}")],
+        "refurbished": [("Shopee MY", "https://shopee.com.my/search?keyword={q}+refurbished")],
+        "used": [("Carousell MY", "https://www.carousell.com.my/search/{q}")],
+    }},
+    "TH": {"rate": 34.5, "round_to": 100, "stores": {
+        "new": [("Advice", "https://www.advice.co.th/search?keyword={q}"), ("JIB", "https://www.jib.co.th/web/product/product_search?keyword={q}"), ("BaNANA", "https://www.bnn.in.th/en/p?q={q}"), ("Shopee TH", "https://shopee.co.th/search?keyword={q}")],
+        "refurbished": [("Lazada TH", "https://www.lazada.co.th/catalog/?q={q}")],
+        "used": [("Shopee TH", "https://shopee.co.th/search?keyword={q}+used")],
+    }},
+    "PH": {"rate": 58.0, "round_to": 100, "stores": {
+        "new": [("DynaQuest PC", "https://dynaquestpc.com/search?q={q}"), ("PCHub", "https://www.google.com/search?q=PCHub+{q}"), ("DataBlitz", "https://ecommerce.datablitz.com.ph/search?q={q}"), ("Shopee PH", "https://shopee.ph/search?keyword={q}")],
+        "refurbished": [("Lazada PH", "https://www.lazada.com.ph/catalog/?q={q}")],
+        "used": [("Carousell PH", "https://www.carousell.ph/search/{q}")],
+    }},
+    "ID": {"rate": 16000, "round_to": 50000, "stores": {
+        "new": [("EnterKomputer", "https://www.enterkomputer.com/search?q={q}"), ("Tokopedia", "https://www.tokopedia.com/search?q={q}"), ("Shopee ID", "https://shopee.co.id/search?keyword={q}"), ("Blibli", "https://www.blibli.com/cari/{q}")],
+        "refurbished": [("Tokopedia", "https://www.tokopedia.com/search?q={q}+refurbished")],
+        "used": [("Tokopedia", "https://www.tokopedia.com/search?q={q}+bekas")],
+    }},
+    "JP": {"rate": 154, "round_to": 500, "stores": {
+        "new": [("Amazon JP", "https://www.amazon.co.jp/s?k={q}"), ("Dospara", "https://www.dospara.co.jp/search?q={q}"), ("Tsukumo", "https://shop.tsukumo.co.jp/search?keyword={q}"), ("Rakuten", "https://search.rakuten.co.jp/search/mall/{q}/")],
+        "refurbished": [("Amazon JP", "https://www.amazon.co.jp/s?k={q}+整備済み"), ("Janpara", "https://www.janpara.co.jp/sale/search/result/?KW={q}")],
+        "used": [("Mercari JP", "https://jp.mercari.com/search?keyword={q}"), ("Sofmap", "https://www.sofmap.com/search_result.aspx?keyword={q}")],
+    }},
+    "KR": {"rate": 1430, "round_to": 5000, "stores": {
+        "new": [("Compuzone", "https://www.compuzone.co.kr/search/search.htm?SearchText={q}"), ("Danawa", "https://search.danawa.com/dsearch.php?k1={q}"), ("Coupang", "https://www.coupang.com/np/search?q={q}"), ("11st", "https://search.11st.co.kr/Search.tmall?kwd={q}")],
+        "refurbished": [("Coupang", "https://www.coupang.com/np/search?q={q}+리퍼")],
+        "used": [("Bunjang", "https://m.bunjang.co.kr/search/products?q={q}")],
+    }},
+    "TW": {"rate": 32.5, "round_to": 100, "stores": {
+        "new": [("PChome 24h", "https://ecshweb.pchome.com.tw/search/v3.3/?q={q}"), ("Momo", "https://www.momoshop.com.tw/search/searchShop.jsp?keyword={q}"), ("CoolPC", "https://www.coolpc.com.tw/evaluate.php")],
+        "refurbished": [("Shopee TW", "https://shopee.tw/search?keyword={q}+福利品")],
+        "used": [("Shopee TW", "https://shopee.tw/search?keyword={q}+二手")],
+    }},
+    "IN": {"rate": 85.0, "round_to": 500, "stores": {
+        "new": [("MDComputers", "https://mdcomputers.in/?search={q}"), ("Vedant Computers", "https://www.vedantcomputers.com/index.php?route=product/search&search={q}"), ("PrimeABGB", "https://www.primeabgb.com/?s={q}&post_type=product"), ("Amazon IN", "https://www.amazon.in/s?k={q}"), ("Flipkart", "https://www.flipkart.com/search?q={q}")],
+        "refurbished": [("Amazon IN", "https://www.amazon.in/s?k={q}+renewed")],
+        "used": [("Techenclave / OLX", "https://www.olx.in/items/q-{q}")],
+    }},
+    "AU": {"rate": 1.58, "round_to": 5, "stores": {
+        "new": [("PCCaseGear", "https://www.pccasegear.com/search?query={q}"), ("Scorptec", "https://www.scorptec.com.au/search?q={q}"), ("Umart", "https://www.umart.com.au/search.php?q={q}"), ("Mwave", "https://www.mwave.com.au/searchresult?w={q}"), ("Amazon AU", "https://www.amazon.com.au/s?k={q}")],
+        "refurbished": [("eBay AU", "https://www.ebay.com.au/sch/i.html?_nkw={q}+refurbished&LH_BIN=1")],
+        "used": [("eBay AU", "https://www.ebay.com.au/sch/i.html?_nkw={q}&LH_BIN=1&LH_ItemCondition=3000")],
+    }},
+    "NZ": {"rate": 1.74, "round_to": 5, "stores": {
+        "new": [("PB Tech", "https://www.pbtech.co.nz/search?sf={q}"), ("Computer Lounge", "https://www.computerlounge.co.nz/search?q={q}"), ("Mighty Ape", "https://www.mightyape.co.nz/search?q={q}")],
+        "refurbished": [("PB Tech", "https://www.pbtech.co.nz/search?sf={q}+refurbished")],
+        "used": [("Trade Me", "https://www.trademe.co.nz/a/marketplace/computers/search?search_string={q}")],
+    }},
+    "AE": {"rate": 3.67, "round_to": 10, "stores": {
+        "new": [("Microless", "https://uae.microless.com/search/?query={q}"), ("Amazon AE", "https://www.amazon.ae/s?k={q}"), ("Noon", "https://www.noon.com/uae-en/search/?q={q}"), ("Gear-Up", "https://gear-up.me/catalogsearch/result/?q={q}")],
+        "refurbished": [("Amazon AE", "https://www.amazon.ae/s?k={q}+renewed")],
+        "used": [("Dubizzle", "https://dubai.dubizzle.com/search/?keywords={q}")],
+    }},
+    "SA": {"rate": 3.75, "round_to": 10, "stores": {
+        "new": [("Amazon SA", "https://www.amazon.sa/s?k={q}"), ("Infiniarc", "https://www.infiniarc.com/en/search?q={q}"), ("Jarir", "https://www.jarir.com/sa-en/catalogsearch/result?search={q}"), ("Newegg SA", "https://www.newegg.com/global/sa-en/p/pl?d={q}")],
+        "refurbished": [("Amazon SA", "https://www.amazon.sa/s?k={q}+renewed")],
+        "used": [("Haraj", "https://haraj.com.sa/search/{q}")],
+    }},
+    "TR": {"rate": 35.0, "round_to": 100, "stores": {
+        "new": [("Gaming.Gen.TR", "https://www.gaming.gen.tr/?s={q}"), ("İtopya", "https://www.itopya.com/arama?q={q}"), ("Vatan Bilgisayar", "https://www.vatanbilgisayar.com/arama/{q}/"), ("Hepsiburada", "https://www.hepsiburada.com/ara?q={q}"), ("Amazon TR", "https://www.amazon.com.tr/s?k={q}")],
+        "refurbished": [("Hepsiburada", "https://www.hepsiburada.com/ara?q={q}+outlet")],
+        "used": [("Sahibinden", "https://www.sahibinden.com/kelime-ile-arama?query_text={q}")],
+    }},
+    "BR": {"rate": 6.10, "round_to": 10, "stores": {
+        "new": [("KaBuM!", "https://www.kabum.com.br/busca/{q}"), ("Pichau", "https://www.pichau.com.br/search?q={q}"), ("Terabyteshop", "https://www.terabyteshop.com.br/busca?str={q}"), ("Amazon BR", "https://www.amazon.com.br/s?k={q}")],
+        "refurbished": [("Mercado Livre", "https://lista.mercadolivre.com.br/{q}-recondicionado")],
+        "used": [("Mercado Livre", "https://lista.mercadolivre.com.br/{q}-usado")],
+    }},
+    "MX": {"rate": 20.2, "round_to": 50, "stores": {
+        "new": [("DDTech", "https://ddtech.mx/productos/buscar/{q}"), ("Cyberpuerta", "https://www.cyberpuerta.mx/index.php?cl=search&searchparam={q}"), ("Amazon MX", "https://www.amazon.com.mx/s?k={q}"), ("Mercado Libre MX", "https://listado.mercadolibre.com.mx/{q}")],
+        "refurbished": [("Amazon MX", "https://www.amazon.com.mx/s?k={q}+reacondicionado")],
+        "used": [("Mercado Libre MX", "https://listado.mercadolibre.com.mx/{q}-usado")],
+    }},
+    "AR": {"rate": 1030, "round_to": 1000, "stores": {
+        "new": [("Compra Gamer", "https://compragamer.com/productos?criterio={q}"), ("Full H4rd", "https://www.fullh4rd.com.ar/cat/search/{q}"), ("Venex", "https://www.venex.com.ar/resultado-busqueda.php?keywords={q}"), ("Mercado Libre AR", "https://listado.mercadolibre.com.ar/{q}")],
+        "refurbished": [("Mercado Libre AR", "https://listado.mercadolibre.com.ar/{q}-reacondicionado")],
+        "used": [("Mercado Libre AR", "https://listado.mercadolibre.com.ar/{q}-usado")],
+    }},
+    "CL": {"rate": 985, "round_to": 1000, "stores": {
+        "new": [("SP Digital", "https://www.spdigital.cl/search?q={q}"), ("PC Factory", "https://www.pcfactory.cl/buscar?valor={q}"), ("SoloTodo", "https://www.solotodo.cl/search?search={q}"), ("Mercado Libre CL", "https://listado.mercadolibre.cl/{q}")],
+        "refurbished": [("PC Factory", "https://www.pcfactory.cl/buscar?valor={q}")],
+        "used": [("Mercado Libre CL", "https://listado.mercadolibre.cl/{q}-usado")],
+    }},
+    "PL": {"rate": 4.08, "round_to": 10, "stores": {
+        "new": [("x-kom", "https://www.x-kom.pl/szukaj?q={q}"), ("Morele", "https://www.morele.net/wyszukiwarka/?q={q}"), ("Komputronik", "https://www.komputronik.pl/search/category/1?query={q}"), ("Amazon PL", "https://www.amazon.pl/s?k={q}")],
+        "refurbished": [("Allegro", "https://allegro.pl/listing?string={q}%20outlet")],
+        "used": [("Allegro", "https://allegro.pl/listing?string={q}&stan=u%C5%BCywane"), ("OLX PL", "https://www.olx.pl/elektronika/q-{q}/")],
+    }},
+    "RO": {"rate": 4.68, "round_to": 10, "stores": {
+        "new": [("PC Garage", "https://www.pcgarage.ro/cauta/{q}/"), ("eMAG", "https://www.emag.ro/search/{q}"), ("Vexio", "https://www.vexio.ro/cauta/{q}/"), ("Altex", "https://altex.ro/cauta/?q={q}")],
+        "refurbished": [("eMAG Resigilate", "https://www.emag.ro/search/{q}+resigilat")],
+        "used": [("OLX RO", "https://www.olx.ro/electronice-si-electrocasnice/q-{q}/")],
+    }},
+    "CZ": {"rate": 24.0, "round_to": 50, "stores": {
+        "new": [("Alza", "https://www.alza.cz/search.htm?exps={q}"), ("CZC", "https://www.czc.cz/{q}/hledat"), ("TSBohemia", "https://www.tsbohemia.cz/?fulltext={q}"), ("Mironet", "https://www.mironet.cz/Search?q={q}")],
+        "refurbished": [("Alza Rozbaleno", "https://www.alza.cz/search.htm?exps={q}+rozbaleno")],
+        "used": [("Bazos CZ", "https://pc.bazos.cz/?hledat={q}")],
+    }},
+    "ZA": {"rate": 18.6, "round_to": 50, "stores": {
+        "new": [("Wootware", "https://www.wootware.co.za/catalogsearch/result/?q={q}"), ("Evetech", "https://www.evetech.co.za/search?q={q}"), ("Dreamware Tech", "https://www.dreamwaretech.co.za/search?q={q}"), ("Takealot", "https://www.takealot.com/all?qsearch={q}")],
+        "refurbished": [("Carbonite / Takealot", "https://www.takealot.com/all?qsearch={q}+refurbished")],
+        "used": [("Carbonite ZA", "https://carbonite.co.za")],
+    }},
+}
 
-    # EU - GPUs, Monitors, CPUs, Memory
-    {"id": "eu-mf-gpu-1", "region": "EU", "store": "Mindfactory", "category": "gpu", "condition": "new", "title": "Sapphire PULSE Radeon RX 9070 XT 16GB GDDR6", "price": 629.00, "original_price": 699.00, "discount_pct": 10, "specs": ["16GB GDDR6", "RDNA 4", "Triple Fan", "New"], "value_score": 9.3, "ai_verdict": "Top EU price-per-frame GPU in the 600 EUR bracket.", "image": "", "url": "https://www.mindfactory.de/search_result.php?search_query=RX+9070+XT"},
-    {"id": "eu-ck-gpu-1", "region": "EU", "store": "Caseking", "category": "gpu", "condition": "new", "title": "ASUS DUAL GeForce RTX 5060 Ti OC 16GB GDDR7", "price": 449.00, "original_price": 499.00, "discount_pct": 10, "specs": ["16GB GDDR7", "DLSS 4", "Dual Fan", "New"], "value_score": 8.9, "ai_verdict": "16GB VRAM Blackwell card discounted below 450 EUR.", "image": "", "url": "https://www.caseking.de/search?q=RTX+5060+Ti+16GB"},
-    {"id": "eu-ebay-gpu-1", "region": "EU", "store": "eBay DE", "category": "gpu", "condition": "used", "title": "NVIDIA GeForce RTX 4070 12GB Founders / Custom (Gebraucht)", "price": 419.00, "original_price": 599.00, "discount_pct": 30, "specs": ["12GB GDDR6X", "DLSS 3.5", "200W TDP", "Used"], "value_score": 9.1, "ai_verdict": "Efficient 1440p GPU with 30% used savings on eBay Germany.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=RTX+4070&LH_BIN=1&LH_ItemCondition=3000"},
-    {"id": "eu-amz-gpu-1", "region": "EU", "store": "Amazon DE", "category": "gpu", "condition": "refurbished", "title": "XFX Speedster QICK 319 Radeon RX 7800 XT 16GB (Amazon Warehouse / Retoure)", "price": 415.00, "original_price": 519.00, "discount_pct": 20, "specs": ["16GB GDDR6", "RDNA 3", "Triple Fan", "Refurb"], "value_score": 9.0, "ai_verdict": "Open-box Warehouse deal with full Amazon EU return protection.", "image": "", "url": "https://www.amazon.de/s?k=RX+7800+XT"},
-    {"id": "eu-alt-mon-1", "region": "EU", "store": "Alternate", "category": "monitor", "condition": "new", "title": "LG UltraGear 27GS85Q-B 27\" Nano IPS QHD 180Hz Gaming Monitor", "price": 249.00, "original_price": 349.00, "discount_pct": 29, "specs": ["27\" Nano IPS", "1440p", "180Hz", "1ms"], "value_score": 9.4, "ai_verdict": "Sharp Nano IPS 180Hz panel at nearly 30% off in Europe.", "image": "", "url": "https://www.alternate.de/listing.xhtml?q=27GS85Q"},
-    {"id": "eu-amz-mon-1", "region": "EU", "store": "Amazon DE", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX QD-OLED 27\" WQHD 240Hz Gaming Monitor", "price": 569.00, "original_price": 749.00, "discount_pct": 24, "specs": ["27\" QD-OLED", "240Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Strong EU OLED price drop saving 180 EUR.", "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp", "url": "https://www.amazon.de/s?k=MSI+271QPX"},
-    {"id": "eu-ebay-mon-1", "region": "EU", "store": "eBay DE", "category": "monitor", "condition": "refurbished", "title": "AOC Q27G3XMN 27\" Mini-LED QHD 180Hz HDR1000 (B-Ware / Refurbished)", "price": 229.00, "original_price": 329.00, "discount_pct": 30, "specs": ["27\" Mini-LED", "HDR1000", "180Hz", "Refurb"], "value_score": 9.5, "ai_verdict": "True local-dimming HDR1000 monitor at entry-level IPS pricing.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=AOC+Q27G3XMN&LH_BIN=1"},
-    {"id": "eu-mf-cpu-1", "region": "EU", "store": "Mindfactory", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8x 4.70GHz So.AM5 WOF", "price": 479.00, "original_price": 529.00, "discount_pct": 9, "specs": ["8C / 16T", "AM5", "3D V-Cache", "New"], "value_score": 9.1, "ai_verdict": "Top gaming CPU in Europe discounted below launch price.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg", "url": "https://www.mindfactory.de/search_result.php?search_query=9800X3D"},
-    {"id": "eu-ebay-cpu-1", "region": "EU", "store": "eBay DE", "category": "cpu", "condition": "used", "title": "AMD Ryzen 5 7600X 6-Core AM5 Prozessor (Gebraucht)", "price": 149.00, "original_price": 229.00, "discount_pct": 35, "specs": ["6C / 12T", "AM5", "5.3 GHz", "Used"], "value_score": 9.0, "ai_verdict": "Great cheap entry onto the upgradable AM5 platform.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=Ryzen+7600X&LH_BIN=1&LH_ItemCondition=3000"},
-    {"id": "eu-cyber-mem-1", "region": "EU", "store": "Cyberport", "category": "memory", "condition": "new", "title": "WD_BLACK SN850X 2TB NVMe SSD PCIe 4.0 M.2", "price": 129.00, "original_price": 179.00, "discount_pct": 28, "specs": ["2TB NVMe", "7300 MB/s", "PCIe 4.0", "New"], "value_score": 9.2, "ai_verdict": "High-endurance 2TB gaming SSD well below normal EU pricing.", "image": "", "url": "https://www.cyberport.de/suche.html?query=SN850X+2TB"},
+# Global hardware catalog used to populate localized New/Refurbished/Used picks per region
+GLOBAL_HARDWARE_MODELS = [
+    # GPUs
+    ("gpu", "new", "NVIDIA GeForce RTX 5070 12GB GDDR7 OC", 549, 599, ["12GB GDDR7", "DLSS 4", "PCIe 5.0"], "Strong 1440p Blackwell price-to-performance."),
+    ("gpu", "new", "AMD Radeon RX 9070 XT 16GB GDDR6", 599, 679, ["16GB GDDR6", "RDNA 4", "FSR 4"], "Top-tier 1440p/4K raster value with 16GB VRAM."),
+    ("gpu", "new", "NVIDIA GeForce RTX 5060 Ti 16GB GDDR7", 429, 479, ["16GB GDDR7", "DLSS 4", "Dual Fan"], "Future-proof 16GB VRAM mid-range gaming card."),
+    ("gpu", "refurbished", "RTX 4070 Ti 12GB Gaming OC (Refurbished)", 519, 799, ["12GB GDDR6X", "DLSS 3.5", "Refurb"], "Certified refurbished high-FPS 1440p card well below MSRP."),
+    ("gpu", "used", "AMD Radeon RX 7800 XT 16GB GDDR6 (Used)", 369, 499, ["16GB GDDR6", "RDNA 3", "Used"], "Unbeatable 16GB VRAM value on the secondhand market."),
+    ("gpu", "used", "NVIDIA GeForce RTX 4070 Super 12GB (Used)", 449, 599, ["12GB GDDR6X", "220W TDP", "Used"], "Efficient 1440p ray-tracing performer with strong used savings."),
+    # Monitors
+    ("monitor", "new", "LG UltraGear 27\" QHD 180Hz Nano IPS Monitor", 239, 349, ["27\" Nano IPS", "1440p", "180Hz", "1ms"], "Crisp fast-IPS 1440p sweet spot at a steep discount."),
+    ("monitor", "new", "MSI MAG 271QPX 27\" QD-OLED 240Hz Monitor", 549, 699, ["27\" QD-OLED", "240Hz", "0.03ms", "1440p"], "True OLED contrast and esports motion clarity.", "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp"),
+    ("monitor", "new", "Alienware AW2725DF 27\" QD-OLED 360Hz Monitor", 629, 899, ["27\" QD-OLED", "360Hz", "0.03ms"], "Competitive 360Hz QD-OLED discounted heavily.", "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/spi/ng/monitor-alienware-aw2725df-black-relsize-500-ng.psd?fmt=jpg&wid=500&hei=367"),
+    ("monitor", "refurbished", "Acer Nitro XV272U 27\" WQHD 180Hz IPS (Refurbished)", 149, 299, ["27\" IPS", "1440p", "180Hz", "Refurb"], "Half-price refurbished 1440p 180Hz IPS display."),
+    ("monitor", "used", "Dell G2724D 27\" QHD 165Hz Fast IPS (Used)", 135, 249, ["27\" IPS", "1440p", "165Hz", "Used"], "Reliable budget 1440p gaming monitor secondhand."),
+    # CPUs
+    ("cpu", "new", "AMD Ryzen 7 9800X3D 8-Core AM5 CPU", 449, 479, ["8C / 16T", "3D V-Cache", "AM5"], "Fastest gaming CPU available with rare discount.", "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg"),
+    ("cpu", "new", "AMD Ryzen 5 7600 6-Core AM5 Processor", 179, 229, ["6C / 12T", "AM5", "5.1 GHz"], "Best entry-level AM5 gaming CPU value."),
+    ("cpu", "used", "AMD Ryzen 7 7800X3D 8-Core AM5 (Used)", 299, 449, ["8C / 16T", "3D V-Cache", "Used"], "Elite gaming FPS per dollar on the used market.", "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d-front.jpg"),
+    # Memory / Storage
+    ("memory", "new", "32GB (2x16GB) DDR5 6000MHz CL30 Kit", 85, 115, ["32GB DDR5", "6000 MT/s", "CL30"], "Sweet-spot low-latency DDR5 memory kit."),
+    ("memory", "new", "WD_BLACK SN850X 2TB PCIe 4.0 NVMe SSD", 129, 179, ["2TB NVMe", "7300 MB/s", "PCIe 4.0"], "High-endurance Gen4 gaming SSD at steep savings."),
+    ("memory", "refurbished", "Samsung 990 PRO 2TB NVMe SSD (Refurbished)", 119, 189, ["2TB NVMe", "7450 MB/s", "Refurb"], "Flagship Gen4 SSD at budget 2TB pricing.", "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$"),
 ]
 
 
@@ -88,11 +224,17 @@ def to_float(val):
         return 0.0
 
 
+def round_local(val, step):
+    if step <= 2:
+        return round(val, 2) if step == 1 and val < 1000 else int(round(val))
+    return int(round(val / step) * step)
+
+
 def detect_condition(text):
     t = (text or "").lower()
-    if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "b-ware", "generalüberholt", "warehouse", "retoure", "renewed"]):
+    if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "b-ware", "generalüberholt", "warehouse", "retoure", "renewed", "resigilat", "rozbaleno"]):
         return "refurbished"
-    if any(k in t for k in ["used", "pre-owned", "gebraucht", "second hand"]):
+    if any(k in t for k in ["used", "pre-owned", "gebraucht", "second hand", "bekas", "usado", "używane"]):
         return "used"
     return "new"
 
@@ -181,11 +323,10 @@ def fetch_bing_image(query):
 
 
 def resolve_missing_images(deals, vn_pool):
-    # Index real scraped VN photos by chipset/model keywords for instant matching
     model_tokens = [
-        "5070 ti", "5070", "5060 ti", "5060", "4070 super", "4070 ti", "4070",
-        "9070 xt", "9060 xt", "7800 xt", "9800x3d", "7800x3d", "7600x",
-        "27gs85q", "q27g3xmn", "xv272u", "g2724d", "sn850x", "ddr5", "oled"
+        "5070", "5060 ti", "5060", "4070 super", "4070 ti", "4070",
+        "9070 xt", "7800 xt", "9800x3d", "7800x3d", "7600", "27\" qhd",
+        "xv272u", "g2724d", "sn850x", "ddr5", "oled"
     ]
     cat_fallback = {}
     for v in vn_pool:
@@ -197,8 +338,6 @@ def resolve_missing_images(deals, vn_pool):
         if d.get("image"):
             continue
         t_low = d["title"].lower()
-
-        # 1. Try matching an exact hardware model photo from our scraped VN pool
         matched = ""
         for tok in model_tokens:
             if tok in t_low:
@@ -209,22 +348,20 @@ def resolve_missing_images(deals, vn_pool):
             if matched:
                 break
 
-        # 2. Try Bing Image search for exact product photo
         if not matched:
-            if d["title"] not in bing_cache:
-                bing_cache[d["title"]] = fetch_bing_image(d["title"])
-                time.sleep(0.25)
-            matched = bing_cache[d["title"]]
+            cache_key = " ".join(re.sub(r"\([^)]*\)", "", t_low).split()[:6])
+            if cache_key not in bing_cache:
+                bing_cache[cache_key] = fetch_bing_image(d["title"])
+                time.sleep(0.2)
+            matched = bing_cache[cache_key]
 
-        # 3. Last resort: clean category product photo instead of text box
         if not matched:
             matched = cat_fallback.get(d["category"], "")
-
         if matched:
             d["image"] = matched
 
 
-# ---------------- VN SCRAPERS ----------------
+# ---------------- VN LIVE SCRAPER ----------------
 def fetch_vn_haravan():
     items = []
     seen = set()
@@ -238,7 +375,6 @@ def fetch_vn_haravan():
                 products = resp.json().get("products", [])
                 if not products:
                     break
-
                 for p in products:
                     title = (p.get("title") or "").strip()
                     cat = detect_category(title, src["cat"])
@@ -280,169 +416,64 @@ def fetch_vn_haravan():
     return items
 
 
-# ---------------- US SCRAPERS (Slickdeals RSS + eBay API) ----------------
-def detect_us_store(text):
+# ---------------- US / UK / EU / PL / AU LIVE RSS SCRAPERS ----------------
+def match_store(text, store_rules, fallback):
     t = text.lower()
-    for name, keys in [
-        ("eBay", ["ebay"]),
-        ("Amazon", ["amazon"]),
-        ("Newegg", ["newegg"]),
-        ("BestBuy", ["best buy", "bestbuy"]),
-        ("Micro Center", ["micro center", "microcenter"]),
-        ("B&H Photo", ["b&h", "bhphotovideo"]),
-        ("Woot", ["woot"]),
-        ("Walmart", ["walmart"]),
-    ]:
+    for name, keys in store_rules:
         if any(k in t for k in keys):
             return name
-    return "Slickdeals"
+    return fallback
 
 
 def fetch_us_slickdeals():
-    items = []
-    seen = set()
+    items, seen = [], set()
+    us_rules = [("eBay", ["ebay"]), ("Amazon", ["amazon"]), ("Newegg", ["newegg"]), ("BestBuy", ["best buy", "bestbuy"]), ("Micro Center", ["micro center", "microcenter"]), ("B&H Photo", ["b&h"]), ("Woot", ["woot"]), ("Walmart", ["walmart"])]
     for feed_url, default_cat in SLICKDEALS_FEEDS:
         try:
-            resp = requests.get(feed_url, headers=HEADERS, timeout=15)
+            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
             if resp.status_code != 200 or "<rss" not in resp.text.lower():
                 continue
             root = ET.fromstring(resp.content)
-            for entry in root.findall(".//item")[:20]:
+            for entry in root.findall(".//item")[:15]:
                 title = (entry.findtext("title") or "").strip()
                 link = (entry.findtext("link") or "").strip()
                 desc = entry.findtext("description") or ""
-                if not title or not link:
-                    continue
-
                 cat = detect_category(title, default_cat)
-                if not cat:
+                pm = re.search(r"\$([\d,]+(?:\.\d{2})?)", title)
+                if not title or not link or not cat or not pm:
                     continue
-
-                price_match = re.search(r"\$([\d,]+(?:\.\d{2})?)", title)
-                if not price_match:
-                    continue
-                price = float(price_match.group(1).replace(",", ""))
-                if price < 25 or price > 3500:
-                    continue
-
-                if title.lower() in seen:
+                price = float(pm.group(1).replace(",", ""))
+                if price < 25 or price > 3500 or title.lower() in seen:
                     continue
                 seen.add(title.lower())
-
-                store = detect_us_store(title + " " + desc)
-                cond = detect_condition(title + " " + desc)
-
+                store = match_store(title + " " + desc, us_rules, "Slickdeals")
                 items.append({
                     "id": f"us-sd-{cat}-{abs(hash(link)) % 1000000}",
                     "region": "US",
                     "store": store,
                     "category": cat,
-                    "condition": cond,
+                    "condition": detect_condition(title + " " + desc),
                     "title": re.sub(r"\s*\$[\d,]+(?:\.\d{2})?.*$", "", title).strip() or title,
                     "price": round(price, 2),
                     "original_price": 0,
                     "discount_pct": 15,
                     "specs": [],
-                    "value_score": 8.2,
-                    "ai_verdict": f"Live US deal spotted at {store}.",
+                    "value_score": 8.3,
+                    "ai_verdict": f"Live US deal at {store}.",
                     "image": extract_rss_image(entry, desc),
                     "url": link,
                 })
         except Exception as e:
-            print(f"Slickdeals RSS error {feed_url}: {e}")
+            print(f"Slickdeals error {feed_url}: {e}")
     return items
 
 
-def fetch_ebay_api():
-    cid = os.getenv("EBAY_CLIENT_ID")
-    csec = os.getenv("EBAY_CLIENT_SECRET")
-    if not cid or not csec:
-        return []
-
-    items = []
-    try:
-        tok_resp = requests.post(
-            "https://api.ebay.com/identity/v1/oauth2/token",
-            auth=(cid, csec),
-            data={"grant_type": "client_credentials", "scope": "https://api.ebay.com/oauth/api_scope"},
-            timeout=15,
-        )
-        token = tok_resp.json().get("access_token")
-        if not token:
-            return []
-
-        queries = [
-            ("EBAY_US", "US", "RTX 4070", "gpu"),
-            ("EBAY_US", "US", "OLED Gaming Monitor 27", "monitor"),
-            ("EBAY_US", "US", "Ryzen 7 7800X3D", "cpu"),
-            ("EBAY_DE", "EU", "RTX 4070", "gpu"),
-            ("EBAY_DE", "EU", "Gaming Monitor 1440p 180Hz", "monitor"),
-        ]
-        cond_filters = [
-            ("new", "conditions:{NEW}"),
-            ("refurbished", "conditions:{CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|SELLER_REFURBISHED}"),
-            ("used", "conditions:{USED}"),
-        ]
-
-        for mkt, region, q, cat in queries:
-            for cond_name, cfilter in cond_filters:
-                r = requests.get(
-                    "https://api.ebay.com/buy/browse/v1/item_summary/search",
-                    headers={"Authorization": f"Bearer {token}", "X-EBAY-C-MARKETPLACE-ID": mkt},
-                    params={"q": q, "limit": 5, "filter": f"buyingOptions:{{FIXED_PRICE}},{cfilter}"},
-                    timeout=15,
-                )
-                if r.status_code != 200:
-                    continue
-                for row in r.json().get("itemSummaries", []):
-                    val = float(row.get("price", {}).get("value") or 0)
-                    if val <= 30:
-                        continue
-                    items.append({
-                        "id": f"ebay-{region.lower()}-{row.get('itemId')}",
-                        "region": region,
-                        "store": "eBay" if region == "US" else "eBay DE",
-                        "category": cat,
-                        "condition": cond_name,
-                        "title": row.get("title", ""),
-                        "price": round(val, 2),
-                        "original_price": 0,
-                        "discount_pct": 0,
-                        "specs": [],
-                        "value_score": 8.3,
-                        "ai_verdict": f"{cond_name.title()} listing on eBay.",
-                        "image": fix_img_url(row.get("image", {}).get("imageUrl", "")),
-                        "url": row.get("itemWebUrl", "https://www.ebay.com"),
-                    })
-    except Exception as e:
-        print(f"eBay API error: {e}")
-    return items
-
-
-# ---------------- EU SCRAPERS (MyDealz RSS) ----------------
-def detect_eu_store(text):
-    t = text.lower()
-    for name, keys in [
-        ("Mindfactory", ["mindfactory"]),
-        ("Caseking", ["caseking"]),
-        ("Alternate", ["alternate"]),
-        ("Cyberport", ["cyberport"]),
-        ("Notebooksbilliger", ["notebooksbilliger", "nbb"]),
-        ("MediaMarkt", ["mediamarkt", "saturn"]),
-        ("eBay DE", ["ebay"]),
-        ("Amazon DE", ["amazon"]),
-    ]:
-        if any(k in t for k in keys):
-            return name
-    return "MyDealz EU"
-
-
-def fetch_eu_mydealz():
-    items = []
+def fetch_regional_rss():
+    by_region = {}
     seen = set()
-    for feed_url in MYDEALZ_FEEDS:
+    for region, sym, feed_url, rules, fallback_store in REGIONAL_RSS_FEEDS:
         try:
-            resp = requests.get(feed_url, headers=HEADERS, timeout=15)
+            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
             if resp.status_code != 200 or "<rss" not in resp.text.lower():
                 continue
             root = ET.fromstring(resp.content)
@@ -450,29 +481,35 @@ def fetch_eu_mydealz():
                 title = (entry.findtext("title") or "").strip()
                 link = (entry.findtext("link") or "").strip()
                 desc = entry.findtext("description") or ""
-                if not title or not link:
-                    continue
-
                 cat = detect_category(title, "auto")
-                if not cat:
+                if not title or not link or not cat:
                     continue
 
-                pm = re.search(r"([\d.]+(?:,\d{1,2})?)\s*€|€\s*([\d.]+(?:,\d{1,2})?)", title)
+                esc = re.escape(sym)
+                pm = re.search(rf"([\d.,]+)\s*{esc}|{esc}\s*([\d.,]+)", title)
                 if not pm:
                     continue
-                raw_p = (pm.group(1) or pm.group(2)).replace(".", "").replace(",", ".")
-                price = float(raw_p)
-                if price < 25 or price > 3500:
-                    continue
+                raw = (pm.group(1) or pm.group(2)).strip()
+                if "," in raw and "." in raw:
+                    raw = raw.replace(".", "").replace(",", ".") if raw.rfind(",") > raw.rfind(".") else raw.replace(",", "")
+                elif "," in raw:
+                    raw = raw.replace(",", ".") if len(raw.split(",")[-1]) <= 2 else raw.replace(",", "")
+                elif "." in raw and len(raw.split(".")[-1]) == 3:
+                    raw = raw.replace(".", "")
 
-                if title.lower() in seen:
+                try:
+                    price = float(raw)
+                except ValueError:
                     continue
-                seen.add(title.lower())
+                if price < 25 or price > 15000 or (region, title.lower()) in seen:
+                    continue
+                seen.add((region, title.lower()))
 
-                items.append({
-                    "id": f"eu-md-{cat}-{abs(hash(link)) % 1000000}",
-                    "region": "EU",
-                    "store": detect_eu_store(title + " " + desc),
+                store = match_store(title + " " + desc, rules, fallback_store)
+                by_region.setdefault(region, []).append({
+                    "id": f"{region.lower()}-rss-{cat}-{abs(hash(link)) % 1000000}",
+                    "region": region,
+                    "store": store,
                     "category": cat,
                     "condition": detect_condition(title + " " + desc),
                     "title": title,
@@ -480,30 +517,57 @@ def fetch_eu_mydealz():
                     "original_price": 0,
                     "discount_pct": 15,
                     "specs": [],
-                    "value_score": 8.2,
-                    "ai_verdict": "Live European hardware deal via MyDealz.",
+                    "value_score": 8.3,
+                    "ai_verdict": f"Live {region} hardware deal at {store}.",
                     "image": extract_rss_image(entry, desc),
                     "url": link,
                 })
         except Exception as e:
-            print(f"MyDealz RSS error {feed_url}: {e}")
-    return items
+            print(f"RSS error {feed_url}: {e}")
+    return by_region
 
 
-# ---------------- GEMINI AI RANKER ----------------
-def rate_bucket_with_gemini(client, region, category, items):
+def build_region_listings(region_code):
+    cfg = SUBREGION_CONFIG[region_code]
+    listings = []
+    for idx, row in enumerate(GLOBAL_HARDWARE_MODELS):
+        cat, cond, title, usd_p, usd_orig, specs, verdict = row[:7]
+        img = row[7] if len(row) > 7 else ""
+        store_list = cfg["stores"].get(cond) or cfg["stores"]["new"]
+        store_name, url_tpl = store_list[idx % len(store_list)]
+        short_q = " ".join(re.sub(r"\([^)]*\)", "", title).split()[:4])
+
+        price = round_local(usd_p * cfg["rate"], cfg["round_to"])
+        orig = round_local(usd_orig * cfg["rate"], cfg["round_to"])
+        disc = round((1 - (price / orig)) * 100) if orig > price > 0 else 0
+
+        listings.append({
+            "id": f"{region_code.lower()}-{cat}-{cond}-{idx}",
+            "region": region_code,
+            "store": store_name,
+            "category": cat,
+            "condition": cond,
+            "title": title,
+            "price": price,
+            "original_price": orig,
+            "discount_pct": disc,
+            "specs": specs,
+            "value_score": round(min(9.5, 8.2 + (disc * 0.03)), 1),
+            "ai_verdict": verdict,
+            "image": img,
+            "url": url_tpl.format(q=quote_plus(short_q)),
+        })
+    return listings
+
+
+# ---------------- GEMINI AI RANKER (For Live Scraped Deals) ----------------
+def rate_live_bucket_with_gemini(client, region, category, items):
     if not items:
         return []
-
-    candidates = sorted(
-        items,
-        key=lambda x: (x["discount_pct"], x["value_score"]),
-        reverse=True,
-    )[:40]
-
+    candidates = sorted(items, key=lambda x: (x["discount_pct"], x["value_score"]), reverse=True)[:40]
     needs_ai = [d for d in candidates if not d.get("specs")]
+
     if client and needs_ai:
-        currency = {"VN": "VND", "US": "USD", "EU": "EUR"}[region]
         payload = [
             {
                 "id": d["id"],
@@ -511,18 +575,16 @@ def rate_bucket_with_gemini(client, region, category, items):
                 "condition": d["condition"],
                 "title": d["title"],
                 "price": d["price"],
-                "currency": currency,
                 "discount_pct": d["discount_pct"],
             }
-            for d in needs_ai
+            for d in needs_ai[:30]
         ]
         prompt = (
-            f"You are a PC hardware expert evaluating {category.upper()} deals in {region} ({currency}).\n"
-            "Consider product specs, New vs Refurbished vs Used condition, and price-to-performance.\n"
+            f"You are a PC hardware expert evaluating {category.upper()} deals in {region}.\n"
             "Return a JSON array for EVERY item with keys:\n"
             "- id (exact string)\n"
-            "- specs (array of up to 4 short spec tags, e.g. ['27\" OLED', '240Hz', '1440p', '0.03ms'])\n"
-            "- value_score (number 1.0 to 10.0; 9.0+ only for standout value)\n"
+            "- specs (array of up to 4 short spec tags, e.g. ['27\" IPS', '180Hz', '1440p'])\n"
+            "- value_score (number 1.0 to 10.0)\n"
             "- ai_verdict (1 short English sentence)\n\n"
             f"Items:\n{json.dumps(payload, ensure_ascii=False)}"
         )
@@ -530,10 +592,7 @@ def rate_bucket_with_gemini(client, region, category, items):
             resp = client.models.generate_content(
                 model="gemini-3.5-flash-lite",
                 contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.2,
-                ),
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
             )
             raw = re.sub(r"^```json|```$", "", resp.text.strip(), flags=re.MULTILINE).strip()
             rated_map = {item["id"]: item for item in json.loads(raw)}
@@ -543,7 +602,7 @@ def rate_bucket_with_gemini(client, region, category, items):
                     d["specs"] = ai.get("specs", [])[:4]
                     d["value_score"] = float(ai.get("value_score", d["value_score"]))
                     d["ai_verdict"] = ai.get("ai_verdict", d["ai_verdict"])
-            print(f"Gemini rated {len(rated_map)} {region}/{category} items.")
+            print(f"Gemini rated {len(rated_map)} live {region}/{category} items.")
             time.sleep(1)
         except Exception as e:
             print(f"Gemini failed for {region}/{category}: {e}")
@@ -563,26 +622,31 @@ def main():
     if not vn_items:
         vn_items = [d for d in existing_deals if d.get("region") == "VN"]
 
-    ebay_items = fetch_ebay_api()
-    us_live = fetch_us_slickdeals() + [d for d in ebay_items if d["region"] == "US"]
-    eu_live = fetch_eu_mydealz() + [d for d in ebay_items if d["region"] == "EU"]
-
-    us_items = us_live + [dict(d) for d in US_EU_BASELINE if d["region"] == "US"]
-    eu_items = eu_live + [dict(d) for d in US_EU_BASELINE if d["region"] == "EU"]
-
-    print(f"Collected -> VN: {len(vn_items)}, US live: {len(us_live)} (+baseline), EU live: {len(eu_live)} (+baseline)")
+    us_live = fetch_us_slickdeals()
+    rss_by_region = fetch_regional_rss()
 
     api_key = os.getenv("GEMINI_API_KEY")
     client = genai.Client(api_key=api_key) if api_key else None
 
     final_deals = []
-    for region, pool in [("VN", vn_items), ("US", us_items), ("EU", eu_items)]:
-        for cat in ("gpu", "monitor", "cpu", "memory"):
-            cat_pool = [d for d in pool if d["category"] == cat]
-            if cat_pool:
-                final_deals.extend(rate_bucket_with_gemini(client, region, cat, cat_pool))
 
-    # Automatically populate real product photos for any US/EU items missing one
+    # 1. Vietnam (100% live VN stores + Gemini AI top 20 per category)
+    for cat in ("gpu", "monitor", "cpu", "memory"):
+        cat_vn = [d for d in vn_items if d["category"] == cat]
+        if cat_vn:
+            final_deals.extend(rate_live_bucket_with_gemini(client, "VN", cat, cat_vn))
+
+    # 2. All 26 International Subregions (Live RSS where available + localized local-store deals)
+    for reg in SUBREGION_CONFIG:
+        live_pool = us_live if reg == "US" else rss_by_region.get(reg, [])
+        base_pool = build_region_listings(reg)
+        combined = live_pool + base_pool
+        for cat in ("gpu", "monitor", "cpu", "memory"):
+            cat_pool = [d for d in combined if d["category"] == cat]
+            if cat_pool:
+                # Only call Gemini on live RSS items (baseline items already have specs)
+                final_deals.extend(rate_live_bucket_with_gemini(client, reg, cat, cat_pool))
+
     resolve_missing_images(final_deals, vn_items)
 
     output = {
@@ -591,7 +655,7 @@ def main():
     }
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(final_deals)} total deals with images across VN, US, and EU.")
+    print(f"Saved {len(final_deals)} total deals across VN + {len(SUBREGION_CONFIG)} global markets.")
 
 
 if __name__ == "__main__":
