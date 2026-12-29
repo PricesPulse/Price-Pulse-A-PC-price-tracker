@@ -1,131 +1,260 @@
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
+from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
 
 DATA_PATH = Path("data/deals.json")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
-# Haravan-powered Vietnam PC stores expose public JSON product feeds
-HARAVAN_SOURCES = [
-    {
-        "store": "GearVN",
-        "region": "VN",
-        "category": "monitor",
-        "url": "https://gearvn.com/collections/man-hinh-may-tinh/products.json?limit=15",
-        "base": "https://gearvn.com",
-    },
-    {
-        "store": "GearVN",
-        "region": "VN",
-        "category": "gpu",
-        "url": "https://gearvn.com/collections/vga-card-man-hinh/products.json?limit=15",
-        "base": "https://gearvn.com",
-    },
-    {
-        "store": "TinHocNgoiSao",
-        "region": "VN",
-        "category": "gpu",
-        "url": "https://tinhocngoisao.com/collections/vga-card-man-hinh/products.json?limit=15",
-        "base": "https://tinhocngoisao.com",
-    },
-    {
-        "store": "TinHocNgoiSao",
-        "region": "VN",
-        "category": "monitor",
-        "url": "https://tinhocngoisao.com/collections/man-hinh-may-tinh/products.json?limit=15",
-        "base": "https://tinhocngoisao.com",
-    },
+TOP_PER_CATEGORY = 20
+
+# Collections to pull from Haravan-powered VN stores (with pagination)
+HARAVAN_FEEDS = [
+    # GearVN
+    {"store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
+    {"store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
+    {"store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
+    {"store": "GearVN", "base": "https://gearvn.com", "slug": "ram-pc", "cat": "memory", "pages": 2},
+    # Tin Học Ngôi Sao
+    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
+    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 4},
+    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
+    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 5},
+    # Xgear (try Haravan feed if active)
+    {"store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 4},
+]
+
+# HTML fallback pages for Xgear (Magento/custom storefront)
+XGEAR_HTML_PAGES = [
+    {"url": "https://xgear.net/man-hinh", "cat": "monitor"},
+    {"url": "https://xgear.net/vga", "cat": "gpu"},
+    {"url": "https://xgear.net/cpu", "cat": "cpu"},
 ]
 
 
-def fetch_haravan_deals():
-    scraped = []
-    for src in HARAVAN_SOURCES:
+def to_float(val):
+    try:
+        return float(val) if val not in (None, "", "null") else 0.0
+    except (ValueError, TypeError):
+        return 0.0
+
+
+def parse_vnd_price(text):
+    digits = re.sub(r"[^\d]", "", text or "")
+    return int(digits) if digits else 0
+
+
+def detect_category(title, default_cat="auto"):
+    t = title.lower()
+    # Exclude prebuilt PCs, laptops, accessories, arms, cables, coolers
+    bad_words = [
+        "pc ", "bộ máy", "laptop", "máy tính xách tay", "arm ", "giá treo", "tay đỡ",
+        "cáp ", "dây ", "cable", "tản nhiệt", "fan ", "cooler", "keo tản", "vệ sinh",
+        "giá đỡ", "riser", "nguồn ", "psu ", "case ", "vỏ máy", "combo ", "chuột",
+        "bàn phím", "tai nghe", "ghế ", "bàn ", "balo", "túi "
+    ]
+    if any(b in t for b in bad_words):
+        return None
+
+    if default_cat in ("gpu", "monitor", "cpu", "memory"):
+        return default_cat
+
+    if any(k in t for k in ["card màn hình", "card man hinh", "vga ", "rtx ", "gtx ", "radeon", "rx 7", "rx 6", "rx 9"]):
+        return "gpu"
+    if any(k in t for k in ["màn hình", "man hinh", "monitor"]):
+        return "monitor"
+    if any(k in t for k in ["cpu ", "vi xử lý", "ryzen ", "core i3", "core i5", "core i7", "core i9", "core ultra"]):
+        return "cpu"
+    if any(k in t for k in ["ram ", "ddr4", "ddr5", "ssd ", "nvme", "ổ cứng"]):
+        return "memory"
+    return None
+
+
+def base_score(price, compare):
+    discount_pct = round((1 - (price / compare)) * 100) if compare > price > 0 else 0
+    # Baseline score from 6.0 to 9.2 before AI adjusts for hardware specs
+    return discount_pct, round(min(9.2, 6.2 + (discount_pct * 0.12)), 1)
+
+
+def fetch_haravan():
+    items = []
+    seen_titles = set()
+
+    for src in HARAVAN_FEEDS:
+        for page in range(1, src["pages"] + 1):
+            url = f"{src['base']}/collections/{src['slug']}/products.json?limit=50&page={page}"
+            try:
+                resp = requests.get(url, headers=HEADERS, timeout=15)
+                if resp.status_code != 200 or "application/json" not in resp.headers.get("Content-Type", ""):
+                    break
+                products = resp.json().get("products", [])
+                if not products:
+                    break
+
+                for p in products:
+                    title = (p.get("title") or "").strip()
+                    cat = detect_category(title, src["cat"])
+                    if not cat:
+                        continue
+
+                    variants = p.get("variants") or []
+                    if not variants:
+                        continue
+                    v = variants[0]
+                    if v.get("available") is False:
+                        continue
+
+                    price = to_float(v.get("price"))
+                    compare = to_float(v.get("compare_at_price"))
+                    if price < 300_000:  # Ignore dummy 0₫ / 1₫ listings or tiny cables
+                        continue
+
+                    key = (src["store"], title.lower())
+                    if key in seen_titles:
+                        continue
+                    seen_titles.add(key)
+
+                    discount_pct, score = base_score(price, compare)
+                    images = p.get("images") or []
+                    img_url = images[0].get("src", "") if images else ""
+                    handle = p.get("handle", "")
+                    product_url = f"{src['base']}/products/{handle}" if handle else src["base"]
+
+                    items.append({
+                        "id": f"{src['store'].lower()}-{cat}-{p.get('id')}",
+                        "region": "VN",
+                        "store": src["store"],
+                        "category": cat,
+                        "title": title,
+                        "price": int(price),
+                        "original_price": int(compare) if compare > price else 0,
+                        "discount_pct": discount_pct,
+                        "specs": [],
+                        "value_score": score,
+                        "ai_verdict": (
+                            f"{discount_pct}% off at {src['store']}."
+                            if discount_pct > 0 else f"Listed at {src['store']}."
+                        ),
+                        "image": img_url,
+                        "url": product_url,
+                    })
+            except Exception as e:
+                print(f"Haravan error {url}: {e}")
+                break
+
+    return items
+
+
+def fetch_xgear_html(seen_titles):
+    items = []
+    for src in XGEAR_HTML_PAGES:
         try:
             resp = requests.get(src["url"], headers=HEADERS, timeout=15)
             if resp.status_code != 200:
-                print(f"Skipping {src['store']} ({src['category']}): HTTP {resp.status_code}")
                 continue
-            products = resp.json().get("products", [])
-            for p in products:
-                variants = p.get("variants") or []
-                if not variants:
-                    continue
-                v = variants[0]
-                price = float(v.get("price") or 0)
-                compare = float(v.get("compare_at_price") or 0)
+            soup = BeautifulSoup(resp.text, "html.parser")
+            cards = soup.select("li.product-item, div.product-item-info, div.product-loop")
 
-                # Keep discounted items with valid prices
-                if price <= 0 or compare <= price:
+            for idx, card in enumerate(cards):
+                title_el = card.select_one("a.product-item-link, h3 a, .product-name a")
+                if not title_el:
                     continue
-
-                discount_pct = round((1 - (price / compare)) * 100)
-                if discount_pct < 3:
+                title = title_el.get_text(strip=True)
+                cat = detect_category(title, src["cat"])
+                if not cat:
                     continue
 
-                images = p.get("images") or []
-                img_url = images[0].get("src", "") if images else ""
-                handle = p.get("handle", "")
-                product_url = f"{src['base']}/products/{handle}" if handle else src["base"]
+                price_el = card.select_one(".special-price .price, .price-final_price .price, .proloop-price--highlight, .price")
+                old_el = card.select_one(".old-price .price, .proloop-price--compare, del")
+                price = parse_vnd_price(price_el.get_text() if price_el else "")
+                compare = parse_vnd_price(old_el.get_text() if old_el else "")
+                if price < 300_000:
+                    continue
 
-                scraped.append({
-                    "id": f"{src['store'].lower()}-{p.get('id')}",
-                    "region": src["region"],
-                    "store": src["store"],
-                    "category": src["category"],
-                    "title": p.get("title", "").strip(),
-                    "price": int(price),
-                    "original_price": int(compare),
+                key = ("Xgear", title.lower())
+                if key in seen_titles:
+                    continue
+                seen_titles.add(key)
+
+                img_el = card.select_one("img")
+                img_url = ""
+                if img_el:
+                    img_url = img_el.get("data-src") or img_el.get("src") or ""
+                    if img_url.startswith("//"):
+                        img_url = "https:" + img_url
+
+                href = title_el.get("href") or src["url"]
+                if href.startswith("/"):
+                    href = "https://xgear.net" + href
+
+                discount_pct, score = base_score(price, compare)
+                items.append({
+                    "id": f"xgear-{cat}-{idx}-{abs(hash(title)) % 100000}",
+                    "region": "VN",
+                    "store": "Xgear",
+                    "category": cat,
+                    "title": title,
+                    "price": price,
+                    "original_price": compare if compare > price else 0,
                     "discount_pct": discount_pct,
                     "specs": [],
-                    "value_score": round(min(9.8, 6.5 + (discount_pct / 10.0)), 1),
-                    "ai_verdict": f"{discount_pct}% off regular {src['store']} retail price.",
+                    "value_score": score,
+                    "ai_verdict": (
+                        f"{discount_pct}% off at Xgear."
+                        if discount_pct > 0 else "Listed at Xgear."
+                    ),
                     "image": img_url,
-                    "url": product_url,
+                    "url": href,
                 })
         except Exception as e:
-            print(f"Error fetching {src['url']}: {e}")
-    return scraped
+            print(f"Xgear HTML error {src['url']}: {e}")
+    return items
 
 
-def enrich_with_gemini(deals):
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key or not deals:
-        print("No GEMINI_API_KEY or no new deals; using formula fallback.")
-        return deals
+def rate_category_with_gemini(client, category, cat_items):
+    if not cat_items:
+        return []
 
-    # Rate top 20 steepest discounts with Gemini to stay fast and within free-tier quota
-    top_batch = sorted(deals, key=lambda x: x["discount_pct"], reverse=True)[:20]
-    summary_input = [
+    # Send up to 45 top candidates per category (prioritize discounted + varied prices)
+    candidates = sorted(
+        cat_items,
+        key=lambda x: (x["discount_pct"], x["value_score"]),
+        reverse=True,
+    )[:45]
+
+    payload = [
         {
             "id": d["id"],
+            "store": d["store"],
             "title": d["title"],
-            "category": d["category"],
             "price_vnd": d["price"],
             "original_price_vnd": d["original_price"],
             "discount_pct": d["discount_pct"],
         }
-        for d in top_batch
+        for d in candidates
     ]
 
     prompt = (
-        "You are a PC hardware value analyst. For each product below, return a JSON array of objects "
-        "with keys: id (string), specs (array of up to 4 short spec tags like '27\" IPS', '180Hz', '16GB GDDR7'), "
-        "value_score (number from 1.0 to 10.0 judging price-to-performance in Vietnam + discount), "
-        "and ai_verdict (1 short English sentence explaining why it's good or mediocre value).\n\n"
-        f"Products:\n{json.dumps(summary_input, ensure_ascii=False)}"
+        f"You are a PC hardware expert evaluating ALL {category.upper()} listings in Vietnam.\n"
+        "Compare their specs vs. price in VND and discount percentage.\n"
+        f"Return a JSON array for EVERY item below with keys:\n"
+        "- id (string, exact match)\n"
+        "- specs (array of up to 4 short spec tags, e.g. ['27\" IPS', '180Hz', '2K', '1ms'] or ['16GB GDDR7', 'RTX 5060 Ti', 'DLSS 4'])\n"
+        "- value_score (number 1.0 to 10.0, judging real value-for-money in Vietnam right now; reserve 9.0+ for true standout deals)\n"
+        "- ai_verdict (1 short English sentence explaining the value)\n\n"
+        f"Items:\n{json.dumps(payload, ensure_ascii=False)}"
     )
 
     try:
-        client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
+        resp = client.models.generate_content(
             model="gemini-2.5-flash",
             contents=prompt,
             config=types.GenerateContentConfig(
@@ -133,20 +262,22 @@ def enrich_with_gemini(deals):
                 temperature=0.2,
             ),
         )
-        raw_text = re.sub(r"^```json|```$", "", response.text.strip(), flags=re.MULTILINE).strip()
-        ai_results = {item["id"]: item for item in json.loads(raw_text)}
+        raw = re.sub(r"^```json|```$", "", resp.text.strip(), flags=re.MULTILINE).strip()
+        rated_map = {item["id"]: item for item in json.loads(raw)}
 
-        for d in deals:
-            if d["id"] in ai_results:
-                ai = ai_results[d["id"]]
+        for d in candidates:
+            if d["id"] in rated_map:
+                ai = rated_map[d["id"]]
                 d["specs"] = ai.get("specs", [])[:4]
                 d["value_score"] = float(ai.get("value_score", d["value_score"]))
                 d["ai_verdict"] = ai.get("ai_verdict", d["ai_verdict"])
-        print(f"Gemini enriched {len(ai_results)} deals successfully.")
+        print(f"Gemini rated {len(rated_map)} {category} items.")
     except Exception as e:
-        print(f"Gemini enrichment failed (using fallback scores): {e}")
+        print(f"Gemini failed for {category}: {e}")
 
-    return deals
+    # Pick the Top 20 in this category!
+    ranked = sorted(candidates, key=lambda x: x["value_score"], reverse=True)
+    return ranked[:TOP_PER_CATEGORY]
 
 
 def main():
@@ -157,25 +288,43 @@ def main():
         except Exception:
             existing_deals = []
 
-    live_vn = fetch_haravan_deals()
-    print(f"Fetched {len(live_vn)} live discounted VN deals.")
+    live_items = fetch_haravan()
+    seen = {(d["store"], d["title"].lower()) for d in live_items}
+    live_items.extend(fetch_xgear_html(seen))
 
-    if live_vn:
-        live_vn = enrich_with_gemini(live_vn)
-        # Keep non-Haravan deals (US, EU, Xgear, Shopee) + replace GearVN/TinHocNgoiSao with fresh ones
-        preserved = [d for d in existing_deals if d.get("store") not in ("GearVN", "TinHocNgoiSao")]
-        final_deals = live_vn + preserved
-    else:
-        print("Live fetch returned 0 items (likely rate-limited); keeping existing deals.")
-        final_deals = existing_deals
+    print(f"Total raw VN products scraped: {len(live_items)}")
+
+    if not live_items:
+        print("No live items scraped; preserving existing deals.json.")
+        return
+
+    api_key = os.getenv("GEMINI_API_KEY")
+    client = genai.Client(api_key=api_key) if api_key else None
+
+    final_vn = []
+    for cat in ("gpu", "monitor", "cpu", "memory"):
+        cat_items = [d for d in live_items if d["category"] == cat]
+        print(f"Found {len(cat_items)} {cat} products across stores.")
+        if client and cat_items:
+            top_20 = rate_category_with_gemini(client, cat, cat_items)
+            time.sleep(1)
+        else:
+            top_20 = sorted(cat_items, key=lambda x: (x["value_score"], x["discount_pct"]), reverse=True)[:TOP_PER_CATEGORY]
+        final_vn.extend(top_20)
+
+    # Keep non-VN regions (US, EU) and Shopee starter items so switching regions/stores stays populated
+    preserved = [
+        d for d in existing_deals
+        if d.get("region") != "VN" or d.get("store") == "Shopee"
+    ]
 
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "deals": final_deals,
+        "deals": final_vn + preserved,
     }
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(final_deals)} total deals to {DATA_PATH}.")
+    print(f"Saved {len(final_vn)} top VN items + {len(preserved)} preserved items to {DATA_PATH}.")
 
 
 if __name__ == "__main__":
