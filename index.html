@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PricePulse — Chill PC & Monitor Deal Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>PricePulse</h1>
+          <p class="tagline">AI-ranked PC parts &amp; monitor deals</p>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search RTX 5060, OLED, 180Hz, GearVN..." />
+        </div>
+
+        <select id="regionSelect" aria-label="Select Region">
+          <option value="VN">🇻🇳 Vietnam (VND)</option>
+          <option value="US">🇺🇸 United States (USD)</option>
+          <option value="EU">🇪🇺 Europe (EUR)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-panel">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="all">All Hardware</button>
+        <button class="pill" data-cat="monitor">Monitors</button>
+        <button class="pill" data-cat="gpu">GPUs</button>
+        <button class="pill" data-cat="cpu">CPUs</button>
+        <button class="pill" data-cat="memory">RAM / SSD</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="price-filter">
+          <span>Price:</span>
+          <input type="number" id="minPrice" placeholder="Min" min="0" />
+          <span class="dash">–</span>
+          <input type="number" id="maxPrice" placeholder="Max" min="0" />
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect">
+            <option value="value_desc">★ Top Value Picks (AI)</option>
+            <option value="discount_desc">Biggest % Discount</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="resultsCount">Loading deals...</span>
+      <span id="lastUpdated"></span>
+    </div>
+
+    <section id="dealsList" class="deals-list"></section>
+  </main>
+
+  <footer class="footer container">
+    <p>PricePulse • Updated automatically via GitHub Actions &amp; Gemini AI</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
