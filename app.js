@@ -1,7 +1,31 @@
 const CURRENCY_CONFIG = {
   VN: { locale: "vi-VN", currency: "VND", maxDigits: 0 },
+  SG: { locale: "en-SG", currency: "SGD", maxDigits: 2 },
+  MY: { locale: "ms-MY", currency: "MYR", maxDigits: 0 },
+  TH: { locale: "th-TH", currency: "THB", maxDigits: 0 },
+  PH: { locale: "en-PH", currency: "PHP", maxDigits: 0 },
+  ID: { locale: "id-ID", currency: "IDR", maxDigits: 0 },
   US: { locale: "en-US", currency: "USD", maxDigits: 2 },
-  EU: { locale: "de-DE", currency: "EUR", maxDigits: 2 }
+  CA: { locale: "en-CA", currency: "CAD", maxDigits: 2 },
+  EU: { locale: "de-DE", currency: "EUR", maxDigits: 2 },
+  UK: { locale: "en-GB", currency: "GBP", maxDigits: 2 },
+  PL: { locale: "pl-PL", currency: "PLN", maxDigits: 0 },
+  RO: { locale: "ro-RO", currency: "RON", maxDigits: 0 },
+  CZ: { locale: "cs-CZ", currency: "CZK", maxDigits: 0 },
+  JP: { locale: "ja-JP", currency: "JPY", maxDigits: 0 },
+  KR: { locale: "ko-KR", currency: "KRW", maxDigits: 0 },
+  TW: { locale: "zh-TW", currency: "TWD", maxDigits: 0 },
+  IN: { locale: "en-IN", currency: "INR", maxDigits: 0 },
+  AU: { locale: "en-AU", currency: "AUD", maxDigits: 2 },
+  NZ: { locale: "en-NZ", currency: "NZD", maxDigits: 2 },
+  AE: { locale: "en-AE", currency: "AED", maxDigits: 0 },
+  SA: { locale: "en-SA", currency: "SAR", maxDigits: 0 },
+  TR: { locale: "tr-TR", currency: "TRY", maxDigits: 0 },
+  BR: { locale: "pt-BR", currency: "BRL", maxDigits: 2 },
+  MX: { locale: "es-MX", currency: "MXN", maxDigits: 0 },
+  AR: { locale: "es-AR", currency: "ARS", maxDigits: 0 },
+  CL: { locale: "es-CL", currency: "CLP", maxDigits: 0 },
+  ZA: { locale: "en-ZA", currency: "ZAR", maxDigits: 0 }
 };
 
 let allDeals = [];
