@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PricePulse — Global PC & Monitor Deal Tracker</title>
+  <title>PricesPulse — Global Tech &amp; PC Deal Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,89 +11,94 @@
 </head>
 <body>
   <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <div>
-          <h1>PricePulse</h1>
-          <p class="tagline">AI-ranked PC parts &amp; monitor deals</p>
+    <div class="container nav-stack">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>PricesPulse</h1>
+            <p class="tagline" id="taglineText">AI-ranked PC parts &amp; monitor deals</p>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search RTX 5070, OLED, Steam Deck, GearVN..." />
+          </div>
+
+          <select id="regionSelect" aria-label="Select Region">
+            <optgroup label="Southeast Asia">
+              <option value="VN" selected>🇻🇳 Vietnam (VND)</option>
+              <option value="TH">🇹🇭 Thailand (THB)</option>
+              <option value="ID">🇮🇩 Indonesia (IDR)</option>
+              <option value="PH">🇵🇭 Philippines (PHP)</option>
+              <option value="MY">🇲🇾 Malaysia (MYR)</option>
+              <option value="SG">🇸🇬 Singapore (SGD)</option>
+            </optgroup>
+            <optgroup label="North America">
+              <option value="US">🇺🇸 United States (USD)</option>
+              <option value="CA">🇨🇦 Canada (CAD)</option>
+            </optgroup>
+            <optgroup label="EU / Western &amp; Central Europe">
+              <option value="EU">🇪🇺 EU - DE / FR / NL / ES / IT (EUR)</option>
+            </optgroup>
+            <optgroup label="United Kingdom">
+              <option value="UK">🇬🇧 United Kingdom (GBP)</option>
+            </optgroup>
+            <optgroup label="Eastern Europe">
+              <option value="PL">🇵🇱 Poland (PLN)</option>
+              <option value="CZ">🇨🇿 Czechia / SK (CZK)</option>
+              <option value="RO">🇷🇴 Romania (RON)</option>
+              <option value="HU">🇭🇺 Hungary (HUF)</option>
+            </optgroup>
+            <optgroup label="East Asia">
+              <option value="JP">🇯🇵 Japan (JPY)</option>
+              <option value="KR">🇰🇷 South Korea (KRW)</option>
+              <option value="TW">🇹🇼 Taiwan (TWD)</option>
+            </optgroup>
+            <optgroup label="South Asia">
+              <option value="IN">🇮🇳 India (INR)</option>
+            </optgroup>
+            <optgroup label="Oceania">
+              <option value="AU">🇦🇺 Australia (AUD)</option>
+              <option value="NZ">🇳🇿 New Zealand (NZD)</option>
+            </optgroup>
+            <optgroup label="Middle East / Western Asia">
+              <option value="AE">🇦🇪 UAE (AED)</option>
+              <option value="SA">🇸🇦 Saudi Arabia (SAR)</option>
+              <option value="TR">🇹🇷 Turkey (TRY)</option>
+            </optgroup>
+            <optgroup label="Latin America">
+              <option value="BR">🇧🇷 Brazil (BRL)</option>
+              <option value="MX">🇲🇽 Mexico (MXN)</option>
+              <option value="AR">🇦🇷 Argentina (ARS)</option>
+              <option value="CL">🇨🇱 Chile (CLP)</option>
+            </optgroup>
+            <optgroup label="Southern Africa">
+              <option value="ZA">🇿🇦 South Africa (ZAR)</option>
+            </optgroup>
+          </select>
         </div>
       </div>
 
-      <div class="nav-controls">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Search RTX 5070, OLED, Mindfactory, GearVN..." />
+      <!-- Top Mode Slider -->
+      <div class="mode-slider-wrap">
+        <div class="mode-slider" id="modeSlider" role="tablist" aria-label="Tracker Mode">
+          <div class="slider-thumb"></div>
+          <button class="mode-btn active" data-mode="pc" type="button">🖥️ PC &amp; Monitors</button>
+          <button class="mode-btn" data-mode="mobile" type="button">📱 Handhelds, Laptops &amp; Phones</button>
         </div>
-
-        <select id="regionSelect" aria-label="Select Region">
-          <optgroup label="Southeast Asia">
-            <option value="VN" selected>🇻🇳 Vietnam (VND)</option>
-            <option value="TH">🇹🇭 Thailand (THB)</option>
-            <option value="ID">🇮🇩 Indonesia (IDR)</option>
-            <option value="PH">🇵🇭 Philippines (PHP)</option>
-            <option value="MY">🇲🇾 Malaysia (MYR)</option>
-            <option value="SG">🇸🇬 Singapore (SGD)</option>
-          </optgroup>
-          <optgroup label="North America">
-            <option value="US">🇺🇸 United States (USD)</option>
-            <option value="CA">🇨🇦 Canada (CAD)</option>
-          </optgroup>
-          <optgroup label="EU / Western &amp; Central Europe">
-            <option value="EU">🇪🇺 EU - DE / FR / NL / ES / IT (EUR)</option>
-          </optgroup>
-          <optgroup label="United Kingdom">
-            <option value="UK">🇬🇧 United Kingdom (GBP)</option>
-          </optgroup>
-          <optgroup label="Eastern Europe">
-            <option value="PL">🇵🇱 Poland (PLN)</option>
-            <option value="CZ">🇨🇿 Czechia / SK (CZK)</option>
-            <option value="RO">🇷🇴 Romania (RON)</option>
-            <option value="HU">🇭🇺 Hungary (HUF)</option>
-          </optgroup>
-          <optgroup label="East Asia">
-            <option value="JP">🇯🇵 Japan (JPY)</option>
-            <option value="KR">🇰🇷 South Korea (KRW)</option>
-            <option value="TW">🇹🇼 Taiwan (TWD)</option>
-          </optgroup>
-          <optgroup label="South Asia">
-            <option value="IN">🇮🇳 India (INR)</option>
-          </optgroup>
-          <optgroup label="Oceania">
-            <option value="AU">🇦🇺 Australia (AUD)</option>
-            <option value="NZ">🇳🇿 New Zealand (NZD)</option>
-          </optgroup>
-          <optgroup label="Middle East / Western Asia">
-            <option value="AE">🇦🇪 UAE (AED)</option>
-            <option value="SA">🇸🇦 Saudi Arabia (SAR)</option>
-            <option value="TR">🇹🇷 Turkey (TRY)</option>
-          </optgroup>
-          <optgroup label="Latin America">
-            <option value="BR">🇧🇷 Brazil (BRL)</option>
-            <option value="MX">🇲🇽 Mexico (MXN)</option>
-            <option value="AR">🇦🇷 Argentina (ARS)</option>
-            <option value="CL">🇨🇱 Chile (CLP)</option>
-          </optgroup>
-          <optgroup label="Southern Africa">
-            <option value="ZA">🇿🇦 South Africa (ZAR)</option>
-          </optgroup>
-        </select>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
     <section class="controls-panel">
-      <div class="category-pills" id="categoryPills">
-        <button class="pill active" data-cat="all">All Hardware</button>
-        <button class="pill" data-cat="monitor">Monitors</button>
-        <button class="pill" data-cat="gpu">GPUs</button>
-        <button class="pill" data-cat="cpu">CPUs</button>
-        <button class="pill" data-cat="memory">RAM / SSD</button>
-      </div>
+      <div class="category-pills" id="categoryPills"></div>
 
       <div class="condition-row">
         <span class="filter-label">Condition:</span>
@@ -104,7 +109,7 @@
           <button class="cond-pill" data-cond="used">📦 Used</button>
         </div>
 
-        <label class="prebuilt-toggle">
+        <label class="prebuilt-toggle" id="prebuiltWrap">
           <input type="checkbox" id="hidePrebuilts" checked />
           <span>Hide Prebuilts &amp; Systems</span>
         </label>
@@ -144,7 +149,7 @@
   </main>
 
   <footer class="footer container">
-    <p>PricePulse • Updated automatically via GitHub Actions &amp; Gemini AI</p>
+    <p>PricesPulse • Updated automatically via GitHub Actions &amp; Gemini AI</p>
   </footer>
 
   <script src="app.js"></script>
