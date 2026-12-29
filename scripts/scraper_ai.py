@@ -17,7 +17,7 @@ HEADERS = {
 }
 TOP_PER_CATEGORY = 20
 
-# Shopee VN blocks automated server scrapers, so top-value Shopee VN monitor picks are tracked here
+# Fair-rated Shopee VN monitor picks (includes Dual-Mode, Budget OLED, and 300Hz+ steals)
 VN_SHOPEE_FEATURED = [
     {
         "id": "vn-shopee-aoc-25g50z",
@@ -30,28 +30,45 @@ VN_SHOPEE_FEATURED = [
         "price": 2929000,
         "original_price": 3675000,
         "discount_pct": 20,
-        "specs": ["24.5\" Fast IPS", "300Hz OC", "0.3ms", "FHD"],
-        "value_score": 9.6,
-        "ai_verdict": "Insane Shopee esports value—300Hz OC Fast IPS under 3M VND.",
+        "specs": ["24.5\" Fast IPS", "300Hz OC", "0.3ms", "Official 3Y BH"],
+        "value_score": 9.4,
+        "ai_verdict": "Top esports pick under 3M VND—300Hz OC Fast IPS with official AOC warranty.",
         "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/443/218/products/aoc-25g50z-1.jpg?v=1797392265263",
         "url": "https://shopee.vn/search?keyword=AOC%2025G50Z",
     },
     {
-        "id": "vn-shopee-tuoshuo-al258f",
+        "id": "vn-shopee-aoc-q27g41zdp",
         "region": "VN",
         "mode": "pc",
         "store": "Shopee",
         "category": "monitor",
         "condition": "new",
-        "title": "Màn Hình Gaming TuoShuo AL258F (24.5\" / FHD / Fast IPS / 310Hz / HDR400)",
-        "price": 3090000,
-        "original_price": 3800000,
-        "discount_pct": 19,
-        "specs": ["24.5\" Fast IPS", "310Hz", "HDR400", "100% sRGB"],
+        "title": "Màn Hình Gaming OLED AOC Q27G41ZDP (26.5\" / 2K QHD / WOLED / 240Hz / 0.03ms)",
+        "price": 10990000,
+        "original_price": 15990000,
+        "discount_pct": 31,
+        "specs": ["26.5\" WOLED", "2K QHD", "240Hz", "Cheap OLED"],
         "value_score": 9.5,
-        "ai_verdict": "310Hz Fast IPS speed demon on Shopee for around 3M VND.",
-        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/al258f-1751811175708.png?v=1751811250327",
-        "url": "https://shopee.vn/search?keyword=TuoShuo%20AL258F",
+        "ai_verdict": "Cheapest branded 2K 240Hz OLED in Vietnam with official 3-year warranty.",
+        "image": "https://laptopworld.vn/media/product/250_27865_m__n_h__nh_gaming_aoc_25g50z___1_.jpg",
+        "url": "https://shopee.vn/search?keyword=AOC%20Q27G41ZDP",
+    },
+    {
+        "id": "vn-shopee-tuoshuo-al328uf",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình TuoShuo AL328UF (32\" / Dual-Mode 4K 160Hz - FHD 320Hz / Fast IPS / HDMI 2.1)",
+        "price": 4690000,
+        "original_price": 5800000,
+        "discount_pct": 19,
+        "specs": ["32\" Fast IPS", "Dual-Mode", "4K 160Hz / 320Hz", "Shop BH"],
+        "value_score": 9.0,
+        "ai_verdict": "Wild budget Dual-Mode 4K 160Hz / FHD 320Hz panel under 5M, docked slightly for shop warranty.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/1-1751966823164.png?v=1751966828410",
+        "url": "https://shopee.vn/search?keyword=TuoShuo%20AL328UF",
     },
     {
         "id": "vn-shopee-tuoshuo-al276qa",
@@ -64,28 +81,11 @@ VN_SHOPEE_FEATURED = [
         "price": 3300000,
         "original_price": 4000000,
         "discount_pct": 18,
-        "specs": ["27\" Nano IPS", "2K QHD", "200Hz", "98% DCI-P3"],
-        "value_score": 9.5,
-        "ai_verdict": "Uses LG Nano IPS 2K 200Hz panel under 3.8M—crazy Shopee deal.",
+        "specs": ["27\" LG Nano IPS", "2K QHD", "200Hz", "1Y Shop BH"],
+        "value_score": 8.8,
+        "ai_verdict": "Unbeatable 2K 200Hz LG panel under 3.8M, though warranty is 1-year shop-only.",
         "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/1-1751966823164.png?v=1751966828410",
         "url": "https://shopee.vn/search?keyword=TuoShuo%20AL276QA",
-    },
-    {
-        "id": "vn-shopee-hongxia-ak269pro",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
-        "title": "Màn Hình Gaming HONGXIA AK269-Pro (25\" / FHD / Nano-IPS / 310Hz / 0.2ms)",
-        "price": 3187500,
-        "original_price": 3700000,
-        "discount_pct": 14,
-        "specs": ["25\" Nano IPS", "310Hz", "0.2ms", "XG259CMS Panel"],
-        "value_score": 9.4,
-        "ai_verdict": "Shares ROG Strix XG259CMS 310Hz panel at half the brand-name price.",
-        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnyzdkzaozkca",
-        "url": "https://shopee.vn/search?keyword=HONGXIA%20AK269-Pro",
     },
     {
         "id": "vn-shopee-hongxia-u280pro",
@@ -94,21 +94,53 @@ VN_SHOPEE_FEATURED = [
         "store": "Shopee",
         "category": "monitor",
         "condition": "new",
-        "title": "Màn Hình 4K HONGXIA U280-Pro (28\" / 4K UHD / IPS / Chuyên Game AAA & Đồ Họa)",
-        "price": 3755000,
+        "title": "Màn Hình 4K HONGXIA U280-Pro (28\" / 4K UHD / Fast IPS / 144Hz / HDMI 2.1)",
+        "price": 3990000,
         "original_price": 4700000,
-        "discount_pct": 20,
-        "specs": ["28\" IPS", "4K UHD", "AAA / Design", "36M Warranty"],
-        "value_score": 9.3,
-        "ai_verdict": "Budget 4K UHD monitor under 4M VND with strong Shopee voucher savings.",
+        "discount_pct": 15,
+        "specs": ["28\" Fast IPS", "4K 144Hz", "HDMI 2.1", "Shop BH Risk"],
+        "value_score": 8.5,
+        "ai_verdict": "Wild 4K 144Hz specs near 4M VND, balanced by panel QC and shop-warranty risk.",
         "image": "https://filebroker-cdn.lazada.vn/kf/S639f2cd37b9c4754a4f171adcffcfdcbc.jpg",
         "url": "https://shopee.vn/search?keyword=HONGXIA%20U280-Pro",
     },
+    {
+        "id": "vn-shopee-tuoshuo-al258f",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming TuoShuo AL258F (24.5\" / FHD / Fast IPS / 310Hz / HDR400)",
+        "price": 3090000,
+        "original_price": 3800000,
+        "discount_pct": 19,
+        "specs": ["24.5\" Fast IPS", "310Hz", "HDR400", "Shop BH"],
+        "value_score": 8.4,
+        "ai_verdict": "Fast 310Hz panel, though AOC 25G50Z is slightly cheaper with official warranty.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/al258f-1751811175708.png?v=1751811250327",
+        "url": "https://shopee.vn/search?keyword=TuoShuo%20AL258F",
+    },
+    {
+        "id": "vn-shopee-hongxia-ak269pro",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming HONGXIA AK269-Pro (25\" / FHD / Nano-IPS / 310Hz / 0.5ms)",
+        "price": 3755000,
+        "original_price": 4300000,
+        "discount_pct": 13,
+        "specs": ["25\" Nano IPS", "310Hz", "XG259CMS Panel", "Shop BH"],
+        "value_score": 8.2,
+        "ai_verdict": "Uses ROG XG259CMS 310Hz panel, but priced noticeably above AOC 25G50Z with shop warranty.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnyzdkzaozkca",
+        "url": "https://shopee.vn/search?keyword=HONGXIA%20AK269-Pro",
+    },
 ]
 
-# ---------------- LIVE HARAVAN & SHOPIFY FEEDS ----------------
 STOREFRONT_FEEDS = [
-    # Vietnam (Haravan)
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
@@ -121,14 +153,11 @@ STOREFRONT_FEEDS = [
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 6},
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "all", "cat": "auto", "pages": 5},
     {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 5},
-    # Philippines (Shopify)
     {"region": "PH", "min_price": 1_500, "store": "DataBlitz", "base": "https://ecommerce.datablitz.com.ph", "slug": "all", "cat": "auto", "pages": 6},
     {"region": "PH", "min_price": 1_500, "store": "PC Express", "base": "https://pcx.com.ph", "slug": "all", "cat": "auto", "pages": 5},
     {"region": "PH", "min_price": 1_500, "store": "DynaQuest PC", "base": "https://dynaquestpc.com", "slug": "all", "cat": "auto", "pages": 5},
     {"region": "PH", "min_price": 1_500, "store": "EasyPC", "base": "https://easypc.com.ph", "slug": "all", "cat": "auto", "pages": 5},
-    # India (Shopify)
     {"region": "IN", "min_price": 2_500, "store": "EliteHubs", "base": "https://elitehubs.com", "slug": "all", "cat": "auto", "pages": 5},
-    # New Zealand (Shopify)
     {"region": "NZ", "min_price": 50, "store": "Computer Lounge", "base": "https://computerlounge.co.nz", "slug": "all", "cat": "auto", "pages": 5},
 ]
 
@@ -141,6 +170,7 @@ SLICKDEALS_FEEDS = [
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rtx", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=radeon", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=gaming+monitor", "monitor"),
+    ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=oled+monitor", "monitor"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=ryzen", "cpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=nvme+ssd", "memory"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=gaming+laptop", "laptop"),
@@ -626,11 +656,18 @@ def rate_bucket_with_gemini(client, region, category, items):
             for d in batch
         ]
         prompt = (
-            f"You are a tech hardware analyst evaluating REAL {category.upper()} deals in {region}.\n"
+            f"You are a strict tech hardware value analyst evaluating REAL {category.upper()} deals in {region}.\n"
+            "Scoring Rules:\n"
+            "- BOOST value_score (+0.8 to +1.5, up to 9.6) for standout price-to-performance traits: "
+            "Budget OLED / QD-OLED monitors, Dual-Mode (4K+High-Hz) monitors for cheap, Mini-LED HDR1000, "
+            "240Hz-360Hz Fast IPS under budget prices, 16GB+ VRAM mid-range GPUs, AMD X3D / budget tray CPUs, "
+            "PCIe 4.0 DRAM NVMe SSDs, DDR5 6000 CL30 dual kits, OLED/Z1E handhelds, or RTX gaming laptops on deep sale.\n"
+            "- PENALIZE value_score (-0.8 to -1.5) for bad value: overpriced 8GB GPUs, single-stick overpriced RAM, "
+            "scalper-priced flagship GPUs, or unknown shop-only warranty risk vs official distributor deals.\n"
             "Return a JSON array for EVERY item with keys:\n"
             "- id (exact string)\n"
-            "- specs (array of up to 4 short spec tags, e.g. ['27\" IPS', '180Hz', '1440p'] or ['RTX 4060', '16GB RAM', '144Hz'])\n"
-            "- value_score (number 1.0 to 10.0 judging price-to-performance in that market)\n"
+            "- specs (array of up to 4 short spec tags; ALWAYS include traits like 'OLED', 'Dual-Mode', 'Mini-LED', '16GB VRAM', '3D V-Cache', '240Hz', 'Z1 Extreme' when applicable)\n"
+            "- value_score (number 1.0 to 10.0)\n"
             "- ai_verdict (1 short English sentence)\n\n"
             f"Items:\n{json.dumps(payload, ensure_ascii=False)}"
         )
