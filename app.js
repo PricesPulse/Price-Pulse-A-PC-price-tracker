@@ -6,6 +6,7 @@ const CURRENCY_CONFIG = {
 
 let allDeals = [];
 let activeCategory = "all";
+let activeCondition = "all";
 
 const regionSelect = document.getElementById("regionSelect");
 const searchInput = document.getElementById("searchInput");
@@ -36,7 +37,7 @@ async function loadDeals() {
       lastUpdatedEl.textContent = `Updated: ${dt.toLocaleString()}`;
     }
   } catch (err) {
-    console.warn("Using fallback data:", err);
+    console.warn("Failed to fetch deals.json:", err);
     allDeals = [];
   }
   renderDeals();
@@ -50,8 +51,10 @@ function renderDeals() {
   const sortMode = sortSelect.value;
 
   let filtered = allDeals.filter((item) => {
+    const cond = (item.condition || "new").toLowerCase();
     if (item.region !== region) return false;
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
+    if (activeCondition !== "all" && cond !== activeCondition) return false;
     if (!isNaN(minP) && item.price < minP) return false;
     if (!isNaN(maxP) && item.price > maxP) return false;
 
@@ -60,6 +63,7 @@ function renderDeals() {
         item.title,
         item.store,
         item.category,
+        cond,
         ...(item.specs || [])
       ].join(" ").toLowerCase();
       if (!haystack.includes(query)) return false;
@@ -78,11 +82,14 @@ function renderDeals() {
   resultsCount.textContent = `Showing ${filtered.length} deal${filtered.length === 1 ? "" : "s"} in ${region}`;
 
   if (filtered.length === 0) {
-    dealsList.innerHTML = `<div class="empty-state">No hardware deals match your filters right now. Try clearing your search or price range!</div>`;
+    dealsList.innerHTML = `<div class="empty-state">No hardware deals match your filters right now. Try switching Condition or clearing your search!</div>`;
     return;
   }
 
   dealsList.innerHTML = filtered.map((deal, index) => {
+    const cond = (deal.condition || "new").toLowerCase();
+    const condLabel = cond === "refurbished" ? "Refurbished" : cond === "used" ? "Used" : "New";
+    const condClass = `cond-${cond}`;
     const isTopPick = sortMode === "value_desc" && index < 3 && (deal.value_score || 0) >= 8.5;
     const scoreClass = (deal.value_score || 0) >= 8.5 ? "score-high" : "score-mid";
     const specsHtml = (deal.specs || [])
@@ -99,13 +106,14 @@ function renderDeals() {
             src="${escapeHtml(deal.image || "")}"
             alt="${escapeHtml(deal.title)}"
             loading="lazy"
-            onerror="this.src='https://placehold.co/200x200/faf6f2/382920?text=PC+Gear'"
+            onerror="this.src='https://placehold.co/200x200/faf6f2/382920?text=${encodeURIComponent(deal.store || "PC+Gear")}'"
           />
         </div>
 
         <div class="deal-info">
           <div class="deal-badges">
             <span class="store-badge">${escapeHtml(deal.store)}</span>
+            <span class="cond-badge ${condClass}">${condLabel}</span>
             ${isTopPick ? `<span class="top-tag">🔥 Top Value Pick</span>` : ""}
           </div>
           <h2 class="deal-title">${escapeHtml(deal.title)}</h2>
@@ -146,6 +154,14 @@ document.getElementById("categoryPills").addEventListener("click", (e) => {
   document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
   e.target.classList.add("active");
   activeCategory = e.target.dataset.cat;
+  renderDeals();
+});
+
+document.getElementById("conditionPills").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("cond-pill")) return;
+  document.querySelectorAll(".cond-pill").forEach((p) => p.classList.remove("active"));
+  e.target.classList.add("active");
+  activeCondition = e.target.dataset.cond;
   renderDeals();
 });
 
