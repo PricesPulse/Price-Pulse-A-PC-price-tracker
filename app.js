@@ -31,6 +31,25 @@ const MODE_CATEGORIES = {
   ]
 };
 
+const MODE_SPEC_FILTERS = {
+  pc: [
+    ["all", "All Specs"],
+    ["oled", "✨ Budget OLED"],
+    ["dualmode", "🔀 Dual-Mode"],
+    ["miniled", "💎 Mini-LED"],
+    ["esports", "⚡ 240Hz+ Esports"],
+    ["vram16", "🎮 16GB+ VRAM"],
+    ["x3d", "🚀 X3D / Best CPU"]
+  ],
+  mobile: [
+    ["all", "All Specs"],
+    ["oled", "✨ OLED Display"],
+    ["z1e", "🎮 Z1E / Extreme"],
+    ["rtx", "💻 RTX Gaming"],
+    ["flagship", "📱 Flagship Chip"]
+  ]
+};
+
 const STORE_DIRECTORY = {
   VN: {
     pc: [["GearVN", "https://gearvn.com"], ["Tin Học Ngôi Sao", "https://tinhocngoisao.com"], ["MemoryZone", "https://memoryzone.com.vn"], ["Phong Vũ", "https://phongvu.vn"], ["Nguyễn Công PC", "https://nguyencongpc.vn"], ["An Phát", "https://www.anphatpc.com.vn"], ["Phúc Anh", "https://www.phucanh.vn"]],
@@ -69,6 +88,7 @@ const STORE_DIRECTORY = {
 let allDeals = [];
 let activeMode = "pc";
 let activeCategory = "all";
+let activeSpec = "all";
 let activeCondition = "all";
 let activeStore = "all";
 
@@ -82,6 +102,7 @@ const maxPriceInput = document.getElementById("maxPrice");
 const hidePrebuiltsInput = document.getElementById("hidePrebuilts");
 const prebuiltWrap = document.getElementById("prebuiltWrap");
 const categoryPillsEl = document.getElementById("categoryPills");
+const specPillsEl = document.getElementById("specPills");
 const storePillsEl = document.getElementById("storePills");
 const dealsList = document.getElementById("dealsList");
 const resultsCount = document.getElementById("resultsCount");
@@ -102,6 +123,21 @@ function isPrebuiltOrSystem(item) {
     /整机/, /台式机/
   ];
   return patterns.some((rx) => rx.test(text));
+}
+
+function matchesSpecFilter(item, specKey) {
+  if (specKey === "all") return true;
+  const text = `${item.title || ""} ${(item.specs || []).join(" ")} ${item.ai_verdict || ""}`.toLowerCase();
+  if (specKey === "oled") return /oled|amoled/.test(text);
+  if (specKey === "dualmode") return /dual[- ]?mode|4k\s*160hz|4k\s*144hz|540hz.*720hz|uhd\s*165hz/.test(text);
+  if (specKey === "miniled") return /mini[- ]?led|hdr1000/.test(text);
+  if (specKey === "esports") return /(240|260|280|300|310|320|360|420|540)\s*hz/.test(text);
+  if (specKey === "vram16") return item.category === "gpu" && /\b(16gb|20gb|24gb|32gb|16g)\b/.test(text);
+  if (specKey === "x3d") return item.category === "cpu" && /x3d|v-cache|12400f|14400f|7500f|7600\b/.test(text);
+  if (specKey === "z1e") return /z1 extreme|z2|ryzen ai|steam deck|oled/.test(text);
+  if (specKey === "rtx") return /rtx\s*(40|50)/.test(text);
+  if (specKey === "flagship") return /snapdragon 8|a1[789]|tensor|dimensity 9/.test(text);
+  return true;
 }
 
 function formatMoney(amount, region) {
@@ -127,13 +163,16 @@ function updateModeUI() {
 
   searchInput.placeholder = isMobile
     ? "Search ROG Ally, Steam Deck, RTX laptop, iPhone, Galaxy..."
-    : "Search RTX 5070, OLED, Ryzen, GearVN, JD...";
+    : "Search RTX 5070, OLED, Dual-Mode, GearVN, JD...";
 
   if (prebuiltWrap) prebuiltWrap.style.display = isMobile ? "none" : "inline-flex";
 
-  const cats = MODE_CATEGORIES[activeMode];
-  categoryPillsEl.innerHTML = cats.map(([val, label]) =>
+  categoryPillsEl.innerHTML = MODE_CATEGORIES[activeMode].map(([val, label]) =>
     `<button class="pill ${activeCategory === val ? "active" : ""}" data-cat="${val}">${label}</button>`
+  ).join("");
+
+  specPillsEl.innerHTML = MODE_SPEC_FILTERS[activeMode].map(([val, label]) =>
+    `<button class="spec-pill ${activeSpec === val ? "active" : ""}" data-spec="${val}">${label}</button>`
   ).join("");
 }
 
@@ -203,6 +242,7 @@ function renderDeals() {
     const cond = (item.condition || "new").toLowerCase();
     if (hidePrebuilts && isPrebuiltOrSystem(item)) return false;
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
+    if (!matchesSpecFilter(item, activeSpec)) return false;
     if (activeCondition !== "all" && cond !== activeCondition) return false;
     if (activeStore !== "all" && item.store !== activeStore) return false;
     if (!isNaN(minP) && item.price < minP) return false;
@@ -232,7 +272,7 @@ function renderDeals() {
   resultsCount.textContent = `Showing ${filtered.length} real deal${filtered.length === 1 ? "" : "s"} in ${region}`;
 
   if (filtered.length === 0) {
-    dealsList.innerHTML = `<div class="empty-state">No deals match your filters right now. Try switching Store, Condition, or clearing your search!</div>`;
+    dealsList.innerHTML = `<div class="empty-state">No deals match your filters right now. Try switching Value Specs, Store, or Condition!</div>`;
     return;
   }
 
@@ -304,6 +344,7 @@ modeSlider.addEventListener("click", (e) => {
   if (!btn || btn.dataset.mode === activeMode) return;
   activeMode = btn.dataset.mode;
   activeCategory = "all";
+  activeSpec = "all";
   activeStore = "all";
   updateModeUI();
   updateStorePills();
@@ -315,6 +356,14 @@ categoryPillsEl.addEventListener("click", (e) => {
   document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
   e.target.classList.add("active");
   activeCategory = e.target.dataset.cat;
+  renderDeals();
+});
+
+specPillsEl.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("spec-pill")) return;
+  document.querySelectorAll(".spec-pill").forEach((p) => p.classList.remove("active"));
+  e.target.classList.add("active");
+  activeSpec = e.target.dataset.spec;
   renderDeals();
 });
 
