@@ -1,5 +1,8 @@
-const RAW_DEALS_URL =
-  "https://raw.githubusercontent.com/bent11282023-creator/Price-Pulse-A-PC-price-tracker/main/data/deals.json";
+const ghUser = location.hostname.endsWith(".github.io")
+  ? location.hostname.replace(".github.io", "")
+  : "PricesPulse";
+const ghRepo = location.pathname.split("/").filter(Boolean)[0] || "PricesPulse";
+const RAW_DEALS_URL = `https://raw.githubusercontent.com/${ghUser}/${ghRepo}/main/data/deals.json`;
 
 const CURRENCY_CONFIG = {
   VN: { locale: "vi-VN", currency: "VND", maxDigits: 0 },
@@ -30,6 +33,26 @@ const CURRENCY_CONFIG = {
   AR: { locale: "es-AR", currency: "ARS", maxDigits: 0 },
   CL: { locale: "es-CL", currency: "CLP", maxDigits: 0 },
   ZA: { locale: "en-ZA", currency: "ZAR", maxDigits: 0 }
+};
+
+const STORE_DIRECTORY = {
+  TH: [["JIB", "https://www.jib.co.th"], ["Advice", "https://www.advice.co.th"], ["iHAVECPU", "https://www.ihavecpu.com"], ["Banana IT", "https://www.bnn.in.th"]],
+  ID: [["EnterKomputer", "https://www.enterkomputer.com"], ["Tokopedia", "https://www.tokopedia.com"], ["Agres.id", "https://www.agres.id"], ["Bhinneka", "https://www.bhinneka.com"]],
+  SG: [["Dynacore", "https://dynacoretech.com"], ["Bizgram", "https://www.bizgram.com"], ["Aftershock PC", "https://www.aftershockpc.com"], ["Lazada SG", "https://www.lazada.sg"], ["Shopee SG", "https://shopee.sg"]],
+  JP: [["Tsukumo", "https://shop.tsukumo.co.jp"], ["Dospara", "https://www.dospara.co.jp"], ["Ark PC", "https://www.ark-pc.co.jp"], ["Sofmap", "https://www.sofmap.com"], ["Bic Camera", "https://www.biccamera.com"], ["Yodobashi", "https://www.yodobashi.com"], ["Amazon.co.jp", "https://www.amazon.co.jp"], ["Kakaku.com", "https://kakaku.com"]],
+  KR: [["Compuzone", "https://www.compuzone.co.kr"], ["Danawa", "https://www.danawa.com"], ["Gmarket", "https://www.gmarket.co.kr"], ["Coupang", "https://www.coupang.com"]],
+  TW: [["CoolPC (原價屋)", "https://www.coolpc.com.tw/evaluate.php"], ["PChome 24h", "https://24h.pchome.com.tw"], ["Momo Shop", "https://www.momoshop.com.tw"]],
+  AE: [["Microless", "https://uae.microless.com"], ["GCC Gamers", "https://gccgamers.com"], ["Gear-Up.me", "https://gear-up.me"], ["Amazon.ae", "https://www.amazon.ae"], ["Noon", "https://www.noon.com"]],
+  SA: [["Amazon.sa", "https://www.amazon.sa"], ["Newegg Global", "https://www.newegg.com/global/sa-en/"], ["Microless", "https://ksa.microless.com"], ["GCC Gamers", "https://gccgamers.com"]],
+  TR: [["İtopya", "https://www.itopya.com"], ["Sinerji", "https://www.sinerji.gen.tr"], ["İncehesap", "https://www.incehesap.com"], ["Gaming.gen.tr", "https://www.gaming.gen.tr"], ["Vatan Bilgisayar", "https://www.vatanbilgisayar.com"], ["Akakçe", "https://www.akakce.com"]],
+  BR: [["KaBuM!", "https://www.kabum.com.br"], ["TerabyteShop", "https://www.terabyteshop.com.br"], ["Pichau", "https://www.pichau.com.br"], ["Amazon Brazil", "https://www.amazon.com.br"]],
+  MX: [["Cyberpuerta", "https://www.cyberpuerta.mx"], ["DD Tech", "https://ddtech.mx"], ["Digitalife", "https://www.digitalife.com.mx"], ["Amazon Mexico", "https://www.amazon.com.mx"], ["Mercado Libre", "https://www.mercadolibre.com.mx"]],
+  AR: [["CompraGamer", "https://compragamer.com"], ["Maximus Gaming", "https://www.maximus.com.ar"], ["Venex", "https://www.venex.com.ar"], ["Mercado Libre", "https://www.mercadolibre.com.ar"]],
+  CL: [["SoloTodo", "https://www.solotodo.cl"], ["PC Factory", "https://www.pcfactory.cl"], ["SP Digital", "https://www.spdigital.cl"]],
+  CZ: [["Alza.cz", "https://www.alza.cz"], ["CZC.cz", "https://www.czc.cz"]],
+  RO: [["PC Garage", "https://www.pcgarage.ro"], ["eMAG", "https://www.emag.ro"]],
+  HU: [["iPon", "https://ipon.hu"], ["Alza.hu", "https://www.alza.hu"]],
+  ZA: [["Wootware", "https://www.wootware.co.za"], ["Evetech", "https://www.evetech.co.za"], ["Dreamware Tech", "https://www.dreamwaretech.co.za"], ["Rebel Tech", "https://www.rebeltech.co.za"], ["Takealot", "https://www.takealot.com"]]
 };
 
 let allDeals = [];
@@ -95,9 +118,27 @@ function renderDeals() {
   const maxP = parseFloat(maxPriceInput.value);
   const sortMode = sortSelect.value;
 
-  let filtered = allDeals.filter((item) => {
+  const regionDeals = allDeals.filter((item) => item.region === region);
+
+  if (regionDeals.length === 0) {
+    const dir = STORE_DIRECTORY[region] || [];
+    resultsCount.textContent = `0 live auto-scraped deals in ${region} (local stores block automated scrapers)`;
+    const linksHtml = dir.map(([name, url]) =>
+      `<a class="buy-btn" style="width:auto;margin:6px;" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)} ↗</a>`
+    ).join("");
+    dealsList.innerHTML = `
+      <div class="empty-state">
+        <p style="margin-bottom:14px;color:var(--text-main);font-weight:600;">
+          Stores in ${escapeHtml(region)} currently block automated price scraping (Cloudflare / anti-bot).
+        </p>
+        <p style="margin-bottom:16px;">Instead of showing fake prices, jump straight to the top local PC stores in ${escapeHtml(region)}:</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;">${linksHtml}</div>
+      </div>`;
+    return;
+  }
+
+  let filtered = regionDeals.filter((item) => {
     const cond = (item.condition || "new").toLowerCase();
-    if (item.region !== region) return false;
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
     if (activeCondition !== "all" && cond !== activeCondition) return false;
     if (activeStore !== "all" && item.store !== activeStore) return false;
@@ -125,7 +166,7 @@ function renderDeals() {
     return 0;
   });
 
-  resultsCount.textContent = `Showing ${filtered.length} deal${filtered.length === 1 ? "" : "s"} in ${region}`;
+  resultsCount.textContent = `Showing ${filtered.length} real deal${filtered.length === 1 ? "" : "s"} in ${region}`;
 
   if (filtered.length === 0) {
     dealsList.innerHTML = `<div class="empty-state">No hardware deals match your filters right now. Try switching Store, Condition, or clearing your search!</div>`;
