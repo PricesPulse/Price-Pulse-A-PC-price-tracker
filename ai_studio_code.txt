@@ -1,0 +1,12 @@
+pc-deal-tracker/
+├── .github/
+│   └── workflows/
+│       └── update_deals.yml   <-- Runs your Python script automatically
+├── data/
+│   └── deals.json             <-- Stores your live products & AI ratings
+├── scripts/
+│   └── scraper_ai.py          <-- Fetches sites, pulls images, asks AI to rate
+├── index.html
+├── style.css
+├── app.js
+└── requirements.txt
