@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -5,7 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import parse_qs, quote_plus, unquote, urlparse
 import requests
 from bs4 import BeautifulSoup
 from google import genai
@@ -117,7 +118,7 @@ SUBREGION_CONFIG = {
     "IN": {"rate": 85.0, "round_to": 500, "stores": {
         "new": [("MDComputers", "https://mdcomputers.in/?search={q}"), ("Vedant Computers", "https://www.vedantcomputers.com/index.php?route=product/search&search={q}"), ("PrimeABGB", "https://www.primeabgb.com/?s={q}&post_type=product"), ("Amazon IN", "https://www.amazon.in/s?k={q}"), ("Flipkart", "https://www.flipkart.com/search?q={q}")],
         "refurbished": [("Amazon IN", "https://www.amazon.in/s?k={q}+renewed")],
-        "used": [("Techenclave / OLX", "https://www.olx.in/items/q-{q}")],
+        "used": [("OLX IN", "https://www.olx.in/items/q-{q}")],
     }},
     "AU": {"rate": 1.58, "round_to": 5, "stores": {
         "new": [("PCCaseGear", "https://www.pccasegear.com/search?query={q}"), ("Scorptec", "https://www.scorptec.com.au/search?q={q}"), ("Umart", "https://www.umart.com.au/search.php?q={q}"), ("Mwave", "https://www.mwave.com.au/searchresult?w={q}"), ("Amazon AU", "https://www.amazon.com.au/s?k={q}")],
@@ -181,7 +182,7 @@ SUBREGION_CONFIG = {
     }},
     "ZA": {"rate": 18.6, "round_to": 50, "stores": {
         "new": [("Wootware", "https://www.wootware.co.za/catalogsearch/result/?q={q}"), ("Evetech", "https://www.evetech.co.za/search?q={q}"), ("Dreamware Tech", "https://www.dreamwaretech.co.za/search?q={q}"), ("Takealot", "https://www.takealot.com/all?qsearch={q}")],
-        "refurbished": [("Carbonite / Takealot", "https://www.takealot.com/all?qsearch={q}+refurbished")],
+        "refurbished": [("Takealot", "https://www.takealot.com/all?qsearch={q}+refurbished")],
         "used": [("Carbonite ZA", "https://carbonite.co.za")],
     }},
 }
@@ -205,6 +206,26 @@ GLOBAL_HARDWARE_MODELS = [
     ("memory", "new", "WD_BLACK SN850X 2TB PCIe 4.0 NVMe SSD", 129, 179, ["2TB NVMe", "7300 MB/s", "PCIe 4.0"], "High-endurance Gen4 gaming SSD at steep savings."),
     ("memory", "refurbished", "Samsung 990 PRO 2TB NVMe SSD (Refurbished)", 119, 189, ["2TB NVMe", "7450 MB/s", "Refurb"], "Flagship Gen4 SSD at budget 2TB pricing.", "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$"),
 ]
+
+SEARCH_URL_PATTERNS = (
+    "/s?", "/search", "/sch/", "/p/pl?", "/busca", "/szukaj",
+    "/hledat", "/cauta/", "/arama", "catalogsearch", "search_result",
+    "searchpage.jsp", "listing.xhtml", "listing?", "cari/",
+    "evaluate.php", "google.com/search", "fulltext=", "?keyword=",
+    "&keyword=", "?qsearch=", "?sf=", "?st=", "?s=", "?w=",
+    "listado.mercadolibre", "lista.mercadolivre", "items/q-",
+    "olx.pl/elektronika/q-", "olx.ro/", "haraj.com.sa/search",
+    "carousell.", "/np/search", "dsearch.php", "search.rakuten",
+    "search.11st", "ecshweb.pchome", "searchshop.jsp", "resultado-busqueda",
+    "productos?criterio=", "com.br/busca", "stock/?"
+)
+
+
+def is_search_url(url):
+    u = (url or "").lower()
+    if not u:
+        return True
+    return any(p in u for p in SEARCH_URL_PATTERNS)
 
 
 def to_float(val):
@@ -244,7 +265,6 @@ def detect_category(title, default_cat="auto"):
     if any(b in t for b in bad_words):
         return None
 
-    # Always trust explicit hardware keywords in title first
     if any(k in t for k in ["màn hình", "man hinh", "monitor", "qd-oled", "ultragear", "odyssey"]):
         return "monitor"
     if any(k in t for k in ["card màn hình", "card man hinh", "card đồ họa", "grafikkarte", "vga", "rtx", "gtx", "radeon", "rx 6", "rx 7", "rx 9"]):
@@ -295,6 +315,96 @@ def extract_rss_image(entry, desc):
                 return fix_img_url(u)
     m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc or "", re.IGNORECASE)
     return fix_img_url(m.group(1)) if m else ""
+
+
+def decode_bing_url(href):
+    if not href:
+        return ""
+    if "bing.com/ck/a" in href:
+        qs = parse_qs(urlparse(href).query)
+        u = (qs.get("u") or [""])[0]
+        if u.startswith("a1"):
+            b64 = u[2:]
+            b64 += "=" * (-len(b64) % 4)
+            try:
+                return base64.urlsafe_b64decode(b64).decode("utf-8", errors="ignore")
+            except Exception:
+                return ""
+    return href if href.startswith("http") and "bing.com" not in href else ""
+
+
+def extract_domain(url):
+    if "site:" in url:
+        m = re.search(r"site:([^\s+&]+)", url)
+        if m:
+            return m.group(1).lower()
+    netloc = urlparse(url).netloc.lower()
+    return netloc[4:] if netloc.startswith("www.") else netloc
+
+
+def search_direct_product_url(domain, title, condition):
+    if not domain or domain in ("google.com", "aftershockpc.com", "coolpc.com.tw", "carbonite.co.za", "computers.woot.com"):
+        return ""
+    clean_title = " ".join(re.sub(r"\([^)]*\)", "", title).split()[:6])
+    extra = "/itm" if "ebay." in domain else "/dp" if "amazon." in domain else ""
+    q = f"site:{domain}{extra} {clean_title}"
+
+    # 1. Try Bing Web Search + decode u=a1 base64 redirect
+    try:
+        r = requests.get(f"https://www.bing.com/search?q={quote_plus(q)}", headers=HEADERS, timeout=8)
+        if r.status_code == 200:
+            soup = BeautifulSoup(r.text, "html.parser")
+            for a in soup.select("li.b_algo h2 a, h2 a"):
+                dest = decode_bing_url(a.get("href", ""))
+                if dest and domain.split(".")[0] in dest.lower() and not is_search_url(dest):
+                    return dest
+    except Exception:
+        pass
+
+    # 2. Fallback: DuckDuckGo HTML
+    try:
+        r = requests.get(f"https://html.duckduckgo.com/html/?q={quote_plus(q)}", headers=HEADERS, timeout=8)
+        if r.status_code == 200:
+            soup = BeautifulSoup(r.text, "html.parser")
+            for a in soup.select("a.result__a"):
+                href = a.get("href", "")
+                if "uddg=" in href:
+                    qs = parse_qs(urlparse(href).query)
+                    href = unquote((qs.get("uddg") or [""])[0])
+                if href.startswith("http") and domain.split(".")[0] in href.lower() and not is_search_url(href):
+                    return href
+    except Exception:
+        pass
+    return ""
+
+
+def resolve_direct_urls(deals, existing_url_map):
+    # Prioritize popular markets first
+    priority = {"US": 0, "UK": 1, "EU": 2, "CA": 3, "AU": 4, "SG": 5, "JP": 6, "KR": 7, "PL": 8, "IN": 9, "BR": 10}
+    ordered = sorted(deals, key=lambda d: priority.get(d["region"], 20))
+
+    lookups = 0
+    resolved_cache = {}
+    for d in ordered:
+        if not is_search_url(d.get("url", "")):
+            continue
+        if d["id"] in existing_url_map:
+            d["url"] = existing_url_map[d["id"]]
+            continue
+        if lookups >= 90:
+            continue
+
+        domain = extract_domain(d.get("url", ""))
+        cache_key = (domain, d["title"], d["condition"])
+        if cache_key not in resolved_cache:
+            resolved_cache[cache_key] = search_direct_product_url(domain, d["title"], d["condition"])
+            lookups += 1
+            time.sleep(0.2)
+
+        if resolved_cache[cache_key]:
+            d["url"] = resolved_cache[cache_key]
+
+    print(f"Direct URL resolver ran {lookups} lookups; cached {len(existing_url_map)} existing direct links.")
 
 
 def fetch_bing_image(query):
@@ -497,6 +607,16 @@ def fetch_regional_rss():
                     continue
                 seen.add((region, title.lower()))
 
+                # Resolve OzBargain /node/ID directly to the store product page when possible
+                if "ozbargain.com.au/node/" in link:
+                    node_id = link.rstrip("/").split("/")[-1]
+                    try:
+                        r = requests.head(f"https://www.ozbargain.com.au/goto/{node_id}", headers=HEADERS, allow_redirects=True, timeout=6)
+                        if r.url and "ozbargain.com.au" not in r.url:
+                            link = r.url
+                    except Exception:
+                        pass
+
                 store = match_store(title + " " + desc, rules, fallback_store)
                 by_region.setdefault(region, []).append({
                     "id": f"{region.lower()}-rss-{cat}-{abs(hash(link)) % 1000000}",
@@ -560,7 +680,7 @@ def rate_live_bucket_with_gemini(client, region, category, items):
     needs_ai = [d for d in candidates if not d.get("specs")]
 
     if client and needs_ai:
-        batch = needs_ai[:20]  # Keep batch at 20 so JSON never gets truncated
+        batch = needs_ai[:20]
         payload = [
             {
                 "id": d["id"],
@@ -611,6 +731,12 @@ def main():
         except Exception:
             existing_deals = []
 
+    existing_url_map = {
+        ed["id"]: ed["url"]
+        for ed in existing_deals
+        if ed.get("id") and ed.get("url") and not is_search_url(ed["url"])
+    }
+
     vn_items = fetch_vn_haravan()
     if not vn_items:
         vn_items = [d for d in existing_deals if d.get("region") == "VN"]
@@ -623,13 +749,11 @@ def main():
 
     final_deals = []
 
-    # 1. Vietnam
     for cat in ("gpu", "monitor", "cpu", "memory"):
         cat_vn = [d for d in vn_items if d["category"] == cat]
         if cat_vn:
             final_deals.extend(rate_live_bucket_with_gemini(client, "VN", cat, cat_vn))
 
-    # 2. All 26 International Subregions
     for reg in SUBREGION_CONFIG:
         live_pool = us_live if reg == "US" else rss_by_region.get(reg, [])
         base_pool = build_region_listings(reg)
@@ -640,6 +764,7 @@ def main():
                 final_deals.extend(rate_live_bucket_with_gemini(client, reg, cat, cat_pool))
 
     resolve_missing_images(final_deals, vn_items)
+    resolve_direct_urls(final_deals, existing_url_map)
 
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
