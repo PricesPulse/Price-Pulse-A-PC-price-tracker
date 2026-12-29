@@ -51,35 +51,120 @@ const MODE_CATEGORIES = {
   ]
 };
 
+// Separate Store Directories for PC Parts/Monitors vs. Handhelds/Laptops/Phones
 const STORE_DIRECTORY = {
-  VN: [["GearVN", "https://gearvn.com"], ["Tin Học Ngôi Sao", "https://tinhocngoisao.com"], ["MemoryZone", "https://memoryzone.com.vn"], ["Phong Vũ", "https://phongvu.vn"], ["Nguyễn Công PC", "https://nguyencongpc.vn"], ["An Phát", "https://www.anphatpc.com.vn"], ["Phúc Anh", "https://www.phucanh.vn"], ["CellphoneS", "https://cellphones.com.vn"]],
-  TH: [["JIB", "https://www.jib.co.th"], ["Advice", "https://www.advice.co.th"], ["iHAVECPU", "https://www.ihavecpu.com"], ["Banana IT", "https://www.bnn.in.th"]],
-  ID: [["EnterKomputer", "https://www.enterkomputer.com"], ["Tokopedia", "https://www.tokopedia.com"], ["Agres.id", "https://www.agres.id"], ["Bhinneka", "https://www.bhinneka.com"]],
-  PH: [["DataBlitz", "https://ecommerce.datablitz.com.ph"], ["PC Express", "https://pcx.com.ph"], ["DynaQuest PC", "https://dynaquestpc.com"], ["EasyPC", "https://easypc.com.ph"]],
-  MY: [["IdealTech", "https://idealtech.com.my"], ["TMT", "https://www.tmt.my"], ["CZone", "https://www.czone.com.my"], ["Lazada MY", "https://www.lazada.com.my"], ["Shopee MY", "https://shopee.com.my"]],
-  SG: [["Dynacore", "https://dynacoretech.com"], ["Bizgram", "https://www.bizgram.com"], ["Aftershock PC", "https://www.aftershockpc.com"], ["Lazada SG", "https://www.lazada.sg"], ["Shopee SG", "https://shopee.sg"]],
-  US: [["Micro Center", "https://www.microcenter.com"], ["Amazon US", "https://www.amazon.com"], ["Newegg", "https://www.newegg.com"], ["Best Buy", "https://www.bestbuy.com"], ["B&H Photo", "https://www.bhphotovideo.com"], ["eBay", "https://www.ebay.com"]],
-  CA: [["Canada Computers", "https://www.canadacomputers.com"], ["Memory Express", "https://www.memoryexpress.com"], ["Newegg CA", "https://www.newegg.ca"], ["Amazon CA", "https://www.amazon.ca"], ["Best Buy CA", "https://www.bestbuy.ca"]],
-  EU: [["Mindfactory", "https://www.mindfactory.de"], ["Alternate", "https://www.alternate.de"], ["Caseking", "https://www.caseking.de"], ["Computeruniverse", "https://www.computeruniverse.net"], ["Notebooksbilliger", "https://www.notebooksbilliger.de"], ["Amazon.de", "https://www.amazon.de"], ["LDLC", "https://www.ldlc.com"], ["Megekko", "https://www.megekko.nl"], ["Azerty", "https://azerty.nl"], ["PcComponentes", "https://www.pccomponentes.com"], ["BPM Power", "https://www.bpm-power.com"], ["Digitec.ch", "https://www.digitec.ch"], ["Geizhals.de", "https://geizhals.de"]],
-  UK: [["Scan UK", "https://www.scan.co.uk"], ["Overclockers UK", "https://www.overclockers.co.uk"], ["CCL Computers", "https://www.cclonline.com"], ["Ebuyer", "https://www.ebuyer.com"], ["Currys", "https://www.currys.co.uk"], ["Amazon UK", "https://www.amazon.co.uk"]],
-  PL: [["Morele.net", "https://www.morele.net"], ["x-kom", "https://www.x-kom.pl"], ["Komputronik", "https://www.komputronik.pl"]],
-  CZ: [["Alza.cz", "https://www.alza.cz"], ["CZC.cz", "https://www.czc.cz"]],
-  RO: [["PC Garage", "https://www.pcgarage.ro"], ["eMAG", "https://www.emag.ro"]],
-  HU: [["iPon", "https://ipon.hu"], ["Alza.hu", "https://www.alza.hu"]],
-  JP: [["Tsukumo", "https://shop.tsukumo.co.jp"], ["Dospara", "https://www.dospara.co.jp"], ["Ark PC", "https://www.ark-pc.co.jp"], ["Sofmap", "https://www.sofmap.com"], ["Bic Camera", "https://www.biccamera.com"], ["Yodobashi", "https://www.yodobashi.com"], ["Amazon.co.jp", "https://www.amazon.co.jp"], ["Kakaku.com", "https://kakaku.com"]],
-  KR: [["Compuzone", "https://www.compuzone.co.kr"], ["Danawa", "https://www.danawa.com"], ["Gmarket", "https://www.gmarket.co.kr"], ["Coupang", "https://www.coupang.com"]],
-  TW: [["CoolPC (原價屋)", "https://www.coolpc.com.tw/evaluate.php"], ["PChome 24h", "https://24h.pchome.com.tw"], ["Momo Shop", "https://www.momoshop.com.tw"]],
-  IN: [["MDComputers", "https://mdcomputers.in"], ["Vedant Computers", "https://www.vedantcomputers.com"], ["PrimeABGB", "https://www.primeabgb.com"], ["EliteHubs", "https://elitehubs.com"], ["SCL Gaming", "https://sclgaming.in"], ["Amazon India", "https://www.amazon.in"], ["Flipkart", "https://www.flipkart.com"], ["PCPriceTracker.in", "https://pcpricetracker.in"]],
-  AU: [["PC Case Gear", "https://www.pccasegear.com"], ["Scorptec", "https://www.scorptec.com.au"], ["Umart", "https://www.umart.com.au"], ["Mwave", "https://www.mwave.com.au"], ["Centre Com", "https://www.centrecom.com.au"], ["PLE Computers", "https://www.ple.com.au"]],
-  NZ: [["PB Tech", "https://www.pbtech.co.nz"], ["Computer Lounge", "https://www.computerlounge.co.nz"], ["Mighty Ape", "https://www.mightyape.co.nz"]],
-  AE: [["Microless", "https://uae.microless.com"], ["GCC Gamers", "https://gccgamers.com"], ["Gear-Up.me", "https://gear-up.me"], ["Amazon.ae", "https://www.amazon.ae"], ["Noon", "https://www.noon.com"], ["Newegg Global", "https://www.newegg.com/global/ae-en/"]],
-  SA: [["Amazon.sa", "https://www.amazon.sa"], ["Newegg Global", "https://www.newegg.com/global/sa-en/"], ["Microless", "https://ksa.microless.com"], ["GCC Gamers", "https://gccgamers.com"]],
-  TR: [["İtopya", "https://www.itopya.com"], ["Sinerji", "https://www.sinerji.gen.tr"], ["İncehesap", "https://www.incehesap.com"], ["Gaming.gen.tr", "https://www.gaming.gen.tr"], ["Vatan Bilgisayar", "https://www.vatanbilgisayar.com"], ["Akakçe", "https://www.akakce.com"]],
-  BR: [["KaBuM!", "https://www.kabum.com.br"], ["TerabyteShop", "https://www.terabyteshop.com.br"], ["Pichau", "https://www.pichau.com.br"], ["Amazon Brazil", "https://www.amazon.com.br"]],
-  MX: [["Cyberpuerta", "https://www.cyberpuerta.mx"], ["DD Tech", "https://ddtech.mx"], ["Digitalife", "https://www.digitalife.com.mx"], ["Amazon Mexico", "https://www.amazon.com.mx"], ["Mercado Libre", "https://www.mercadolibre.com.mx"]],
-  AR: [["CompraGamer", "https://compragamer.com"], ["Maximus Gaming", "https://www.maximus.com.ar"], ["Venex", "https://www.venex.com.ar"], ["Mercado Libre", "https://www.mercadolibre.com.ar"]],
-  CL: [["SoloTodo", "https://www.solotodo.cl"], ["PC Factory", "https://www.pcfactory.cl"], ["SP Digital", "https://www.spdigital.cl"]],
-  ZA: [["Wootware", "https://www.wootware.co.za"], ["Evetech", "https://www.evetech.co.za"], ["Dreamware Tech", "https://www.dreamwaretech.co.za"], ["Rebel Tech", "https://www.rebeltech.co.za"], ["Takealot", "https://www.takealot.com"]]
+  VN: {
+    pc: [["GearVN", "https://gearvn.com"], ["Tin Học Ngôi Sao", "https://tinhocngoisao.com"], ["MemoryZone", "https://memoryzone.com.vn"], ["Phong Vũ", "https://phongvu.vn"], ["Nguyễn Công PC", "https://nguyencongpc.vn"], ["An Phát", "https://www.anphatpc.com.vn"], ["Phúc Anh", "https://www.phucanh.vn"]],
+    mobile: [["CellphoneS", "https://cellphones.com.vn"], ["Thế Giới Di Động", "https://www.thegioididong.com"], ["FPT Shop", "https://fptshop.com.vn"], ["Hoàng Hà Mobile", "https://hoanghamobile.com"], ["Di Động Việt", "https://didongviet.vn"], ["GearVN (Laptop/Handheld)", "https://gearvn.com"], ["MemoryZone", "https://memoryzone.com.vn"]]
+  },
+  TH: {
+    pc: [["JIB", "https://www.jib.co.th"], ["Advice", "https://www.advice.co.th"], ["iHAVECPU", "https://www.ihavecpu.com"], ["Banana IT", "https://www.bnn.in.th"]],
+    mobile: [["Banana IT", "https://www.bnn.in.th"], ["AIS Online Store", "https://www.ais.th"], ["Studio7", "https://www.studio7thailand.com"], ["Advice", "https://www.advice.co.th"], ["Shopee TH", "https://shopee.co.th"]]
+  },
+  ID: {
+    pc: [["EnterKomputer", "https://www.enterkomputer.com"], ["Tokopedia", "https://www.tokopedia.com"], ["Agres.id", "https://www.agres.id"], ["Bhinneka", "https://www.bhinneka.com"]],
+    mobile: [["Erafone", "https://eraspace.com"], ["iBox", "https://ibox.co.id"], ["Blibli", "https://www.blibli.com"], ["Tokopedia", "https://www.tokopedia.com"], ["Agres.id", "https://www.agres.id"]]
+  },
+  PH: {
+    pc: [["DataBlitz", "https://ecommerce.datablitz.com.ph"], ["PC Express", "https://pcx.com.ph"], ["DynaQuest PC", "https://dynaquestpc.com"], ["EasyPC", "https://easypc.com.ph"]],
+    mobile: [["DataBlitz (Handhelds)", "https://ecommerce.datablitz.com.ph"], ["Beyond the Box", "https://beyondthebox.ph"], ["Kimstore", "https://www.kimstore.com"], ["PC Express (Laptops)", "https://pcx.com.ph"], ["Shopee PH", "https://shopee.ph"]]
+  },
+  MY: {
+    pc: [["IdealTech", "https://idealtech.com.my"], ["TMT", "https://www.tmt.my"], ["CZone", "https://www.czone.com.my"], ["Lazada MY", "https://www.lazada.com.my"]],
+    mobile: [["DirectD", "https://www.directd.com.my"], ["Switch MY", "https://www.switch.com.my"], ["TMT (Laptops)", "https://www.tmt.my"], ["Shopee MY", "https://shopee.com.my"], ["Lazada MY", "https://www.lazada.com.my"]]
+  },
+  SG: {
+    pc: [["Dynacore", "https://dynacoretech.com"], ["Bizgram", "https://www.bizgram.com"], ["Aftershock PC", "https://www.aftershockpc.com"], ["Lazada SG", "https://www.lazada.sg"]],
+    mobile: [["Courts SG", "https://www.courts.com.sg"], ["Challenger", "https://www.challenger.sg"], ["Aftershock (Laptops)", "https://www.aftershockpc.com"], ["Shopee SG", "https://shopee.sg"], ["Carousell SG", "https://www.carousell.sg"]]
+  },
+  US: {
+    pc: [["Micro Center", "https://www.microcenter.com"], ["Amazon US", "https://www.amazon.com"], ["Newegg", "https://www.newegg.com"], ["Best Buy", "https://www.bestbuy.com"], ["B&H Photo", "https://www.bhphotovideo.com"], ["eBay", "https://www.ebay.com"]],
+    mobile: [["Best Buy", "https://www.bestbuy.com"], ["Amazon US", "https://www.amazon.com"], ["Swappa (Used Phones)", "https://swappa.com"], ["Back Market (Refurb)", "https://www.backmarket.com"], ["eBay", "https://www.ebay.com"], ["B&H Photo", "https://www.bhphotovideo.com"]]
+  },
+  CA: {
+    pc: [["Canada Computers", "https://www.canadacomputers.com"], ["Memory Express", "https://www.memoryexpress.com"], ["Newegg CA", "https://www.newegg.ca"], ["Amazon CA", "https://www.amazon.ca"], ["Best Buy CA", "https://www.bestbuy.ca"]],
+    mobile: [["Best Buy CA", "https://www.bestbuy.ca"], ["Amazon CA", "https://www.amazon.ca"], ["Canada Computers (Laptops)", "https://www.canadacomputers.com"], ["eBay CA", "https://www.ebay.ca"]]
+  },
+  EU: {
+    pc: [["Mindfactory", "https://www.mindfactory.de"], ["Alternate", "https://www.alternate.de"], ["Caseking", "https://www.caseking.de"], ["Computeruniverse", "https://www.computeruniverse.net"], ["Notebooksbilliger", "https://www.notebooksbilliger.de"], ["Amazon.de", "https://www.amazon.de"], ["LDLC", "https://www.ldlc.com"], ["Megekko", "https://www.megekko.nl"], ["Azerty", "https://azerty.nl"], ["PcComponentes", "https://www.pccomponentes.com"], ["BPM Power", "https://www.bpm-power.com"], ["Digitec.ch", "https://www.digitec.ch"], ["Geizhals.de", "https://geizhals.de"]],
+    mobile: [["MediaMarkt", "https://www.mediamarkt.de"], ["Saturn", "https://www.saturn.de"], ["Amazon.de", "https://www.amazon.de"], ["Notebooksbilliger", "https://www.notebooksbilliger.de"], ["Coolblue", "https://www.coolblue.nl"], ["Back Market EU", "https://www.backmarket.de"], ["PcComponentes", "https://www.pccomponentes.com"]]
+  },
+  UK: {
+    pc: [["Scan UK", "https://www.scan.co.uk"], ["Overclockers UK", "https://www.overclockers.co.uk"], ["CCL Computers", "https://www.cclonline.com"], ["Ebuyer", "https://www.ebuyer.com"], ["Currys", "https://www.currys.co.uk"], ["Amazon UK", "https://www.amazon.co.uk"]],
+    mobile: [["Currys", "https://www.currys.co.uk"], ["Amazon UK", "https://www.amazon.co.uk"], ["Argos", "https://www.argos.co.uk"], ["Back Market UK", "https://www.backmarket.co.uk"], ["CeX (Used)", "https://uk.webuy.com"], ["Scan UK (Laptops)", "https://www.scan.co.uk"]]
+  },
+  PL: {
+    pc: [["Morele.net", "https://www.morele.net"], ["x-kom", "https://www.x-kom.pl"], ["Komputronik", "https://www.komputronik.pl"]],
+    mobile: [["x-kom", "https://www.x-kom.pl"], ["Media Expert", "https://www.mediaexpert.pl"], ["RTV Euro AGD", "https://www.euro.com.pl"], ["Allegro", "https://allegro.pl"]]
+  },
+  CZ: {
+    pc: [["Alza.cz", "https://www.alza.cz"], ["CZC.cz", "https://www.czc.cz"]],
+    mobile: [["Alza.cz", "https://www.alza.cz"], ["Mobil Pohotovost", "https://www.mp.cz"], ["Datart", "https://www.datart.cz"]]
+  },
+  RO: {
+    pc: [["PC Garage", "https://www.pcgarage.ro"], ["eMAG", "https://www.emag.ro"]],
+    mobile: [["eMAG", "https://www.emag.ro"], ["Altex", "https://altex.ro"], ["Flip.ro (Refurb)", "https://flip.ro"], ["PC Garage (Laptops)", "https://www.pcgarage.ro"]]
+  },
+  HU: {
+    pc: [["iPon", "https://ipon.hu"], ["Alza.hu", "https://www.alza.hu"]],
+    mobile: [["Alza.hu", "https://www.alza.hu"], ["MediaMarkt HU", "https://www.mediamarkt.hu"], ["eMAG HU", "https://www.emag.hu"], ["HardverApró", "https://hardverapro.hu"]]
+  },
+  JP: {
+    pc: [["Tsukumo", "https://shop.tsukumo.co.jp"], ["Dospara", "https://www.dospara.co.jp"], ["Ark PC", "https://www.ark-pc.co.jp"], ["Sofmap", "https://www.sofmap.com"], ["Kakaku.com", "https://kakaku.com"]],
+    mobile: [["Bic Camera", "https://www.biccamera.com"], ["Yodobashi", "https://www.yodobashi.com"], ["Amazon.co.jp", "https://www.amazon.co.jp"], ["Janpara (Used Phones)", "https://www.janpara.co.jp"], ["Dospara (Laptops)", "https://www.dospara.co.jp"]]
+  },
+  KR: {
+    pc: [["Compuzone", "https://www.compuzone.co.kr"], ["Danawa", "https://www.danawa.com"], ["Gmarket", "https://www.gmarket.co.kr"]],
+    mobile: [["Coupang", "https://www.coupang.com"], ["Gmarket", "https://www.gmarket.co.kr"], ["Danawa", "https://www.danawa.com"], ["Bunjang (Used)", "https://m.bunjang.co.kr"]]
+  },
+  TW: {
+    pc: [["CoolPC (原價屋)", "https://www.coolpc.com.tw/evaluate.php"], ["PChome 24h", "https://24h.pchome.com.tw"], ["Momo Shop", "https://www.momoshop.com.tw"]],
+    mobile: [["PChome 24h", "https://24h.pchome.com.tw"], ["Momo Shop", "https://www.momoshop.com.tw"], ["傑昇通信 (Phones)", "https://www.jyes.com.tw"]]
+  },
+  IN: {
+    pc: [["MDComputers", "https://mdcomputers.in"], ["Vedant Computers", "https://www.vedantcomputers.com"], ["PrimeABGB", "https://www.primeabgb.com"], ["EliteHubs", "https://elitehubs.com"], ["SCL Gaming", "https://sclgaming.in"], ["PCPriceTracker.in", "https://pcpricetracker.in"]],
+    mobile: [["Flipkart", "https://www.flipkart.com"], ["Amazon India", "https://www.amazon.in"], ["Croma", "https://www.croma.com"], ["Reliance Digital", "https://www.reliancedigital.in"], ["Cashify (Refurb)", "https://www.cashify.in"]]
+  },
+  AU: {
+    pc: [["PC Case Gear", "https://www.pccasegear.com"], ["Scorptec", "https://www.scorptec.com.au"], ["Umart", "https://www.umart.com.au"], ["Mwave", "https://www.mwave.com.au"], ["Centre Com", "https://www.centrecom.com.au"], ["PLE Computers", "https://www.ple.com.au"]],
+    mobile: [["JB Hi-Fi", "https://www.jbhifi.com.au"], ["Amazon AU", "https://www.amazon.com.au"], ["Harvey Norman", "https://www.harveynorman.com.au"], ["Reebelo (Refurb)", "https://reebelo.com.au"], ["Scorptec (Laptops)", "https://www.scorptec.com.au"]]
+  },
+  NZ: {
+    pc: [["PB Tech", "https://www.pbtech.co.nz"], ["Computer Lounge", "https://www.computerlounge.co.nz"], ["Mighty Ape", "https://www.mightyape.co.nz"]],
+    mobile: [["PB Tech", "https://www.pbtech.co.nz"], ["JB Hi-Fi NZ", "https://www.jbhifi.co.nz"], ["Noel Leeming", "https://www.noelleeming.co.nz"], ["Mighty Ape", "https://www.mightyape.co.nz"]]
+  },
+  AE: {
+    pc: [["Microless", "https://uae.microless.com"], ["GCC Gamers", "https://gccgamers.com"], ["Gear-Up.me", "https://gear-up.me"], ["Newegg Global", "https://www.newegg.com/global/ae-en/"]],
+    mobile: [["Amazon.ae", "https://www.amazon.ae"], ["Noon", "https://www.noon.com"], ["Sharaf DG", "https://uae.sharafdg.com"], ["Microless", "https://uae.microless.com"]]
+  },
+  SA: {
+    pc: [["Amazon.sa", "https://www.amazon.sa"], ["Newegg Global", "https://www.newegg.com/global/sa-en/"], ["Microless", "https://ksa.microless.com"], ["GCC Gamers", "https://gccgamers.com"]],
+    mobile: [["Jarir Bookstore", "https://www.jarir.com"], ["Extra", "https://www.extra.com"], ["Amazon.sa", "https://www.amazon.sa"], ["Noon", "https://www.noon.com"]]
+  },
+  TR: {
+    pc: [["İtopya", "https://www.itopya.com"], ["Sinerji", "https://www.sinerji.gen.tr"], ["İncehesap", "https://www.incehesap.com"], ["Gaming.gen.tr", "https://www.gaming.gen.tr"], ["Vatan Bilgisayar", "https://www.vatanbilgisayar.com"], ["Akakçe", "https://www.akakce.com"]],
+    mobile: [["Hepsiburada", "https://www.hepsiburada.com"], ["Trendyol", "https://www.trendyol.com"], ["Amazon TR", "https://www.amazon.com.tr"], ["Vatan Bilgisayar", "https://www.vatanbilgisayar.com"], ["Akakçe", "https://www.akakce.com"]]
+  },
+  BR: {
+    pc: [["KaBuM!", "https://www.kabum.com.br"], ["TerabyteShop", "https://www.terabyteshop.com.br"], ["Pichau", "https://www.pichau.com.br"], ["Amazon Brazil", "https://www.amazon.com.br"]],
+    mobile: [["Amazon Brazil", "https://www.amazon.com.br"], ["Mercado Livre", "https://www.mercadolivre.com.br"], ["Magazine Luiza", "https://www.magazineluiza.com.br"], ["KaBuM! (Laptops)", "https://www.kabum.com.br"]]
+  },
+  MX: {
+    pc: [["Cyberpuerta", "https://www.cyberpuerta.mx"], ["DD Tech", "https://ddtech.mx"], ["Digitalife", "https://www.digitalife.com.mx"], ["Amazon Mexico", "https://www.amazon.com.mx"]],
+    mobile: [["Amazon Mexico", "https://www.amazon.com.mx"], ["Mercado Libre", "https://www.mercadolibre.com.mx"], ["Liverpool", "https://www.liverpool.com.mx"], ["Cyberpuerta (Laptops)", "https://www.cyberpuerta.mx"]]
+  },
+  AR: {
+    pc: [["CompraGamer", "https://compragamer.com"], ["Maximus Gaming", "https://www.maximus.com.ar"], ["Venex", "https://www.venex.com.ar"]],
+    mobile: [["Mercado Libre", "https://www.mercadolibre.com.ar"], ["Frávega", "https://www.fravega.com"], ["Tienda Personal", "https://tienda.personal.com.ar"]]
+  },
+  CL: {
+    pc: [["SoloTodo", "https://www.solotodo.cl"], ["PC Factory", "https://www.pcfactory.cl"], ["SP Digital", "https://www.spdigital.cl"]],
+    mobile: [["SoloTodo", "https://www.solotodo.cl"], ["Falabella", "https://www.falabella.com"], ["Paris", "https://www.paris.cl"], ["PC Factory", "https://www.pcfactory.cl"]]
+  },
+  ZA: {
+    pc: [["Wootware", "https://www.wootware.co.za"], ["Evetech", "https://www.evetech.co.za"], ["Dreamware Tech", "https://www.dreamwaretech.co.za"], ["Rebel Tech", "https://www.rebeltech.co.za"]],
+    mobile: [["Takealot", "https://www.takealot.com"], ["Incredible Connection", "https://www.incredible.co.za"], ["iStore ZA", "https://www.istore.co.za"], ["Evetech (Laptops)", "https://www.evetech.co.za"], ["Carbonite ZA", "https://carbonite.co.za"]]
+  }
 };
 
 let allDeals = [];
@@ -114,14 +199,9 @@ function isPrebuiltOrSystem(item) {
   const patterns = [
     /\bprebuilt\b/, /\bdesktop pc\b/, /\bgaming pc\b/, /\bmini pc\b/, /\btiny pc\b/,
     /\ball-in-one\b/, /\bmáy bộ\b/, /\bbộ pc\b/, /\bpc gaming\b/, /\bmáy chủ\b/,
-    /\bserver\b/, /\bworkstation\b/, /\bthinkcentre\b/, /\bthinkpad\b/, /\bideapad\b/,
-    /\bomnibook\b/, /\bomen\b/, /\blegion 5\b/, /\bswift go\b/, /\bacemagic\b/,
-    /\bbeelink\b/, /\bminisforum\b/, /\bmac mini\b/, /\bhandheld\b/, /\bmsi claw\b/,
-    /\bwindows 11\b/, /\bwin 11\b/, /\biphone\b/, /\bfootball manager\b/
+    /\bserver\b/, /\bworkstation\b/, /\bthinkcentre\b/, /\bwindows 11\b/, /\bwin 11\b/
   ];
-  if (patterns.some((rx) => rx.test(text))) return true;
-  if (/\b\d+gb\b.*(ram|ddr)/.test(text) && /\b(256gb|512gb|1tb|2tb)\b.*ssd/.test(text)) return true;
-  return false;
+  return patterns.some((rx) => rx.test(text));
 }
 
 function formatMoney(amount, region) {
@@ -201,17 +281,19 @@ function renderDeals() {
   const modeDeals = allDeals.filter((item) => item.region === region && getItemMode(item) === activeMode);
 
   if (modeDeals.length === 0) {
-    const dir = STORE_DIRECTORY[region] || [];
-    resultsCount.textContent = `0 live auto-scraped ${activeMode === "mobile" ? "mobile/laptop" : "PC"} deals in ${region}`;
+    const dirObj = STORE_DIRECTORY[region] || {};
+    const dir = dirObj[activeMode] || dirObj.pc || [];
+    const modeLabel = activeMode === "mobile" ? "handheld, laptop, or phone" : "PC & monitor";
+    resultsCount.textContent = `0 live auto-scraped ${modeLabel} deals in ${region}`;
     const linksHtml = dir.map(([name, url]) =>
       `<a class="buy-btn" style="width:auto;margin:6px;" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)} ↗</a>`
     ).join("");
     dealsList.innerHTML = `
       <div class="empty-state">
         <p style="margin-bottom:14px;color:var(--text-main);font-weight:600;">
-          No live ${activeMode === "mobile" ? "handheld, laptop, or phone" : "PC & monitor"} deals scraped for ${escapeHtml(region)} yet.
+          Local stores for ${modeLabel} in ${escapeHtml(region)} currently block cloud scrapers.
         </p>
-        <p style="margin-bottom:16px;">Jump straight to the top local tech stores in ${escapeHtml(region)}:</p>
+        <p style="margin-bottom:16px;">Jump straight to the top ${modeLabel} stores in ${escapeHtml(region)}:</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;">${linksHtml}</div>
       </div>`;
     return;
