@@ -65,10 +65,28 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const minPriceInput = document.getElementById("minPrice");
 const maxPriceInput = document.getElementById("maxPrice");
+const hidePrebuiltsInput = document.getElementById("hidePrebuilts");
 const storePillsEl = document.getElementById("storePills");
 const dealsList = document.getElementById("dealsList");
 const resultsCount = document.getElementById("resultsCount");
 const lastUpdatedEl = document.getElementById("lastUpdated");
+
+function isPrebuiltOrSystem(item) {
+  if (item.is_prebuilt) return true;
+  const text = `${item.title || ""} ${(item.specs || []).join(" ")}`.toLowerCase();
+  const patterns = [
+    /\bprebuilt\b/, /\bdesktop pc\b/, /\bgaming pc\b/, /\bmini pc\b/, /\btiny pc\b/,
+    /\ball-in-one\b/, /\bmáy bộ\b/, /\bbộ pc\b/, /\bpc gaming\b/, /\bmáy chủ\b/,
+    /\bserver\b/, /\bworkstation\b/, /\bthinkcentre\b/, /\bthinkpad\b/, /\bideapad\b/,
+    /\bomnibook\b/, /\bomen\b/, /\blegion 5\b/, /\bswift go\b/, /\bacemagic\b/,
+    /\bbeelink\b/, /\bminisforum\b/, /\bmac mini\b/, /\bhandheld\b/, /\bmsi claw\b/,
+    /\bwindows 11\b/, /\bwin 11\b/, /\biphone\b/, /\bfootball manager\b/
+  ];
+  if (patterns.some((rx) => rx.test(text))) return true;
+  // Catch full PC bundles listing both RAM and SSD together (e.g. "16GB RAM, 512GB SSD")
+  if (/\b\d+gb\b.*(ram|ddr)/.test(text) && /\b(256gb|512gb|1tb|2tb)\b.*ssd/.test(text)) return true;
+  return false;
+}
 
 function formatMoney(amount, region) {
   const cfg = CURRENCY_CONFIG[region] || CURRENCY_CONFIG.US;
@@ -117,6 +135,7 @@ function renderDeals() {
   const minP = parseFloat(minPriceInput.value);
   const maxP = parseFloat(maxPriceInput.value);
   const sortMode = sortSelect.value;
+  const hidePrebuilts = hidePrebuiltsInput ? hidePrebuiltsInput.checked : true;
 
   const regionDeals = allDeals.filter((item) => item.region === region);
 
@@ -139,6 +158,7 @@ function renderDeals() {
 
   let filtered = regionDeals.filter((item) => {
     const cond = (item.condition || "new").toLowerCase();
+    if (hidePrebuilts && isPrebuiltOrSystem(item)) return false;
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
     if (activeCondition !== "all" && cond !== activeCondition) return false;
     if (activeStore !== "all" && item.store !== activeStore) return false;
@@ -266,6 +286,7 @@ regionSelect.addEventListener("change", () => {
   renderDeals();
 });
 
+if (hidePrebuiltsInput) hidePrebuiltsInput.addEventListener("change", renderDeals);
 sortSelect.addEventListener("change", renderDeals);
 [searchInput, minPriceInput, maxPriceInput].forEach((el) => el.addEventListener("input", renderDeals));
 
