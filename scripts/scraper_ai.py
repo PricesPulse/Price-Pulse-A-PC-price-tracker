@@ -18,21 +18,24 @@ HEADERS = {
 }
 TOP_PER_CATEGORY = 20
 
-# ---------------- VIETNAM LIVE FEEDS ----------------
-HARAVAN_FEEDS = [
-    {"store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
-    {"store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
-    {"store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
-    {"store": "GearVN", "base": "https://gearvn.com", "slug": "ram-pc", "cat": "memory", "pages": 2},
-    {"store": "GearVN", "base": "https://gearvn.com", "slug": "all", "cat": "auto", "pages": 4},
-    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
-    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 4},
-    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
-    {"store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 5},
-    {"store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 4},
+# ---------------- LIVE HARAVAN & SHOPIFY FEEDS (100% Direct /products/ Links) ----------------
+STOREFRONT_FEEDS = [
+    # Vietnam (Haravan)
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "ram-pc", "cat": "memory", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "all", "cat": "auto", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 5},
+    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 4},
+    # Philippines (Shopify)
+    {"region": "PH", "min_price": 1_500, "store": "DataBlitz", "base": "https://ecommerce.datablitz.com.ph", "slug": "all", "cat": "auto", "pages": 5},
+    {"region": "PH", "min_price": 1_500, "store": "DynaQuest PC", "base": "https://dynaquestpc.com", "slug": "all", "cat": "auto", "pages": 5},
 ]
 
-# ---------------- LIVE RSS FEEDS (US, UK, EU, AU, PL) ----------------
 SLICKDEALS_FEEDS = [
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rtx", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=radeon", "gpu"),
@@ -53,7 +56,6 @@ REGIONAL_RSS_FEEDS = [
     ("AU", "$", "https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PCCaseGear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])], "OzBargain"),
 ]
 
-# ---------------- SUBREGION METADATA & POPULAR LOCAL STORES ----------------
 SUBREGION_CONFIG = {
     "US": {"rate": 1.0, "round_to": 1, "stores": {
         "new": [("Amazon", "https://www.amazon.com/s?k={q}"), ("Newegg", "https://www.newegg.com/p/pl?d={q}"), ("BestBuy", "https://www.bestbuy.com/site/searchpage.jsp?st={q}"), ("Micro Center", "https://www.microcenter.com/search/search_results.aspx?Ntt={q}"), ("B&H Photo", "https://www.bhphotovideo.com/c/search?q={q}")],
@@ -91,7 +93,7 @@ SUBREGION_CONFIG = {
         "used": [("Shopee TH", "https://shopee.co.th/search?keyword={q}+used")],
     }},
     "PH": {"rate": 58.0, "round_to": 100, "stores": {
-        "new": [("DynaQuest PC", "https://dynaquestpc.com/search?q={q}"), ("PCHub", "https://www.google.com/search?q=PCHub+{q}"), ("DataBlitz", "https://ecommerce.datablitz.com.ph/search?q={q}"), ("Shopee PH", "https://shopee.ph/search?keyword={q}")],
+        "new": [("DynaQuest PC", "https://dynaquestpc.com/search?q={q}"), ("DataBlitz", "https://ecommerce.datablitz.com.ph/search?q={q}"), ("Shopee PH", "https://shopee.ph/search?keyword={q}")],
         "refurbished": [("Lazada PH", "https://www.lazada.com.ph/catalog/?q={q}")],
         "used": [("Carousell PH", "https://www.carousell.ph/search/{q}")],
     }},
@@ -217,15 +219,13 @@ SEARCH_URL_PATTERNS = (
     "olx.pl/elektronika/q-", "olx.ro/", "haraj.com.sa/search",
     "carousell.", "/np/search", "dsearch.php", "search.rakuten",
     "search.11st", "ecshweb.pchome", "searchshop.jsp", "resultado-busqueda",
-    "productos?criterio=", "com.br/busca", "stock/?"
+    "productos?criterio=", "com.br/busca"
 )
 
 
 def is_search_url(url):
     u = (url or "").lower()
-    if not u:
-        return True
-    return any(p in u for p in SEARCH_URL_PATTERNS)
+    return (not u) or any(p in u for p in SEARCH_URL_PATTERNS)
 
 
 def to_float(val):
@@ -317,22 +317,6 @@ def extract_rss_image(entry, desc):
     return fix_img_url(m.group(1)) if m else ""
 
 
-def decode_bing_url(href):
-    if not href:
-        return ""
-    if "bing.com/ck/a" in href:
-        qs = parse_qs(urlparse(href).query)
-        u = (qs.get("u") or [""])[0]
-        if u.startswith("a1"):
-            b64 = u[2:]
-            b64 += "=" * (-len(b64) % 4)
-            try:
-                return base64.urlsafe_b64decode(b64).decode("utf-8", errors="ignore")
-            except Exception:
-                return ""
-    return href if href.startswith("http") and "bing.com" not in href else ""
-
-
 def extract_domain(url):
     if "site:" in url:
         m = re.search(r"site:([^\s+&]+)", url)
@@ -342,48 +326,50 @@ def extract_domain(url):
     return netloc[4:] if netloc.startswith("www.") else netloc
 
 
-def search_direct_product_url(domain, title, condition):
+def search_direct_product_url(domain, title):
     if not domain or domain in ("google.com", "aftershockpc.com", "coolpc.com.tw", "carbonite.co.za", "computers.woot.com"):
         return ""
     clean_title = " ".join(re.sub(r"\([^)]*\)", "", title).split()[:6])
     extra = "/itm" if "ebay." in domain else "/dp" if "amazon." in domain else ""
     q = f"site:{domain}{extra} {clean_title}"
 
-    # 1. Try Bing Web Search + decode u=a1 base64 redirect
-    try:
-        r = requests.get(f"https://www.bing.com/search?q={quote_plus(q)}", headers=HEADERS, timeout=8)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.text, "html.parser")
-            for a in soup.select("li.b_algo h2 a, h2 a"):
-                dest = decode_bing_url(a.get("href", ""))
-                if dest and domain.split(".")[0] in dest.lower() and not is_search_url(dest):
-                    return dest
-    except Exception:
-        pass
+    # 1. Optional Serper.dev Google Search API (free 2,500 queries if SERPER_API_KEY secret is set)
+    serper_key = os.getenv("SERPER_API_KEY")
+    if serper_key:
+        try:
+            r = requests.post(
+                "https://google.serper.dev/search",
+                headers={"X-API-KEY": serper_key, "Content-Type": "application/json"},
+                json={"q": q, "num": 5},
+                timeout=10,
+            )
+            if r.status_code == 200:
+                for row in r.json().get("organic", []):
+                    link = row.get("link", "")
+                    if link and not is_search_url(link):
+                        return link
+        except Exception:
+            pass
 
-    # 2. Fallback: DuckDuckGo HTML
+    # 2. Try Bing Search RSS format (clean XML <link> without CAPTCHA JS)
     try:
-        r = requests.get(f"https://html.duckduckgo.com/html/?q={quote_plus(q)}", headers=HEADERS, timeout=8)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.text, "html.parser")
-            for a in soup.select("a.result__a"):
-                href = a.get("href", "")
-                if "uddg=" in href:
-                    qs = parse_qs(urlparse(href).query)
-                    href = unquote((qs.get("uddg") or [""])[0])
-                if href.startswith("http") and domain.split(".")[0] in href.lower() and not is_search_url(href):
-                    return href
+        r = requests.get(f"https://www.bing.com/search?q={quote_plus(q)}&format=rss", headers=HEADERS, timeout=8)
+        if r.status_code == 200 and "<item>" in r.text:
+            root = ET.fromstring(r.content)
+            for item in root.findall(".//item"):
+                link = (item.findtext("link") or "").strip()
+                if link.startswith("http") and domain.split(".")[0] in link.lower() and not is_search_url(link):
+                    return link
     except Exception:
         pass
     return ""
 
 
 def resolve_direct_urls(deals, existing_url_map):
-    # Prioritize popular markets first
     priority = {"US": 0, "UK": 1, "EU": 2, "CA": 3, "AU": 4, "SG": 5, "JP": 6, "KR": 7, "PL": 8, "IN": 9, "BR": 10}
     ordered = sorted(deals, key=lambda d: priority.get(d["region"], 20))
 
-    lookups = 0
+    lookups, resolved_count = 0, 0
     resolved_cache = {}
     for d in ordered:
         if not is_search_url(d.get("url", "")):
@@ -395,16 +381,17 @@ def resolve_direct_urls(deals, existing_url_map):
             continue
 
         domain = extract_domain(d.get("url", ""))
-        cache_key = (domain, d["title"], d["condition"])
+        cache_key = (domain, d["title"])
         if cache_key not in resolved_cache:
-            resolved_cache[cache_key] = search_direct_product_url(domain, d["title"], d["condition"])
+            resolved_cache[cache_key] = search_direct_product_url(domain, d["title"])
             lookups += 1
-            time.sleep(0.2)
+            time.sleep(0.15)
 
         if resolved_cache[cache_key]:
             d["url"] = resolved_cache[cache_key]
+            resolved_count += 1
 
-    print(f"Direct URL resolver ran {lookups} lookups; cached {len(existing_url_map)} existing direct links.")
+    print(f"Direct URL resolver: {resolved_count}/{lookups} resolved live; {len(existing_url_map)} cached.")
 
 
 def fetch_bing_image(query):
@@ -424,14 +411,14 @@ def fetch_bing_image(query):
     return ""
 
 
-def resolve_missing_images(deals, vn_pool):
+def resolve_missing_images(deals, pool):
     model_tokens = [
         "5070", "5060 ti", "5060", "4070 super", "4070 ti", "4070",
         "9070 xt", "7800 xt", "9800x3d", "7800x3d", "7600", "27\" qhd",
         "xv272u", "g2724d", "sn850x", "ddr5", "oled"
     ]
     cat_fallback = {}
-    for v in vn_pool:
+    for v in pool:
         if v.get("image") and v["category"] not in cat_fallback:
             cat_fallback[v["category"]] = v["image"]
 
@@ -443,7 +430,7 @@ def resolve_missing_images(deals, vn_pool):
         matched = ""
         for tok in model_tokens:
             if tok in t_low:
-                for v in vn_pool:
+                for v in pool:
                     if v.get("image") and tok in v["title"].lower():
                         matched = v["image"]
                         break
@@ -463,13 +450,16 @@ def resolve_missing_images(deals, vn_pool):
             d["image"] = matched
 
 
-# ---------------- VN LIVE SCRAPER ----------------
-def fetch_vn_haravan():
-    items = []
+# ---------------- LIVE HARAVAN / SHOPIFY SCRAPER (VN & PH) ----------------
+def fetch_storefront_feeds():
+    by_region = {}
     seen = set()
-    for src in HARAVAN_FEEDS:
+    for src in STOREFRONT_FEEDS:
+        reg = src["region"]
         for page in range(1, src["pages"] + 1):
             url = f"{src['base']}/collections/{src['slug']}/products.json?limit=50&page={page}"
+            if src["slug"] == "all" and reg == "PH":
+                url = f"{src['base']}/products.json?limit=50&page={page}"
             try:
                 resp = requests.get(url, headers=HEADERS, timeout=15)
                 if resp.status_code != 200 or "application/json" not in resp.headers.get("Content-Type", ""):
@@ -487,24 +477,24 @@ def fetch_vn_haravan():
                         continue
                     price = to_float(variants[0].get("price"))
                     compare = to_float(variants[0].get("compare_at_price"))
-                    if price < 300_000:
+                    if price < src["min_price"]:
                         continue
-                    key = (src["store"], title.lower())
+                    key = (reg, src["store"], title.lower())
                     if key in seen:
                         continue
                     seen.add(key)
 
                     discount_pct, score = base_score(price, compare)
                     images = p.get("images") or []
-                    items.append({
-                        "id": f"{src['store'].lower()}-{cat}-{p.get('id')}",
-                        "region": "VN",
+                    by_region.setdefault(reg, []).append({
+                        "id": f"{reg.lower()}-{src['store'].lower().replace(' ', '')}-{cat}-{p.get('id')}",
+                        "region": reg,
                         "store": src["store"],
                         "category": cat,
                         "condition": detect_condition(title),
                         "title": title,
-                        "price": int(price),
-                        "original_price": int(compare) if compare > price else 0,
+                        "price": int(round(price)),
+                        "original_price": int(round(compare)) if compare > price else 0,
                         "discount_pct": discount_pct,
                         "specs": [],
                         "value_score": score,
@@ -513,9 +503,9 @@ def fetch_vn_haravan():
                         "url": build_product_url(src["base"], p, title),
                     })
             except Exception as e:
-                print(f"Haravan error {url}: {e}")
+                print(f"Storefront error {url}: {e}")
                 break
-    return items
+    return by_region
 
 
 # ---------------- US / UK / EU / PL / AU LIVE RSS SCRAPERS ----------------
@@ -607,7 +597,6 @@ def fetch_regional_rss():
                     continue
                 seen.add((region, title.lower()))
 
-                # Resolve OzBargain /node/ID directly to the store product page when possible
                 if "ozbargain.com.au/node/" in link:
                     node_id = link.rstrip("/").split("/")[-1]
                     try:
@@ -737,9 +726,8 @@ def main():
         if ed.get("id") and ed.get("url") and not is_search_url(ed["url"])
     }
 
-    vn_items = fetch_vn_haravan()
-    if not vn_items:
-        vn_items = [d for d in existing_deals if d.get("region") == "VN"]
+    storefront_by_reg = fetch_storefront_feeds()
+    vn_items = storefront_by_reg.get("VN", []) or [d for d in existing_deals if d.get("region") == "VN"]
 
     us_live = fetch_us_slickdeals()
     rss_by_region = fetch_regional_rss()
@@ -755,8 +743,9 @@ def main():
             final_deals.extend(rate_live_bucket_with_gemini(client, "VN", cat, cat_vn))
 
     for reg in SUBREGION_CONFIG:
-        live_pool = us_live if reg == "US" else rss_by_region.get(reg, [])
+        live_pool = us_live if reg == "US" else (storefront_by_reg.get(reg, []) + rss_by_region.get(reg, []))
         base_pool = build_region_listings(reg)
+        # Put live direct store items first; only pad with baseline if needed
         combined = live_pool + base_pool
         for cat in ("gpu", "monitor", "cpu", "memory"):
             cat_pool = [d for d in combined if d["category"] == cat]
