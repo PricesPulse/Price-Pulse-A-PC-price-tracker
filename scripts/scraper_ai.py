@@ -72,6 +72,8 @@ REGIONAL_RSS_FEEDS = [
     ("EU", "€", "https://www.chollometro.com/rss/new", [("PcComponentes", ["pccomponentes"]), ("Amazon ES", ["amazon"])], "Chollometro ES"),
     ("PL", "zł", "https://www.pepper.pl/rss/new", [("x-kom", ["x-kom"]), ("Morele.net", ["morele"]), ("Komputronik", ["komputronik"]), ("Allegro", ["allegro"]), ("Amazon PL", ["amazon"])], "Pepper PL"),
     ("AU", "$", "https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PC Case Gear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("PLE Computers", ["ple.com.au"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])], "OzBargain"),
+    ("AU", "$", "https://www.ozbargain.com.au/cat/mobile/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("Harvey Norman", ["harvey norman"]), ("Amazon AU", ["amazon"]), ("Reebelo", ["reebelo"]), ("eBay AU", ["ebay"])], "OzBargain"),
+    ("AU", "$", "https://www.ozbargain.com.au/cat/gaming/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("EB Games", ["eb games"]), ("Amazon AU", ["amazon"]), ("Mwave", ["mwave"]), ("Scorptec", ["scorptec"])], "OzBargain"),
 ]
 
 
@@ -94,7 +96,6 @@ def detect_condition(text):
 def detect_mode_and_cat(title, default_cat="auto"):
     t = (title or "").lower().strip()
 
-    # Reject accessories, cases, chargers, furniture, games, servers, prebuilts
     bad_words = [
         "arm ", "giá treo", "tay đỡ", "cáp ", "dây ", "cable", "tản nhiệt", "keo tản",
         "vệ sinh", "desk", "chair", "giá đỡ", "riser", "vỏ máy", "chuột ", "bàn phím",
@@ -502,7 +503,9 @@ def main():
     final_deals = []
     all_cats = ("gpu", "monitor", "cpu", "memory", "laptop", "handheld", "phone")
     for reg, pool in sorted(all_by_region.items()):
-        print(f"Region {reg}: {len(pool)} real scraped products")
+        pc_cnt = sum(1 for x in pool if x["mode"] == "pc")
+        mob_cnt = sum(1 for x in pool if x["mode"] == "mobile")
+        print(f"Region {reg}: {pc_cnt} PC/Monitor items, {mob_cnt} Handheld/Laptop/Phone items")
         for cat in all_cats:
             cat_pool = [d for d in pool if d["category"] == cat]
             if cat_pool:
