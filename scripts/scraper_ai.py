@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote_plus
 import requests
+from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
 
@@ -15,6 +16,95 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 TOP_PER_CATEGORY = 20
+
+# Shopee VN blocks automated server scrapers, so top-value Shopee VN monitor picks are tracked here
+VN_SHOPEE_FEATURED = [
+    {
+        "id": "vn-shopee-aoc-25g50z",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming AOC 25G50Z (24.5\" / FHD / Fast IPS / 260Hz-300Hz OC / 0.3ms)",
+        "price": 2929000,
+        "original_price": 3675000,
+        "discount_pct": 20,
+        "specs": ["24.5\" Fast IPS", "300Hz OC", "0.3ms", "FHD"],
+        "value_score": 9.6,
+        "ai_verdict": "Insane Shopee esports value—300Hz OC Fast IPS under 3M VND.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/443/218/products/aoc-25g50z-1.jpg?v=1797392265263",
+        "url": "https://shopee.vn/search?keyword=AOC%2025G50Z",
+    },
+    {
+        "id": "vn-shopee-tuoshuo-al258f",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming TuoShuo AL258F (24.5\" / FHD / Fast IPS / 310Hz / HDR400)",
+        "price": 3090000,
+        "original_price": 3800000,
+        "discount_pct": 19,
+        "specs": ["24.5\" Fast IPS", "310Hz", "HDR400", "100% sRGB"],
+        "value_score": 9.5,
+        "ai_verdict": "310Hz Fast IPS speed demon on Shopee for around 3M VND.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/al258f-1751811175708.png?v=1751811250327",
+        "url": "https://shopee.vn/search?keyword=TuoShuo%20AL258F",
+    },
+    {
+        "id": "vn-shopee-tuoshuo-al276qa",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming TuoShuo AL276QA (27\" / 2K QHD / LG Nano IPS / 200Hz / HDR400)",
+        "price": 3300000,
+        "original_price": 4000000,
+        "discount_pct": 18,
+        "specs": ["27\" Nano IPS", "2K QHD", "200Hz", "98% DCI-P3"],
+        "value_score": 9.5,
+        "ai_verdict": "Uses LG Nano IPS 2K 200Hz panel under 3.8M—crazy Shopee deal.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/436/596/products/1-1751966823164.png?v=1751966828410",
+        "url": "https://shopee.vn/search?keyword=TuoShuo%20AL276QA",
+    },
+    {
+        "id": "vn-shopee-hongxia-ak269pro",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình Gaming HONGXIA AK269-Pro (25\" / FHD / Nano-IPS / 310Hz / 0.2ms)",
+        "price": 3187500,
+        "original_price": 3700000,
+        "discount_pct": 14,
+        "specs": ["25\" Nano IPS", "310Hz", "0.2ms", "XG259CMS Panel"],
+        "value_score": 9.4,
+        "ai_verdict": "Shares ROG Strix XG259CMS 310Hz panel at half the brand-name price.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnyzdkzaozkca",
+        "url": "https://shopee.vn/search?keyword=HONGXIA%20AK269-Pro",
+    },
+    {
+        "id": "vn-shopee-hongxia-u280pro",
+        "region": "VN",
+        "mode": "pc",
+        "store": "Shopee",
+        "category": "monitor",
+        "condition": "new",
+        "title": "Màn Hình 4K HONGXIA U280-Pro (28\" / 4K UHD / IPS / Chuyên Game AAA & Đồ Họa)",
+        "price": 3755000,
+        "original_price": 4700000,
+        "discount_pct": 20,
+        "specs": ["28\" IPS", "4K UHD", "AAA / Design", "36M Warranty"],
+        "value_score": 9.3,
+        "ai_verdict": "Budget 4K UHD monitor under 4M VND with strong Shopee voucher savings.",
+        "image": "https://filebroker-cdn.lazada.vn/kf/S639f2cd37b9c4754a4f171adcffcfdcbc.jpg",
+        "url": "https://shopee.vn/search?keyword=HONGXIA%20U280-Pro",
+    },
+]
 
 # ---------------- LIVE HARAVAN & SHOPIFY FEEDS ----------------
 STOREFRONT_FEEDS = [
@@ -48,13 +138,11 @@ WOO_FEEDS = [
 ]
 
 SLICKDEALS_FEEDS = [
-    # PC & Monitors
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rtx", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=radeon", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=gaming+monitor", "monitor"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=ryzen", "cpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=nvme+ssd", "memory"),
-    # Handhelds, Laptops & Phones
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=gaming+laptop", "laptop"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rog+ally+steam+deck", "handheld"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=legion+go", "handheld"),
@@ -62,18 +150,15 @@ SLICKDEALS_FEEDS = [
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=galaxy+s25+pixel", "phone"),
 ]
 
-REGIONAL_RSS_FEEDS = [
-    ("CA", "$", "https://forums.redflagdeals.com/feed/forum/9", [("Canada Computers", ["canada computers", "canadacomputers"]), ("Memory Express", ["memory express", "memoryexpress"]), ("Newegg Canada", ["newegg"]), ("Best Buy Canada", ["best buy", "bestbuy"]), ("Amazon Canada", ["amazon"])], "RedFlagDeals"),
-    ("UK", "£", "https://www.hotukdeals.com/rss/new", [("Scan UK", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("CCL Computers", ["cclonline"]), ("Ebuyer", ["ebuyer"]), ("Currys", ["currys"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
-    ("UK", "£", "https://www.hotukdeals.com/rss/hot", [("Scan UK", ["scan.co.uk"]), ("Overclockers UK", ["overclockers"]), ("Ebuyer", ["ebuyer"]), ("Currys", ["currys"]), ("eBay UK", ["ebay"]), ("Amazon UK", ["amazon"])], "HotUKDeals"),
-    ("EU", "€", "https://www.mydealz.de/rss/new", [("Mindfactory", ["mindfactory"]), ("Caseking", ["caseking"]), ("Alternate", ["alternate"]), ("Computeruniverse", ["computeruniverse"]), ("Notebooksbilliger", ["notebooksbilliger", "nbb"]), ("Geizhals", ["geizhals"]), ("eBay DE", ["ebay"]), ("Amazon.de", ["amazon"])], "MyDealz EU"),
-    ("EU", "€", "https://www.dealabs.com/rss/new", [("LDLC", ["ldlc"]), ("TopAchat", ["topachat"]), ("Materiel.net", ["materiel"]), ("Amazon.fr", ["amazon"]), ("PcComponentes", ["pccomponentes"])], "Dealabs FR"),
-    ("EU", "€", "https://nl.pepper.com/rss/new", [("Megekko", ["megekko"]), ("Azerty", ["azerty"]), ("Alternate.nl", ["alternate"]), ("Amazon NL", ["amazon"])], "Pepper NL"),
-    ("EU", "€", "https://www.chollometro.com/rss/new", [("PcComponentes", ["pccomponentes"]), ("Amazon ES", ["amazon"])], "Chollometro ES"),
-    ("PL", "zł", "https://www.pepper.pl/rss/new", [("x-kom", ["x-kom"]), ("Morele.net", ["morele"]), ("Komputronik", ["komputronik"]), ("Allegro", ["allegro"]), ("Amazon PL", ["amazon"])], "Pepper PL"),
-    ("AU", "$", "https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PC Case Gear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("PLE Computers", ["ple.com.au"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])], "OzBargain"),
-    ("AU", "$", "https://www.ozbargain.com.au/cat/mobile/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("Harvey Norman", ["harvey norman"]), ("Amazon AU", ["amazon"]), ("Reebelo", ["reebelo"]), ("eBay AU", ["ebay"])], "OzBargain"),
-    ("AU", "$", "https://www.ozbargain.com.au/cat/gaming/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("EB Games", ["eb games"]), ("Amazon AU", ["amazon"]), ("Mwave", ["mwave"]), ("Scorptec", ["scorptec"])], "OzBargain"),
+OZBARGAIN_FEEDS = [
+    ("https://www.ozbargain.com.au/cat/computing/feed", [("Scorptec", ["scorptec"]), ("PC Case Gear", ["pccasegear", "pccg"]), ("Umart", ["umart"]), ("Mwave", ["mwave"]), ("Centre Com", ["centrecom", "centre com"]), ("PLE Computers", ["ple.com.au"]), ("eBay AU", ["ebay"]), ("Amazon AU", ["amazon"])]),
+    ("https://www.ozbargain.com.au/cat/mobile/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("Harvey Norman", ["harvey norman"]), ("Amazon AU", ["amazon"]), ("Reebelo", ["reebelo"]), ("eBay AU", ["ebay"])]),
+    ("https://www.ozbargain.com.au/cat/gaming/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("EB Games", ["eb games"]), ("Amazon AU", ["amazon"]), ("Mwave", ["mwave"]), ("Scorptec", ["scorptec"])]),
+]
+
+SMZDM_FEEDS = [
+    "https://feed.smzdm.com/",
+    "https://faxian.smzdm.com/feed",
 ]
 
 
@@ -86,9 +171,9 @@ def to_float(val):
 
 def detect_condition(text):
     t = (text or "").lower()
-    if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "b-ware", "generalüberholt", "warehouse", "retoure", "renewed", "resigilat", "rozbaleno"]):
+    if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "renewed", "官翻", "翻新", "准新"]):
         return "refurbished"
-    if any(k in t for k in ["[cũ]", "hàng cũ", "cũ ", "(cũ)", "used", "pre-owned", "gebraucht", "second hand", "2nd", "like new", "bekas", "usado", "używane"]):
+    if any(k in t for k in ["[cũ]", "hàng cũ", "cũ ", "(cũ)", "used", "pre-owned", "second hand", "2nd", "like new", "二手", "闲鱼"]):
         return "used"
     return "new"
 
@@ -104,23 +189,24 @@ def detect_mode_and_cat(title, default_cat="auto"):
         "aio ", "cooler", "mousepad", "mouse pad", "ốp lưng", "cường lực", "miếng dán",
         "screen protector", "charger", "sạc ", "power bank", "dự phòng", "dock", "sleeve",
         "football manager", "gift card", "prebuilt", "desktop pc", "gaming pc", "mini pc",
-        "tiny pc", "all-in-one", "bộ pc", "bộ máy", "máy bộ", "pc gaming"
+        "tiny pc", "all-in-one", "bộ pc", "bộ máy", "máy bộ", "pc gaming",
+        "手机壳", "钢化膜", "贴膜", "数据线", "充电器", "充电宝", "支架", "背包", "鼠标垫", "整机", "台式机"
     ]
     if any(b in t for b in bad_words) or re.search(r"^(pc |bộ pc|bộ máy|máy bộ|máy chủ|combo )", t):
         return None, None
 
-    # 1. Mobile / Handhelds / Laptops mode
     if any(k in t for k in [
         "steam deck", "rog ally", "legion go", "msi claw", "ayaneo", "gpd win",
         "nintendo switch", "switch oled", "switch 2", "playstation portal", "retroid",
-        "anbernic", "handheld", "máy chơi game cầm tay"
+        "anbernic", "handheld", "máy chơi game cầm tay", "掌机", "rog 掌机"
     ]):
         return "mobile", "handheld"
 
     if any(k in t for k in [
         "iphone", "galaxy s2", "galaxy z", "galaxy a5", "pixel 8", "pixel 9", "pixel 10",
         "rog phone", "redmagic", "red magic", "xiaomi 14", "xiaomi 15", "oneplus 1",
-        "poco f", "poco x", "nothing phone", "điện thoại", "smartphone"
+        "poco f", "poco x", "nothing phone", "điện thoại", "smartphone",
+        "手机", "小米", "红米", "redmi", "一加", "iqoo", "华为", "荣耀"
     ]):
         return "mobile", "phone"
 
@@ -128,18 +214,18 @@ def detect_mode_and_cat(title, default_cat="auto"):
         "laptop", "macbook", "notebook", "thinkpad", "ideapad", "omnibook", "zenbook",
         "vivobook", "rog zephyrus", "rog strix", "tuf gaming a1", "tuf gaming f1",
         "nitro 5", "nitro v", "lenovo loq", "legion 5", "legion 7", "victus", "hp omen",
-        "msi katana", "msi cyborg", "razer blade", "swift go", "acer predator"
+        "msi katana", "msi cyborg", "razer blade", "swift go", "acer predator",
+        "笔记本", "游戏本", "拯救者", "天选", "机械革命"
     ]):
         return "mobile", "laptop"
 
-    # 2. PC & Monitors mode
-    if any(k in t for k in ["màn hình", "man hinh", "monitor", "qd-oled", "ultragear", "odyssey"]):
+    if any(k in t for k in ["màn hình", "man hinh", "monitor", "qd-oled", "ultragear", "odyssey", "显示器"]):
         return "pc", "monitor"
-    if any(k in t for k in ["card màn hình", "card man hinh", "card đồ họa", "grafikkarte", "graphics card", "vga", "rtx", "gtx", "radeon", "rx 6", "rx 7", "rx 9"]):
+    if any(k in t for k in ["card màn hình", "card man hinh", "card đồ họa", "graphics card", "vga", "rtx", "gtx", "radeon", "rx 6", "rx 7", "rx 9", "显卡"]):
         return "pc", "gpu"
-    if any(k in t for k in ["cpu ", "vi xử lý", "processor", "prozessor", "ryzen ", "core i3", "core i5", "core i7", "core i9", "core ultra"]):
+    if any(k in t for k in ["cpu ", "vi xử lý", "processor", "ryzen ", "core i3", "core i5", "core i7", "core i9", "core ultra", "处理器", "锐龙", "酷睿"]):
         return "pc", "cpu"
-    if any(k in t for k in ["ddr4", "ddr5", "ssd ", "nvme", "ram pc", "ổ cứng ssd", "arbeitsspeicher", "memory module"]):
+    if any(k in t for k in ["ddr4", "ddr5", "ssd ", "nvme", "ram pc", "ổ cứng ssd", "memory module", "内存", "固态硬盘"]):
         return "pc", "memory"
 
     if default_cat in ("gpu", "monitor", "cpu", "memory"):
@@ -183,8 +269,70 @@ def extract_rss_image(entry, desc):
             u = child.attrib.get("url") or ""
             if u.startswith("http") or u.startswith("//"):
                 return fix_img_url(u)
-    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc or "", re.IGNORECASE)
+    m = re.search(r'<img[^>]+(?:src|data-original)=["\']([^"\']+)["\']', desc or "", re.IGNORECASE)
     return fix_img_url(m.group(1)) if m else ""
+
+
+def fetch_bing_image(query):
+    try:
+        clean_q = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", "", query).split()[:7])
+        url = f"https://www.bing.com/images/async?q={quote_plus(clean_q)}&first=1&count=3&mmasync=1"
+        r = requests.get(url, headers=HEADERS, timeout=8)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "html.parser")
+        for img in soup.select("img.mimg"):
+            src = img.get("src") or img.get("data-src") or ""
+            if src.startswith("http"):
+                return src
+    except Exception:
+        pass
+    return ""
+
+
+def resolve_missing_images(deals):
+    model_tokens = [
+        "5090", "5080", "5070 ti", "5070", "5060 ti", "5060", "4070 super", "4070 ti", "4070",
+        "9070 xt", "9070", "9060 xt", "7800 xt", "9800x3d", "7800x3d", "7600",
+        "rog ally", "steam deck", "legion go", "msi claw", "iphone 16", "iphone 15",
+        "odyssey", "ultragear", "qd-oled", "990 pro", "sn850x", "ddr5"
+    ]
+    cat_fallback = {}
+    for d in deals:
+        if d.get("image") and d["category"] not in cat_fallback:
+            cat_fallback[d["category"]] = d["image"]
+
+    bing_cache = {}
+    lookups = 0
+    for d in deals:
+        if d.get("image"):
+            continue
+
+        t_low = d["title"].lower()
+        matched = ""
+        for tok in model_tokens:
+            if tok in t_low:
+                for ref in deals:
+                    if ref.get("image") and tok in ref["title"].lower():
+                        matched = ref["image"]
+                        break
+            if matched:
+                break
+
+        if not matched and lookups < 80:
+            cache_key = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", "", t_low).split()[:6])
+            if cache_key not in bing_cache:
+                bing_cache[cache_key] = fetch_bing_image(d["title"])
+                lookups += 1
+                time.sleep(0.18)
+            matched = bing_cache[cache_key]
+
+        if not matched:
+            matched = cat_fallback.get(d["category"], "")
+        if matched:
+            d["image"] = matched
+
+    print(f"Image resolver ran {lookups} Bing lookups for missing product photos.")
 
 
 def fetch_storefront_feeds():
@@ -354,51 +502,26 @@ def fetch_us_slickdeals():
     return items
 
 
-def fetch_regional_rss():
-    by_region = {}
-    seen = set()
-    for region, sym, feed_url, rules, fallback_store in REGIONAL_RSS_FEEDS:
+def fetch_au_ozbargain():
+    items, seen = [], set()
+    for feed_url, rules in OZBARGAIN_FEEDS:
         try:
             resp = requests.get(feed_url, headers=HEADERS, timeout=12)
-            if resp.status_code != 200 or ("<rss" not in resp.text.lower() and "<feed" not in resp.text.lower()):
+            if resp.status_code != 200 or "<rss" not in resp.text.lower():
                 continue
             root = ET.fromstring(resp.content)
-            entries = root.findall(".//item") or [el for el in root.iter() if el.tag.lower().endswith("entry")]
-
-            for entry in entries:
-                title, link, desc = "", "", ""
-                for child in entry:
-                    tag = child.tag.lower().split("}")[-1]
-                    if tag == "title" and not title:
-                        title = (child.text or "").strip()
-                    elif tag == "link":
-                        link = (child.attrib.get("href") or child.text or "").strip()
-                    elif tag in ("description", "content", "summary") and not desc:
-                        desc = child.text or ""
-
+            for entry in root.findall(".//item"):
+                title = (entry.findtext("title") or "").strip()
+                link = (entry.findtext("link") or "").strip()
+                desc = entry.findtext("description") or ""
                 mode, cat = detect_mode_and_cat(title, "auto")
-                if not title or not link or not cat:
+                pm = re.search(r"\$([\d,]+(?:\.\d{2})?)", title)
+                if not title or not link or not cat or not pm:
                     continue
-
-                esc = re.escape(sym)
-                pm = re.search(rf"([\d.,]+)\s*{esc}|{esc}\s*([\d.,]+)", title)
-                if not pm:
+                price = float(pm.group(1).replace(",", ""))
+                if price < 25 or price > 6000 or title.lower() in seen:
                     continue
-                raw = (pm.group(1) or pm.group(2)).strip()
-                if "," in raw and "." in raw:
-                    raw = raw.replace(".", "").replace(",", ".") if raw.rfind(",") > raw.rfind(".") else raw.replace(",", "")
-                elif "," in raw:
-                    raw = raw.replace(",", ".") if len(raw.split(",")[-1]) <= 2 else raw.replace(",", "")
-                elif "." in raw and len(raw.split(".")[-1]) == 3:
-                    raw = raw.replace(".", "")
-
-                try:
-                    price = float(raw)
-                except ValueError:
-                    continue
-                if price < 25 or price > 15000 or (region, title.lower()) in seen:
-                    continue
-                seen.add((region, title.lower()))
+                seen.add(title.lower())
 
                 if "ozbargain.com.au/node/" in link:
                     node_id = link.rstrip("/").split("/")[-1]
@@ -409,10 +532,10 @@ def fetch_regional_rss():
                     except Exception:
                         pass
 
-                store = match_store(title + " " + desc, rules, fallback_store)
-                by_region.setdefault(region, []).append({
-                    "id": f"{region.lower()}-rss-{cat}-{abs(hash(link)) % 1000000}",
-                    "region": region,
+                store = match_store(title + " " + desc, rules, "OzBargain")
+                items.append({
+                    "id": f"au-oz-{cat}-{abs(hash(link)) % 1000000}",
+                    "region": "AU",
                     "mode": mode,
                     "store": store,
                     "category": cat,
@@ -423,22 +546,74 @@ def fetch_regional_rss():
                     "discount_pct": 15,
                     "specs": [],
                     "value_score": 8.3,
-                    "ai_verdict": f"Live {region} deal at {store}.",
+                    "ai_verdict": f"Live AU deal at {store}.",
                     "image": extract_rss_image(entry, desc),
                     "url": link,
                 })
         except Exception as e:
-            print(f"RSS error {feed_url}: {e}")
-    return by_region
+            print(f"OzBargain error {feed_url}: {e}")
+    return items
+
+
+def fetch_cn_smzdm():
+    items, seen = [], set()
+    cn_rules = [
+        ("JD.com (京东)", ["京东", "jd.com"]),
+        ("Tmall (天猫)", ["天猫", "tmall"]),
+        ("Taobao (淘宝)", ["淘宝", "taobao"]),
+        ("Pinduoduo (拼多多)", ["拼多多", "pdd"]),
+        ("Suning (苏宁)", ["苏宁", "suning"]),
+        ("Xianyu (闲鱼)", ["闲鱼"]),
+    ]
+    for feed_url in SMZDM_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
+            if resp.status_code != 200 or "<rss" not in resp.text.lower():
+                continue
+            root = ET.fromstring(resp.content)
+            for entry in root.findall(".//item"):
+                title = (entry.findtext("title") or "").strip()
+                link = (entry.findtext("link") or "").strip()
+                desc = entry.findtext("description") or ""
+                mode, cat = detect_mode_and_cat(title, "auto")
+                pm = re.search(r"(\d+(?:\.\d{1,2})?)\s*元|[¥￥]\s*(\d+(?:\.\d{1,2})?)", title)
+                if not title or not link or not cat or not pm:
+                    continue
+                price = float(pm.group(1) or pm.group(2))
+                if price < 100 or price > 30000 or title.lower() in seen:
+                    continue
+                seen.add(title.lower())
+                store = match_store(title + " " + desc, cn_rules, "SMZDM (什么值得买)")
+                items.append({
+                    "id": f"cn-zdm-{cat}-{abs(hash(link)) % 1000000}",
+                    "region": "CN",
+                    "mode": mode,
+                    "store": store,
+                    "category": cat,
+                    "condition": detect_condition(title + " " + desc),
+                    "title": title,
+                    "price": int(round(price)),
+                    "original_price": 0,
+                    "discount_pct": 15,
+                    "specs": [],
+                    "value_score": 8.4,
+                    "ai_verdict": f"Live China deal spotted at {store}.",
+                    "image": extract_rss_image(entry, desc),
+                    "url": link,
+                })
+        except Exception as e:
+            print(f"SMZDM RSS error {feed_url}: {e}")
+    return items
 
 
 def rate_bucket_with_gemini(client, region, category, items):
     if not items:
         return []
     candidates = sorted(items, key=lambda x: (x["discount_pct"], x["value_score"]), reverse=True)[:40]
+    needs_ai = [d for d in candidates if not d.get("specs")]
 
-    if client:
-        batch = candidates[:20]
+    if client and needs_ai:
+        batch = needs_ai[:20]
         payload = [
             {
                 "id": d["id"],
@@ -454,7 +629,7 @@ def rate_bucket_with_gemini(client, region, category, items):
             f"You are a tech hardware analyst evaluating REAL {category.upper()} deals in {region}.\n"
             "Return a JSON array for EVERY item with keys:\n"
             "- id (exact string)\n"
-            "- specs (array of up to 4 short spec tags, e.g. ['27\" IPS', '180Hz', '1440p'] or ['RTX 4060', '16GB RAM', '144Hz'] or ['Z1 Extreme', '16GB', '7\" 120Hz'])\n"
+            "- specs (array of up to 4 short spec tags, e.g. ['27\" IPS', '180Hz', '1440p'] or ['RTX 4060', '16GB RAM', '144Hz'])\n"
             "- value_score (number 1.0 to 10.0 judging price-to-performance in that market)\n"
             "- ai_verdict (1 short English sentence)\n\n"
             f"Items:\n{json.dumps(payload, ensure_ascii=False)}"
@@ -485,17 +660,21 @@ def main():
     storefront_by_reg = fetch_storefront_feeds()
     woo_by_reg = fetch_woo_feeds()
     us_live = fetch_us_slickdeals()
-    rss_by_region = fetch_regional_rss()
+    au_live = fetch_au_ozbargain()
+    cn_live = fetch_cn_smzdm()
 
     all_by_region = {}
     for reg, items in storefront_by_reg.items():
         all_by_region.setdefault(reg, []).extend(items)
     for reg, items in woo_by_reg.items():
         all_by_region.setdefault(reg, []).extend(items)
+    all_by_region.setdefault("VN", []).extend([dict(x) for x in VN_SHOPEE_FEATURED])
     if us_live:
         all_by_region.setdefault("US", []).extend(us_live)
-    for reg, items in rss_by_region.items():
-        all_by_region.setdefault(reg, []).extend(items)
+    if au_live:
+        all_by_region.setdefault("AU", []).extend(au_live)
+    if cn_live:
+        all_by_region.setdefault("CN", []).extend(cn_live)
 
     api_key = os.getenv("GEMINI_API_KEY")
     client = genai.Client(api_key=api_key) if api_key else None
@@ -510,6 +689,8 @@ def main():
             cat_pool = [d for d in pool if d["category"] == cat]
             if cat_pool:
                 final_deals.extend(rate_bucket_with_gemini(client, reg, cat, cat_pool))
+
+    resolve_missing_images(final_deals)
 
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
