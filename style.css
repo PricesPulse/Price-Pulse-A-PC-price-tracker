@@ -20,7 +20,6 @@
   --img-bg: #faf6f2;
 }
 
-/* Turquoise & Navy theme for Handhelds, Laptops & Phones */
 body.mode-mobile {
   --bg-main: #071124;
   --bg-nav: rgba(7, 17, 36, 0.92);
@@ -153,7 +152,6 @@ input:focus, select:focus {
   padding-left: 36px;
 }
 
-/* Sliding Mode Switch */
 .mode-slider-wrap {
   display: flex;
   justify-content: center;
@@ -210,7 +208,6 @@ input:focus, select:focus {
   color: var(--accent-text);
 }
 
-/* Controls Panel */
 .main-content {
   padding-top: 24px;
   padding-bottom: 48px;
@@ -227,13 +224,13 @@ input:focus, select:focus {
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.category-pills, .condition-pills, .store-pills {
+.category-pills, .spec-pills, .condition-pills, .store-pills {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.condition-row, .store-row {
+.spec-row, .condition-row, .store-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -246,7 +243,7 @@ input:focus, select:focus {
   font-weight: 500;
 }
 
-.pill, .cond-pill, .store-pill {
+.pill, .spec-pill, .cond-pill, .store-pill {
   background: var(--bg-input);
   color: var(--text-muted);
   border: 1px solid var(--border);
@@ -258,12 +255,12 @@ input:focus, select:focus {
   transition: all 0.2s;
 }
 
-.cond-pill, .store-pill {
+.spec-pill, .cond-pill, .store-pill {
   padding: 5px 12px;
   font-size: 0.8rem;
 }
 
-.pill:hover, .cond-pill:hover, .store-pill:hover {
+.pill:hover, .spec-pill:hover, .cond-pill:hover, .store-pill:hover {
   color: var(--text-main);
   border-color: var(--accent);
 }
@@ -274,7 +271,7 @@ input:focus, select:focus {
   border-color: var(--accent);
 }
 
-.cond-pill.active, .store-pill.active {
+.spec-pill.active, .cond-pill.active, .store-pill.active {
   background: var(--pill-active-bg);
   color: var(--text-main);
   border-color: var(--accent);
