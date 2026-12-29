@@ -17,7 +17,6 @@ HEADERS = {
 }
 TOP_PER_CATEGORY = 20
 
-# ---------------- VIETNAM SOURCES ----------------
 HARAVAN_FEEDS = [
     {"store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
     {"store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
@@ -31,7 +30,6 @@ HARAVAN_FEEDS = [
     {"store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 4},
 ]
 
-# ---------------- US & EU RSS SOURCES ----------------
 SLICKDEALS_FEEDS = [
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=rtx", "gpu"),
     ("https://slickdeals.net/newsearch.php?searcharea=deals&searchin=first&rss=1&q=radeon", "gpu"),
@@ -49,7 +47,6 @@ MYDEALZ_FEEDS = [
     "https://www.mydealz.de/rss/hot",
 ]
 
-# Reliable baseline US & EU catalog (New, Refurbished, Used across Amazon, Newegg, BestBuy, B&H, Micro Center, Woot, eBay, Mindfactory, Caseking, Alternate, eBay DE)
 US_EU_BASELINE = [
     # US - GPUs
     {"id": "us-ebay-gpu-1", "region": "US", "store": "eBay", "category": "gpu", "condition": "used", "title": "NVIDIA GeForce RTX 4070 Super 12GB GDDR6X (Tested Working)", "price": 469.00, "original_price": 599.99, "discount_pct": 22, "specs": ["12GB GDDR6X", "RTX 4070S", "DLSS 3.5", "Tested"], "value_score": 9.3, "ai_verdict": "Strong 1440p raster & ray-tracing value on the used eBay market.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=rtx+4070+super&LH_BIN=1&LH_ItemCondition=3000"},
@@ -61,14 +58,14 @@ US_EU_BASELINE = [
     # US - Monitors
     {"id": "us-ebay-mon-1", "region": "US", "store": "eBay", "category": "monitor", "condition": "refurbished", "title": "Acer Nitro XV272U 27\" WQHD 180Hz IPS Gaming Monitor (Acer Certified Refurbished)", "price": 149.99, "original_price": 299.99, "discount_pct": 50, "specs": ["27\" IPS", "1440p", "180Hz", "2-Yr Warranty"], "value_score": 9.6, "ai_verdict": "Certified refurb direct from Acer at 50% off with 2-year warranty.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=Acer+Nitro+XV272U+refurbished&LH_BIN=1"},
     {"id": "us-woot-mon-1", "region": "US", "store": "Woot", "category": "monitor", "condition": "refurbished", "title": "LG UltraGear 27\" OLED QHD 240Hz 0.03ms Gaming Monitor (Factory Reconditioned)", "price": 479.99, "original_price": 849.99, "discount_pct": 44, "specs": ["27\" OLED", "1440p", "240Hz", "0.03ms"], "value_score": 9.5, "ai_verdict": "OLED 240Hz panel under $500 via Amazon's Woot outlet.", "image": "", "url": "https://computers.woot.com"},
-    {"id": "us-bb-mon-1", "region": "US", "store": "BestBuy", "category": "monitor", "condition": "new", "title": "Alienware AW2725DF 27\" QD-OLED 360Hz 1440p Gaming Monitor", "price": 629.99, "original_price": 899.99, "discount_pct": 30, "specs": ["27\" QD-OLED", "360Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Esports-grade 360Hz QD-OLED with $270 instant discount.", "image": "", "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AW2725DF"},
-    {"id": "us-bh-mon-1", "region": "US", "store": "B&H Photo", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX 27\" QD-OLED 240Hz 1440p Monitor", "price": 549.99, "original_price": 699.99, "discount_pct": 21, "specs": ["27\" QD-OLED", "240Hz", "HDMI 2.1", "USB-C"], "value_score": 9.2, "ai_verdict": "Great color accuracy and 240Hz OLED clarity at $150 off.", "image": "", "url": "https://www.bhphotovideo.com/c/search?q=MSI+271QPX"},
+    {"id": "us-bb-mon-1", "region": "US", "store": "BestBuy", "category": "monitor", "condition": "new", "title": "Alienware AW2725DF 27\" QD-OLED 360Hz 1440p Gaming Monitor", "price": 629.99, "original_price": 899.99, "discount_pct": 30, "specs": ["27\" QD-OLED", "360Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Esports-grade 360Hz QD-OLED with $270 instant discount.", "image": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/peripherals/monitors/alienware/aw2725df/spi/ng/monitor-alienware-aw2725df-black-relsize-500-ng.psd?fmt=jpg&wid=500&hei=367", "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AW2725DF"},
+    {"id": "us-bh-mon-1", "region": "US", "store": "B&H Photo", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX 27\" QD-OLED 240Hz 1440p Monitor", "price": 549.99, "original_price": 699.99, "discount_pct": 21, "specs": ["27\" QD-OLED", "240Hz", "HDMI 2.1", "USB-C"], "value_score": 9.2, "ai_verdict": "Great color accuracy and 240Hz OLED clarity at $150 off.", "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp", "url": "https://www.bhphotovideo.com/c/search?q=MSI+271QPX"},
     {"id": "us-ebay-mon-2", "region": "US", "store": "eBay", "category": "monitor", "condition": "used", "title": "Dell G2724D 27\" QHD 165Hz Fast IPS Gaming Monitor (Used)", "price": 135.00, "original_price": 249.99, "discount_pct": 46, "specs": ["27\" Fast IPS", "1440p", "165Hz", "Used"], "value_score": 8.9, "ai_verdict": "Reliable 1440p IPS workhorse for budget builds under $140.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=Dell+G2724D&LH_BIN=1&LH_ItemCondition=3000"},
     # US - CPUs & Memory
-    {"id": "us-amz-cpu-1", "region": "US", "store": "Amazon", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8-Core 16-Thread AM5 Gaming CPU", "price": 439.00, "original_price": 479.00, "discount_pct": 8, "specs": ["8C / 16T", "3D V-Cache", "AM5", "New"], "value_score": 9.2, "ai_verdict": "Fastest gaming processor on the market discounted below MSRP.", "image": "", "url": "https://www.amazon.com/s?k=9800X3D"},
-    {"id": "us-ebay-cpu-1", "region": "US", "store": "eBay", "category": "cpu", "condition": "used", "title": "AMD Ryzen 7 7800X3D 8-Core AM5 Processor (Used - Clean Pull)", "price": 299.00, "original_price": 449.00, "discount_pct": 33, "specs": ["8C / 16T", "3D V-Cache", "AM5", "Used"], "value_score": 9.4, "ai_verdict": "Elite gaming FPS per dollar under $300 on the used market.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=7800X3D&LH_BIN=1&LH_ItemCondition=3000"},
+    {"id": "us-amz-cpu-1", "region": "US", "store": "Amazon", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8-Core 16-Thread AM5 Gaming CPU", "price": 439.00, "original_price": 479.00, "discount_pct": 8, "specs": ["8C / 16T", "3D V-Cache", "AM5", "New"], "value_score": 9.2, "ai_verdict": "Fastest gaming processor on the market discounted below MSRP.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg", "url": "https://www.amazon.com/s?k=9800X3D"},
+    {"id": "us-ebay-cpu-1", "region": "US", "store": "eBay", "category": "cpu", "condition": "used", "title": "AMD Ryzen 7 7800X3D 8-Core AM5 Processor (Used - Clean Pull)", "price": 299.00, "original_price": 449.00, "discount_pct": 33, "specs": ["8C / 16T", "3D V-Cache", "AM5", "Used"], "value_score": 9.4, "ai_verdict": "Elite gaming FPS per dollar under $300 on the used market.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d-front.jpg", "url": "https://www.ebay.com/sch/i.html?_nkw=7800X3D&LH_BIN=1&LH_ItemCondition=3000"},
     {"id": "us-newegg-mem-1", "region": "US", "store": "Newegg", "category": "memory", "condition": "new", "title": "TEAMGROUP T-Create Expert 32GB (2x16GB) DDR5 6000 CL30", "price": 84.99, "original_price": 109.99, "discount_pct": 23, "specs": ["32GB DDR5", "6000 MT/s", "CL30", "EXPO/XMP"], "value_score": 9.3, "ai_verdict": "Sweet-spot low-latency AM5/Intel DDR5 kit at a steep discount.", "image": "", "url": "https://www.newegg.com/p/pl?d=DDR5+6000+CL30+32GB"},
-    {"id": "us-ebay-mem-1", "region": "US", "store": "eBay", "category": "memory", "condition": "refurbished", "title": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD (Geek Squad Certified Refurbished)", "price": 124.99, "original_price": 189.99, "discount_pct": 34, "specs": ["2TB NVMe", "7450 MB/s", "PCIe 4.0", "Refurb"], "value_score": 9.2, "ai_verdict": "Flagship Gen4 DRAM NVMe drive at budget-tier 2TB pricing.", "image": "", "url": "https://www.ebay.com/sch/i.html?_nkw=Samsung+990+Pro+2TB+refurbished&LH_BIN=1"},
+    {"id": "us-ebay-mem-1", "region": "US", "store": "eBay", "category": "memory", "condition": "refurbished", "title": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD (Geek Squad Certified Refurbished)", "price": 124.99, "original_price": 189.99, "discount_pct": 34, "specs": ["2TB NVMe", "7450 MB/s", "PCIe 4.0", "Refurb"], "value_score": 9.2, "ai_verdict": "Flagship Gen4 DRAM NVMe drive at budget-tier 2TB pricing.", "image": "https://images.samsung.com/is/image/samsung/p6pim/us/mz-v9p2t0b-am/gallery/us-990pro-nvme-m2-ssd-mz-v9p2t0b-am-551141316?$720_576_PNG$", "url": "https://www.ebay.com/sch/i.html?_nkw=Samsung+990+Pro+2TB+refurbished&LH_BIN=1"},
 
     # EU - GPUs, Monitors, CPUs, Memory
     {"id": "eu-mf-gpu-1", "region": "EU", "store": "Mindfactory", "category": "gpu", "condition": "new", "title": "Sapphire PULSE Radeon RX 9070 XT 16GB GDDR6", "price": 629.00, "original_price": 699.00, "discount_pct": 10, "specs": ["16GB GDDR6", "RDNA 4", "Triple Fan", "New"], "value_score": 9.3, "ai_verdict": "Top EU price-per-frame GPU in the 600 EUR bracket.", "image": "", "url": "https://www.mindfactory.de/search_result.php?search_query=RX+9070+XT"},
@@ -76,9 +73,9 @@ US_EU_BASELINE = [
     {"id": "eu-ebay-gpu-1", "region": "EU", "store": "eBay DE", "category": "gpu", "condition": "used", "title": "NVIDIA GeForce RTX 4070 12GB Founders / Custom (Gebraucht)", "price": 419.00, "original_price": 599.00, "discount_pct": 30, "specs": ["12GB GDDR6X", "DLSS 3.5", "200W TDP", "Used"], "value_score": 9.1, "ai_verdict": "Efficient 1440p GPU with 30% used savings on eBay Germany.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=RTX+4070&LH_BIN=1&LH_ItemCondition=3000"},
     {"id": "eu-amz-gpu-1", "region": "EU", "store": "Amazon DE", "category": "gpu", "condition": "refurbished", "title": "XFX Speedster QICK 319 Radeon RX 7800 XT 16GB (Amazon Warehouse / Retoure)", "price": 415.00, "original_price": 519.00, "discount_pct": 20, "specs": ["16GB GDDR6", "RDNA 3", "Triple Fan", "Refurb"], "value_score": 9.0, "ai_verdict": "Open-box Warehouse deal with full Amazon EU return protection.", "image": "", "url": "https://www.amazon.de/s?k=RX+7800+XT"},
     {"id": "eu-alt-mon-1", "region": "EU", "store": "Alternate", "category": "monitor", "condition": "new", "title": "LG UltraGear 27GS85Q-B 27\" Nano IPS QHD 180Hz Gaming Monitor", "price": 249.00, "original_price": 349.00, "discount_pct": 29, "specs": ["27\" Nano IPS", "1440p", "180Hz", "1ms"], "value_score": 9.4, "ai_verdict": "Sharp Nano IPS 180Hz panel at nearly 30% off in Europe.", "image": "", "url": "https://www.alternate.de/listing.xhtml?q=27GS85Q"},
-    {"id": "eu-amz-mon-1", "region": "EU", "store": "Amazon DE", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX QD-OLED 27\" WQHD 240Hz Gaming Monitor", "price": 569.00, "original_price": 749.00, "discount_pct": 24, "specs": ["27\" QD-OLED", "240Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Strong EU OLED price drop saving 180 EUR.", "image": "", "url": "https://www.amazon.de/s?k=MSI+271QPX"},
+    {"id": "eu-amz-mon-1", "region": "EU", "store": "Amazon DE", "category": "monitor", "condition": "new", "title": "MSI MAG 271QPX QD-OLED 27\" WQHD 240Hz Gaming Monitor", "price": 569.00, "original_price": 749.00, "discount_pct": 24, "specs": ["27\" QD-OLED", "240Hz", "0.03ms", "1440p"], "value_score": 9.3, "ai_verdict": "Strong EU OLED price drop saving 180 EUR.", "image": "https://storage-asset.msi.com/global/picture/product/product_17041876033977d428d50fab631b53f23e198bdb87.webp", "url": "https://www.amazon.de/s?k=MSI+271QPX"},
     {"id": "eu-ebay-mon-1", "region": "EU", "store": "eBay DE", "category": "monitor", "condition": "refurbished", "title": "AOC Q27G3XMN 27\" Mini-LED QHD 180Hz HDR1000 (B-Ware / Refurbished)", "price": 229.00, "original_price": 329.00, "discount_pct": 30, "specs": ["27\" Mini-LED", "HDR1000", "180Hz", "Refurb"], "value_score": 9.5, "ai_verdict": "True local-dimming HDR1000 monitor at entry-level IPS pricing.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=AOC+Q27G3XMN&LH_BIN=1"},
-    {"id": "eu-mf-cpu-1", "region": "EU", "store": "Mindfactory", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8x 4.70GHz So.AM5 WOF", "price": 479.00, "original_price": 529.00, "discount_pct": 9, "specs": ["8C / 16T", "AM5", "3D V-Cache", "New"], "value_score": 9.1, "ai_verdict": "Top gaming CPU in Europe discounted below launch price.", "image": "", "url": "https://www.mindfactory.de/search_result.php?search_query=9800X3D"},
+    {"id": "eu-mf-cpu-1", "region": "EU", "store": "Mindfactory", "category": "cpu", "condition": "new", "title": "AMD Ryzen 7 9800X3D 8x 4.70GHz So.AM5 WOF", "price": 479.00, "original_price": 529.00, "discount_pct": 9, "specs": ["8C / 16T", "AM5", "3D V-Cache", "New"], "value_score": 9.1, "ai_verdict": "Top gaming CPU in Europe discounted below launch price.", "image": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg", "url": "https://www.mindfactory.de/search_result.php?search_query=9800X3D"},
     {"id": "eu-ebay-cpu-1", "region": "EU", "store": "eBay DE", "category": "cpu", "condition": "used", "title": "AMD Ryzen 5 7600X 6-Core AM5 Prozessor (Gebraucht)", "price": 149.00, "original_price": 229.00, "discount_pct": 35, "specs": ["6C / 12T", "AM5", "5.3 GHz", "Used"], "value_score": 9.0, "ai_verdict": "Great cheap entry onto the upgradable AM5 platform.", "image": "", "url": "https://www.ebay.de/sch/i.html?_nkw=Ryzen+7600X&LH_BIN=1&LH_ItemCondition=3000"},
     {"id": "eu-cyber-mem-1", "region": "EU", "store": "Cyberport", "category": "memory", "condition": "new", "title": "WD_BLACK SN850X 2TB NVMe SSD PCIe 4.0 M.2", "price": 129.00, "original_price": 179.00, "discount_pct": 28, "specs": ["2TB NVMe", "7300 MB/s", "PCIe 4.0", "New"], "value_score": 9.2, "ai_verdict": "High-endurance 2TB gaming SSD well below normal EU pricing.", "image": "", "url": "https://www.cyberport.de/suche.html?query=SN850X+2TB"},
 ]
@@ -155,6 +152,78 @@ def build_product_url(base, p, title):
     return f"{base}/search?q={quote_plus(title)}"
 
 
+def extract_rss_image(entry, desc):
+    for child in entry:
+        tag = child.tag.lower()
+        if "thumbnail" in tag or "content" in tag or "enclosure" in tag:
+            u = child.attrib.get("url") or ""
+            if u.startswith("http") or u.startswith("//"):
+                return fix_img_url(u)
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc or "", re.IGNORECASE)
+    return fix_img_url(m.group(1)) if m else ""
+
+
+def fetch_bing_image(query):
+    try:
+        clean_q = " ".join(re.sub(r"\([^)]*\)", "", query).split()[:7])
+        url = f"https://www.bing.com/images/async?q={quote_plus(clean_q)}&first=1&count=3&mmasync=1"
+        r = requests.get(url, headers=HEADERS, timeout=8)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "html.parser")
+        for img in soup.select("img.mimg"):
+            src = img.get("src") or img.get("data-src") or ""
+            if src.startswith("http"):
+                return src
+    except Exception:
+        pass
+    return ""
+
+
+def resolve_missing_images(deals, vn_pool):
+    # Index real scraped VN photos by chipset/model keywords for instant matching
+    model_tokens = [
+        "5070 ti", "5070", "5060 ti", "5060", "4070 super", "4070 ti", "4070",
+        "9070 xt", "9060 xt", "7800 xt", "9800x3d", "7800x3d", "7600x",
+        "27gs85q", "q27g3xmn", "xv272u", "g2724d", "sn850x", "ddr5", "oled"
+    ]
+    cat_fallback = {}
+    for v in vn_pool:
+        if v.get("image") and v["category"] not in cat_fallback:
+            cat_fallback[v["category"]] = v["image"]
+
+    bing_cache = {}
+    for d in deals:
+        if d.get("image"):
+            continue
+        t_low = d["title"].lower()
+
+        # 1. Try matching an exact hardware model photo from our scraped VN pool
+        matched = ""
+        for tok in model_tokens:
+            if tok in t_low:
+                for v in vn_pool:
+                    if v.get("image") and tok in v["title"].lower():
+                        matched = v["image"]
+                        break
+            if matched:
+                break
+
+        # 2. Try Bing Image search for exact product photo
+        if not matched:
+            if d["title"] not in bing_cache:
+                bing_cache[d["title"]] = fetch_bing_image(d["title"])
+                time.sleep(0.25)
+            matched = bing_cache[d["title"]]
+
+        # 3. Last resort: clean category product photo instead of text box
+        if not matched:
+            matched = cat_fallback.get(d["category"], "")
+
+        if matched:
+            d["image"] = matched
+
+
 # ---------------- VN SCRAPERS ----------------
 def fetch_vn_haravan():
     items = []
@@ -211,7 +280,7 @@ def fetch_vn_haravan():
     return items
 
 
-# ---------------- US SCRAPERS (Slickdeals RSS + Woot + eBay) ----------------
+# ---------------- US SCRAPERS (Slickdeals RSS + eBay API) ----------------
 def detect_us_store(text):
     t = text.lower()
     for name, keys in [
@@ -238,7 +307,7 @@ def fetch_us_slickdeals():
             if resp.status_code != 200 or "<rss" not in resp.text.lower():
                 continue
             root = ET.fromstring(resp.content)
-            for idx, entry in enumerate(root.findall(".//item")[:20]):
+            for entry in root.findall(".//item")[:20]:
                 title = (entry.findtext("title") or "").strip()
                 link = (entry.findtext("link") or "").strip()
                 desc = entry.findtext("description") or ""
@@ -260,8 +329,6 @@ def fetch_us_slickdeals():
                     continue
                 seen.add(title.lower())
 
-                img_match = re.search(r'<img[^>]+src="([^"]+)"', desc)
-                img_url = fix_img_url(img_match.group(1)) if img_match else ""
                 store = detect_us_store(title + " " + desc)
                 cond = detect_condition(title + " " + desc)
 
@@ -278,7 +345,7 @@ def fetch_us_slickdeals():
                     "specs": [],
                     "value_score": 8.2,
                     "ai_verdict": f"Live US deal spotted at {store}.",
-                    "image": img_url,
+                    "image": extract_rss_image(entry, desc),
                     "url": link,
                 })
         except Exception as e:
@@ -287,7 +354,6 @@ def fetch_us_slickdeals():
 
 
 def fetch_ebay_api():
-    """Optional official eBay Browse API if EBAY_CLIENT_ID & EBAY_CLIENT_SECRET are set in GitHub Secrets."""
     cid = os.getenv("EBAY_CLIENT_ID")
     csec = os.getenv("EBAY_CLIENT_SECRET")
     if not cid or not csec:
@@ -403,7 +469,6 @@ def fetch_eu_mydealz():
                     continue
                 seen.add(title.lower())
 
-                img_match = re.search(r'<img[^>]+src="([^"]+)"', desc)
                 items.append({
                     "id": f"eu-md-{cat}-{abs(hash(link)) % 1000000}",
                     "region": "EU",
@@ -417,7 +482,7 @@ def fetch_eu_mydealz():
                     "specs": [],
                     "value_score": 8.2,
                     "ai_verdict": "Live European hardware deal via MyDealz.",
-                    "image": fix_img_url(img_match.group(1)) if img_match else "",
+                    "image": extract_rss_image(entry, desc),
                     "url": link,
                 })
         except Exception as e:
@@ -436,7 +501,6 @@ def rate_bucket_with_gemini(client, region, category, items):
         reverse=True,
     )[:40]
 
-    # Only spend Gemini calls on items that don't already have rich AI specs
     needs_ai = [d for d in candidates if not d.get("specs")]
     if client and needs_ai:
         currency = {"VN": "VND", "US": "USD", "EU": "EUR"}[region]
@@ -503,9 +567,8 @@ def main():
     us_live = fetch_us_slickdeals() + [d for d in ebay_items if d["region"] == "US"]
     eu_live = fetch_eu_mydealz() + [d for d in ebay_items if d["region"] == "EU"]
 
-    # Merge live US/EU deals with curated baseline so US & EU are always rich across New/Refurb/Used
-    us_items = us_live + [d for d in US_EU_BASELINE if d["region"] == "US"]
-    eu_items = eu_live + [d for d in US_EU_BASELINE if d["region"] == "EU"]
+    us_items = us_live + [dict(d) for d in US_EU_BASELINE if d["region"] == "US"]
+    eu_items = eu_live + [dict(d) for d in US_EU_BASELINE if d["region"] == "EU"]
 
     print(f"Collected -> VN: {len(vn_items)}, US live: {len(us_live)} (+baseline), EU live: {len(eu_live)} (+baseline)")
 
@@ -519,13 +582,16 @@ def main():
             if cat_pool:
                 final_deals.extend(rate_bucket_with_gemini(client, region, cat, cat_pool))
 
+    # Automatically populate real product photos for any US/EU items missing one
+    resolve_missing_images(final_deals, vn_items)
+
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "deals": final_deals,
     }
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(final_deals)} total deals across VN, US, and EU.")
+    print(f"Saved {len(final_deals)} total deals with images across VN, US, and EU.")
 
 
 if __name__ == "__main__":
