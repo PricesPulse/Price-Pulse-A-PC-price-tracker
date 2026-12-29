@@ -1,3 +1,6 @@
+const RAW_DEALS_URL =
+  "https://raw.githubusercontent.com/bent11282023-creator/Price-Pulse-A-PC-price-tracker/main/data/deals.json";
+
 const CURRENCY_CONFIG = {
   VN: { locale: "vi-VN", currency: "VND", maxDigits: 0 },
   SG: { locale: "en-SG", currency: "SGD", maxDigits: 2 },
@@ -52,7 +55,8 @@ function formatMoney(amount, region) {
 
 async function loadDeals() {
   try {
-    const res = await fetch(`./data/deals.json?t=${Date.now()}`);
+    let res = await fetch(`${RAW_DEALS_URL}?t=${Date.now()}`);
+    if (!res.ok) res = await fetch(`./data/deals.json?t=${Date.now()}`);
     if (!res.ok) throw new Error("Failed to load deals.json");
     const payload = await res.json();
     allDeals = payload.deals || [];
