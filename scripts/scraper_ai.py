@@ -5,7 +5,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
 import requests
 from bs4 import BeautifulSoup
 from google import genai
@@ -13,9 +13,11 @@ from google.genai import types
 
 DATA_PATH = Path("data/deals.json")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
+    "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
 }
-TOP_PER_CATEGORY = 20
+TOP_PER_CATEGORY = 24
 
 # Fair-rated Shopee VN monitor picks (includes Dual-Mode, Budget OLED, and 300Hz+ steals)
 VN_SHOPEE_FEATURED = [
@@ -140,19 +142,44 @@ VN_SHOPEE_FEATURED = [
     },
 ]
 
+# JSON-capable Haravan / Sapo / Shopify feeds (automatically falls back to HTML if JSON is disabled)
 STOREFRONT_FEEDS = [
-    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
-    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 4},
+    # Vietnam - GearVN (Haravan Enterprise -> JSON or HTML fallback)
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "ram-pc", "cat": "memory", "pages": 2},
-    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "laptop", "cat": "laptop", "pages": 4},
-    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "all", "cat": "auto", "pages": 5},
-    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 4},
-    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "laptop-gaming", "cat": "laptop", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "laptop", "cat": "laptop", "pages": 3},
+
+    # Vietnam - TinHocNgoiSao (Haravan)
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
-    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 6},
-    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "all", "cat": "auto", "pages": 5},
-    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 5},
+    {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 4},
+
+    # Vietnam - MemoryZone (Sapo -> specific handles + all + HTML fallback)
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "man-hinh", "cat": "monitor", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "o-cung-ssd", "cat": "memory", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "ram-pc", "cat": "memory", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "laptop", "cat": "laptop", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "all", "cat": "auto", "pages": 4},
+
+    # Vietnam - HangChinhHieu (Haravan) & Playzone (Haravan)
+    {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "laptop", "cat": "laptop", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "all", "cat": "auto", "pages": 4},
+    {"region": "VN", "min_price": 300_000, "store": "Playzone", "base": "https://playzone.vn", "slug": "man-hinh-gaming", "cat": "monitor", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "Playzone", "base": "https://playzone.vn", "slug": "all", "cat": "auto", "pages": 3},
+
+    # Vietnam - Xgear (Magento 2 since Dec 2026 -> HTML scraper handles these automatically)
+    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "laptop-gaming", "cat": "laptop", "pages": 3},
+    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "man-hinh", "cat": "monitor", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "vga", "cat": "gpu", "pages": 2},
+    {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "all", "cat": "auto", "pages": 3},
+
+    # Other Regions
     {"region": "PH", "min_price": 1_500, "store": "DataBlitz", "base": "https://ecommerce.datablitz.com.ph", "slug": "all", "cat": "auto", "pages": 6},
     {"region": "PH", "min_price": 1_500, "store": "PC Express", "base": "https://pcx.com.ph", "slug": "all", "cat": "auto", "pages": 5},
     {"region": "PH", "min_price": 1_500, "store": "DynaQuest PC", "base": "https://dynaquestpc.com", "slug": "all", "cat": "auto", "pages": 5},
@@ -162,6 +189,7 @@ STOREFRONT_FEEDS = [
 ]
 
 WOO_FEEDS = [
+    {"region": "VN", "min_price": 300_000, "store": "TanDoanh", "base": "https://tandoanh.vn", "pages": 4},
     {"region": "IN", "min_price": 2_500, "store": "PrimeABGB", "base": "https://www.primeabgb.com", "pages": 3},
     {"region": "MY", "min_price": 120, "store": "IdealTech", "base": "https://idealtech.com.my", "pages": 3},
 ]
@@ -199,6 +227,16 @@ def to_float(val):
         return 0.0
 
 
+def parse_vnd_prices(text):
+    """Extract plausible VND prices like '4.690.000₫' or '12,310,000 đ' from HTML text."""
+    nums = []
+    for m in re.findall(r"(\d{1,3}(?:[.,]\d{3})+)\s*(?:₫|đ|vnd)?", (text or "").lower()):
+        val = int(re.sub(r"[.,]", "", m))
+        if 300_000 <= val <= 300_000_000:
+            nums.append(val)
+    return sorted(set(nums))
+
+
 def detect_condition(text):
     t = (text or "").lower()
     if any(k in t for k in ["refurb", "reconditioned", "open box", "open-box", "renewed", "官翻", "翻新", "准新"]):
@@ -219,7 +257,8 @@ def detect_mode_and_cat(title, default_cat="auto"):
         "aio ", "cooler", "mousepad", "mouse pad", "ốp lưng", "cường lực", "miếng dán",
         "screen protector", "charger", "sạc ", "power bank", "dự phòng", "dock", "sleeve",
         "football manager", "gift card", "prebuilt", "desktop pc", "gaming pc", "mini pc",
-        "tiny pc", "all-in-one", "bộ pc", "bộ máy", "máy bộ", "pc gaming",
+        "tiny pc", "all-in-one", "bộ pc", "bộ máy", "máy bộ", "pc gaming", "nguồn máy tính",
+        "case máy tính", "bàn di chuột", "quạt máy tính",
         "手机壳", "钢化膜", "贴膜", "数据线", "充电器", "充电宝", "支架", "背包", "鼠标垫", "整机", "台式机"
     ]
     if any(b in t for b in bad_words) or re.search(r"^(pc |bộ pc|bộ máy|máy bộ|máy chủ|combo )", t):
@@ -245,6 +284,7 @@ def detect_mode_and_cat(title, default_cat="auto"):
         "vivobook", "rog zephyrus", "rog strix", "tuf gaming a1", "tuf gaming f1",
         "nitro 5", "nitro v", "lenovo loq", "legion 5", "legion 7", "victus", "hp omen",
         "msi katana", "msi cyborg", "razer blade", "swift go", "acer predator",
+        "proart p1", "expertbook", "aspire", "modern 1", "prestige 1",
         "笔记本", "游戏本", "拯救者", "天选", "机械革命"
     ]):
         return "mobile", "laptop"
@@ -270,11 +310,13 @@ def base_score(price, compare):
     return discount_pct, round(min(9.2, 6.5 + (discount_pct * 0.12)), 1)
 
 
-def fix_img_url(img_url):
+def fix_img_url(img_url, base=""):
     if not img_url:
         return ""
     if img_url.startswith("//"):
         return "https:" + img_url
+    if img_url.startswith("/") and base:
+        return base.rstrip("/") + img_url
     if img_url.startswith("http://"):
         return "https://" + img_url[len("http://"):]
     return img_url
@@ -365,61 +407,235 @@ def resolve_missing_images(deals):
     print(f"Image resolver ran {lookups} Bing lookups for missing product photos.")
 
 
+def fetch_html_catalog(src, seen):
+    """Fallback HTML scraper for Haravan Enterprise (GearVN), Sapo (MemoryZone), and Magento 2 (Xgear)."""
+    reg = src["region"]
+    found = []
+    if reg != "VN":
+        return found
+
+    card_selectors = (
+        ".product-loop, .pro-loop, .product-block, .product-box, "
+        ".item_product_main, li.product-item, .product-item-info, .product-card, .product-item"
+    )
+
+    for page in range(1, min(src["pages"], 3) + 1):
+        html_url = f"{src['base']}/collections/{src['slug']}?page={page}"
+        try:
+            resp = requests.get(html_url, headers=HEADERS, timeout=15)
+            if resp.status_code != 200 or "<html" not in resp.text.lower():
+                break
+
+            soup = BeautifulSoup(resp.text, "html.parser")
+            cards = soup.select(card_selectors)
+            if not cards:
+                # Try JSON-LD ItemList fallback if HTML cards use custom class names
+                for script in soup.select('script[type="application/ld+json"]'):
+                    try:
+                        ld = json.loads(script.string or "{}")
+                        items = ld.get("itemListElement") or []
+                        for el in items:
+                            prod = el.get("item") if isinstance(el, dict) and "item" in el else el
+                            if not isinstance(prod, dict):
+                                continue
+                            title = (prod.get("name") or "").strip()
+                            offers = prod.get("offers") or {}
+                            if isinstance(offers, list):
+                                offers = offers[0] if offers else {}
+                            price = to_float(offers.get("price"))
+                            prod_url = urljoin(src["base"], prod.get("url") or "")
+                            if not title or price < src["min_price"]:
+                                continue
+                            mode, cat = detect_mode_and_cat(title, src["cat"])
+                            if not cat:
+                                continue
+                            key = (reg, src["store"], title.lower())
+                            if key in seen:
+                                continue
+                            seen.add(key)
+                            img = prod.get("image") or ""
+                            if isinstance(img, list):
+                                img = img[0] if img else ""
+                            found.append({
+                                "id": f"{reg.lower()}-{src['store'].lower()}-{cat}-{abs(hash(prod_url or title)) % 1000000}",
+                                "region": reg,
+                                "mode": mode,
+                                "store": src["store"],
+                                "category": cat,
+                                "condition": detect_condition(title),
+                                "title": title,
+                                "price": int(round(price)),
+                                "original_price": 0,
+                                "discount_pct": 0,
+                                "specs": [],
+                                "value_score": 6.5,
+                                "ai_verdict": f"Listed at {src['store']}.",
+                                "image": fix_img_url(img, src["base"]),
+                                "url": prod_url or html_url,
+                            })
+                    except Exception:
+                        pass
+                break
+
+            page_added = 0
+            for card in cards:
+                link_el = (
+                    card.select_one("a.product-item-link")
+                    or card.select_one("h3 a, h2 a, h4 a")
+                    or card.select_one('a[href*="/products/"]')
+                    or card.select_one("a[title]")
+                    or card.select_one("a[href]")
+                )
+                if not link_el:
+                    continue
+
+                title = (link_el.get("title") or link_el.get_text(" ", strip=True) or "").strip()
+                if len(title) < 6:
+                    img_alt = card.select_one("img[alt]")
+                    if img_alt:
+                        title = (img_alt.get("alt") or "").strip()
+                if len(title) < 6:
+                    continue
+
+                mode, cat = detect_mode_and_cat(title, src["cat"])
+                if not cat:
+                    continue
+
+                prices = parse_vnd_prices(card.get_text(" ", strip=True))
+                if not prices:
+                    continue
+                price = prices[0]
+                compare = prices[-1] if len(prices) > 1 and prices[-1] > price and prices[-1] < price * 2.5 else 0
+
+                key = (reg, src["store"], title.lower())
+                if key in seen:
+                    continue
+                seen.add(key)
+
+                img_el = card.select_one("img")
+                img_url = ""
+                if img_el:
+                    img_url = (
+                        img_el.get("data-src")
+                        or img_el.get("data-original")
+                        or img_el.get("data-lazyload")
+                        or img_el.get("src")
+                        or ""
+                    )
+
+                href = urljoin(src["base"], link_el.get("href") or html_url)
+                discount_pct, score = base_score(price, compare)
+                found.append({
+                    "id": f"{reg.lower()}-{src['store'].lower().replace(' ', '')}-{cat}-{abs(hash(href)) % 1000000}",
+                    "region": reg,
+                    "mode": mode,
+                    "store": src["store"],
+                    "category": cat,
+                    "condition": detect_condition(title),
+                    "title": title,
+                    "price": int(round(price)),
+                    "original_price": int(round(compare)) if compare > price else 0,
+                    "discount_pct": discount_pct,
+                    "specs": [],
+                    "value_score": score,
+                    "ai_verdict": f"{discount_pct}% off at {src['store']}." if discount_pct > 0 else f"Listed at {src['store']}.",
+                    "image": fix_img_url(img_url, src["base"]),
+                    "url": href,
+                })
+                page_added += 1
+
+            if page_added == 0 and not cards:
+                break
+        except Exception as e:
+            print(f"HTML fallback error {html_url}: {e}")
+            break
+
+    return found
+
+
 def fetch_storefront_feeds():
     by_region = {}
     seen = set()
+    store_counts = {}
+
     for src in STOREFRONT_FEEDS:
         reg = src["region"]
-        for page in range(1, src["pages"] + 1):
-            url = f"{src['base']}/collections/{src['slug']}/products.json?limit=50&page={page}"
-            if src["slug"] == "all" and reg in ("PH", "IN", "NZ"):
-                url = f"{src['base']}/products.json?limit=50&page={page}"
-            try:
-                resp = requests.get(url, headers=HEADERS, timeout=15)
-                if resp.status_code != 200 or "application/json" not in resp.headers.get("Content-Type", ""):
-                    break
-                products = resp.json().get("products", [])
-                if not products:
-                    break
-                for p in products:
-                    title = (p.get("title") or "").strip()
-                    mode, cat = detect_mode_and_cat(title, src["cat"])
-                    if not cat:
-                        continue
-                    variants = p.get("variants") or []
-                    if not variants or variants[0].get("available") is False:
-                        continue
-                    price = to_float(variants[0].get("price"))
-                    compare = to_float(variants[0].get("compare_at_price"))
-                    if price < src["min_price"]:
-                        continue
-                    key = (reg, src["store"], title.lower())
-                    if key in seen:
-                        continue
-                    seen.add(key)
+        got_json_for_src = False
 
-                    discount_pct, score = base_score(price, compare)
-                    images = p.get("images") or []
-                    by_region.setdefault(reg, []).append({
-                        "id": f"{reg.lower()}-{src['store'].lower().replace(' ', '')}-{cat}-{p.get('id')}",
-                        "region": reg,
-                        "mode": mode,
-                        "store": src["store"],
-                        "category": cat,
-                        "condition": detect_condition(title),
-                        "title": title,
-                        "price": round(price, 2) if reg == "NZ" else int(round(price)),
-                        "original_price": (round(compare, 2) if reg == "NZ" else int(round(compare))) if compare > price else 0,
-                        "discount_pct": discount_pct,
-                        "specs": [],
-                        "value_score": score,
-                        "ai_verdict": f"{discount_pct}% off at {src['store']}." if discount_pct > 0 else f"Listed at {src['store']}.",
-                        "image": fix_img_url(images[0].get("src", "") if images else ""),
-                        "url": build_product_url(src["base"], p, title),
-                    })
-            except Exception as e:
-                print(f"Storefront error {url}: {e}")
+        for page in range(1, src["pages"] + 1):
+            urls_to_try = [f"{src['base']}/collections/{src['slug']}/products.json?limit=50&page={page}"]
+            if src["slug"] == "all":
+                urls_to_try.append(f"{src['base']}/products.json?limit=50&page={page}")
+
+            products = None
+            for url in urls_to_try:
+                try:
+                    resp = requests.get(url, headers=HEADERS, timeout=15)
+                    if resp.status_code != 200:
+                        continue
+                    data = resp.json()
+                    if isinstance(data, dict) and isinstance(data.get("products"), list):
+                        products = data["products"]
+                        got_json_for_src = True
+                        break
+                except Exception:
+                    continue
+
+            if not products:
                 break
+
+            for p in products:
+                title = (p.get("title") or "").strip()
+                mode, cat = detect_mode_and_cat(title, src["cat"])
+                if not cat:
+                    continue
+                variants = p.get("variants") or []
+                if not variants or variants[0].get("available") is False:
+                    continue
+                price = to_float(variants[0].get("price"))
+                compare = to_float(variants[0].get("compare_at_price"))
+                if price < src["min_price"]:
+                    continue
+                key = (reg, src["store"], title.lower())
+                if key in seen:
+                    continue
+                seen.add(key)
+
+                discount_pct, score = base_score(price, compare)
+                images = p.get("images") or []
+                img_src = ""
+                if images:
+                    img_src = images[0].get("src", "") if isinstance(images[0], dict) else str(images[0])
+                elif isinstance(p.get("image"), dict):
+                    img_src = p["image"].get("src", "")
+
+                by_region.setdefault(reg, []).append({
+                    "id": f"{reg.lower()}-{src['store'].lower().replace(' ', '')}-{cat}-{p.get('id')}",
+                    "region": reg,
+                    "mode": mode,
+                    "store": src["store"],
+                    "category": cat,
+                    "condition": detect_condition(title),
+                    "title": title,
+                    "price": round(price, 2) if reg == "NZ" else int(round(price)),
+                    "original_price": (round(compare, 2) if reg == "NZ" else int(round(compare))) if compare > price else 0,
+                    "discount_pct": discount_pct,
+                    "specs": [],
+                    "value_score": score,
+                    "ai_verdict": f"{discount_pct}% off at {src['store']}." if discount_pct > 0 else f"Listed at {src['store']}.",
+                    "image": fix_img_url(img_src, src["base"]),
+                    "url": build_product_url(src["base"], p, title),
+                })
+                store_counts[(reg, src["store"])] = store_counts.get((reg, src["store"]), 0) + 1
+
+        if not got_json_for_src and reg == "VN":
+            html_items = fetch_html_catalog(src, seen)
+            if html_items:
+                by_region.setdefault(reg, []).extend(html_items)
+                store_counts[(reg, src["store"])] = store_counts.get((reg, src["store"]), 0) + len(html_items)
+
+    for (reg, store), cnt in sorted(store_counts.items()):
+        print(f"Storefront [{reg}] {store}: {cnt} items")
     return by_region
 
 
@@ -428,11 +644,12 @@ def fetch_woo_feeds():
     seen = set()
     for src in WOO_FEEDS:
         reg = src["region"]
+        added = 0
         for page in range(1, src["pages"] + 1):
             url = f"{src['base']}/wp-json/wc/store/products?per_page=50&page={page}"
             try:
                 resp = requests.get(url, headers=HEADERS, timeout=15)
-                if resp.status_code != 200 or "application/json" not in resp.headers.get("Content-Type", ""):
+                if resp.status_code != 200:
                     break
                 products = resp.json()
                 if not isinstance(products, list) or not products:
@@ -471,12 +688,14 @@ def fetch_woo_feeds():
                         "specs": [],
                         "value_score": score,
                         "ai_verdict": f"{discount_pct}% off at {src['store']}." if discount_pct > 0 else f"Listed at {src['store']}.",
-                        "image": fix_img_url(images[0].get("src", "") if images else ""),
+                        "image": fix_img_url(images[0].get("src", "") if images else "", src["base"]),
                         "url": p.get("permalink") or src["base"],
                     })
+                    added += 1
             except Exception as e:
                 print(f"WooCommerce error {url}: {e}")
                 break
+        print(f"WooCommerce [{reg}] {src['store']}: {added} items")
     return by_region
 
 
@@ -636,10 +855,31 @@ def fetch_cn_smzdm():
     return items
 
 
+def diversify_by_store(items, limit=40):
+    """Round-robin across stores so one store's fake discounts cannot crowd out all other stores."""
+    by_store = {}
+    for item in items:
+        by_store.setdefault(item["store"], []).append(item)
+    for store_items in by_store.values():
+        store_items.sort(key=lambda x: (x["discount_pct"], x["value_score"]), reverse=True)
+
+    picked = []
+    store_names = sorted(by_store.keys())
+    idx = 0
+    while len(picked) < limit and any(idx < len(by_store[s]) for s in store_names):
+        for s in store_names:
+            if idx < len(by_store[s]):
+                picked.append(by_store[s][idx])
+                if len(picked) >= limit:
+                    break
+        idx += 1
+    return picked
+
+
 def rate_bucket_with_gemini(client, region, category, items):
     if not items:
         return []
-    candidates = sorted(items, key=lambda x: (x["discount_pct"], x["value_score"]), reverse=True)[:40]
+    candidates = diversify_by_store(items, limit=40)
     needs_ai = [d for d in candidates if not d.get("specs")]
 
     if client and needs_ai:
@@ -690,7 +930,9 @@ def rate_bucket_with_gemini(client, region, category, items):
         except Exception as e:
             print(f"Gemini failed for {region}/{category}: {e}")
 
-    return sorted(candidates, key=lambda x: x["value_score"], reverse=True)[:TOP_PER_CATEGORY]
+    # Preserve store diversity in the final TOP_PER_CATEGORY slice too
+    top_balanced = diversify_by_store(candidates, limit=TOP_PER_CATEGORY)
+    return sorted(top_balanced, key=lambda x: x["value_score"], reverse=True)
 
 
 def main():
