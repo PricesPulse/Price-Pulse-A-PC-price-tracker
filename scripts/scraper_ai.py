@@ -12,6 +12,7 @@ from google import genai
 from google.genai import types
 
 DATA_PATH = Path("data/deals.json")
+CF_WORKER_URL = "https://worker.bent11282023.workers.dev/"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
@@ -19,19 +20,25 @@ HEADERS = {
 }
 TOP_PER_CATEGORY = 24
 
-# Fair-rated Shopee VN monitor picks (includes Dual-Mode, Budget OLED, and 300Hz+ steals)
+# Fair-rated Shopee VN picks across Monitors, Tray CPUs, and Phones
 VN_SHOPEE_FEATURED = [
+    # --- Monitors ---
+    {
+        "id": "vn-shopee-aoc-q27g41zdp",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
+        "title": "Màn Hình Gaming OLED AOC Q27G41ZDP (26.5\" / 2K QHD / WOLED / 240Hz / 0.03ms)",
+        "price": 10990000, "original_price": 15990000, "discount_pct": 31,
+        "specs": ["26.5\" WOLED", "2K QHD", "240Hz", "Official 3Y BH"],
+        "value_score": 9.5,
+        "ai_verdict": "Cheapest branded 2K 240Hz OLED in Vietnam with official 3-year warranty.",
+        "image": "https://laptopworld.vn/media/product/250_27865_m__n_h__nh_gaming_aoc_25g50z___1_.jpg",
+        "url": "https://shopee.vn/search?keyword=AOC%20Q27G41ZDP",
+    },
     {
         "id": "vn-shopee-aoc-25g50z",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình Gaming AOC 25G50Z (24.5\" / FHD / Fast IPS / 260Hz-300Hz OC / 0.3ms)",
-        "price": 2929000,
-        "original_price": 3675000,
-        "discount_pct": 20,
+        "price": 2929000, "original_price": 3675000, "discount_pct": 20,
         "specs": ["24.5\" Fast IPS", "300Hz OC", "0.3ms", "Official 3Y BH"],
         "value_score": 9.4,
         "ai_verdict": "Top esports pick under 3M VND—300Hz OC Fast IPS with official AOC warranty.",
@@ -39,33 +46,43 @@ VN_SHOPEE_FEATURED = [
         "url": "https://shopee.vn/search?keyword=AOC%2025G50Z",
     },
     {
-        "id": "vn-shopee-aoc-q27g41zdp",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
-        "title": "Màn Hình Gaming OLED AOC Q27G41ZDP (26.5\" / 2K QHD / WOLED / 240Hz / 0.03ms)",
-        "price": 10990000,
-        "original_price": 15990000,
-        "discount_pct": 31,
-        "specs": ["26.5\" WOLED", "2K QHD", "240Hz", "Cheap OLED"],
-        "value_score": 9.5,
-        "ai_verdict": "Cheapest branded 2K 240Hz OLED in Vietnam with official 3-year warranty.",
-        "image": "https://laptopworld.vn/media/product/250_27865_m__n_h__nh_gaming_aoc_25g50z___1_.jpg",
-        "url": "https://shopee.vn/search?keyword=AOC%20Q27G41ZDP",
+        "id": "vn-shopee-ktc-m27t6s",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
+        "title": "Màn Hình QD-MiniLED KTC M27T6S (27\" / 2K QHD / 200Hz / HDR1000 / BH 24T)",
+        "price": 6499000, "original_price": 7990000, "discount_pct": 19,
+        "specs": ["27\" QD-MiniLED", "2K QHD", "200Hz", "HDR1000"],
+        "value_score": 9.2,
+        "ai_verdict": "True local-dimming HDR1000 Mini-LED 2K 200Hz near 6.5M—OLED-like contrast.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muu5jwceaxvta8",
+        "url": "https://shopee.vn/search?keyword=KTC%20M27T6S",
+    },
+    {
+        "id": "vn-shopee-ktc-m27e6s",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
+        "title": "Màn Hình Mini-LED KTC M27E6S (27\" / 2K QHD / 275Hz / 1152 Zones / HDR1000)",
+        "price": 7499000, "original_price": 8990000, "discount_pct": 17,
+        "specs": ["27\" Mini-LED", "1152 Zones", "275Hz", "HDR1000"],
+        "value_score": 9.2,
+        "ai_verdict": "1152-zone Mini-LED + 275Hz 2K speed for 7.5M VND with 24-month warranty.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwqvcvo68b2o05",
+        "url": "https://shopee.vn/search?keyword=KTC%20M27E6S",
+    },
+    {
+        "id": "vn-shopee-xiaomi-gpro27i",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
+        "title": "Màn Hình Gaming Mini-LED Xiaomi G Pro 27i (27\" / 2K / Fast IPS / 180Hz / HDR1000)",
+        "price": 7490000, "original_price": 9613000, "discount_pct": 22,
+        "specs": ["27\" Mini-LED", "1152 Zones", "180Hz", "Official 3Y BH"],
+        "value_score": 9.1,
+        "ai_verdict": "Official Xiaomi 3-year warranty 1152-zone Mini-LED HDR1000 display.",
+        "image": "https://bizweb.dktcdn.net/thumb/1024x1024/100/443/218/products/man-hinh-gaming-mini-led-xiaomi-g-pro-27i-27inch-qhd-180hz-h-1.jpg?v=1795591824790",
+        "url": "https://shopee.vn/search?keyword=Xiaomi%20G%20Pro%2027i",
     },
     {
         "id": "vn-shopee-tuoshuo-al328uf",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình TuoShuo AL328UF (32\" / Dual-Mode 4K 160Hz - FHD 320Hz / Fast IPS / HDMI 2.1)",
-        "price": 4690000,
-        "original_price": 5800000,
-        "discount_pct": 19,
+        "price": 4690000, "original_price": 5800000, "discount_pct": 19,
         "specs": ["32\" Fast IPS", "Dual-Mode", "4K 160Hz / 320Hz", "Shop BH"],
         "value_score": 9.0,
         "ai_verdict": "Wild budget Dual-Mode 4K 160Hz / FHD 320Hz panel under 5M, docked slightly for shop warranty.",
@@ -73,16 +90,21 @@ VN_SHOPEE_FEATURED = [
         "url": "https://shopee.vn/search?keyword=TuoShuo%20AL328UF",
     },
     {
+        "id": "vn-shopee-xiaomi-g27i",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
+        "title": "Màn Hình Gaming Xiaomi G27i 2026 (27\" / FHD / Fast IPS / 200Hz / 1ms / Chính Hãng)",
+        "price": 2890000, "original_price": 3670000, "discount_pct": 21,
+        "specs": ["27\" Fast IPS", "200Hz", "1ms GtG", "Official 3Y BH"],
+        "value_score": 8.9,
+        "ai_verdict": "Reliable 27\" 200Hz Fast IPS from Xiaomi Mall with 3-year official warranty.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mg4oadkbw8wecf",
+        "url": "https://shopee.vn/search?keyword=Xiaomi%20G27i%202026",
+    },
+    {
         "id": "vn-shopee-tuoshuo-al276qa",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình Gaming TuoShuo AL276QA (27\" / 2K QHD / LG Nano IPS / 200Hz / HDR400)",
-        "price": 3300000,
-        "original_price": 4000000,
-        "discount_pct": 18,
+        "price": 3300000, "original_price": 4000000, "discount_pct": 18,
         "specs": ["27\" LG Nano IPS", "2K QHD", "200Hz", "1Y Shop BH"],
         "value_score": 8.8,
         "ai_verdict": "Unbeatable 2K 200Hz LG panel under 3.8M, though warranty is 1-year shop-only.",
@@ -91,15 +113,9 @@ VN_SHOPEE_FEATURED = [
     },
     {
         "id": "vn-shopee-hongxia-u280pro",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình 4K HONGXIA U280-Pro (28\" / 4K UHD / Fast IPS / 144Hz / HDMI 2.1)",
-        "price": 3990000,
-        "original_price": 4700000,
-        "discount_pct": 15,
+        "price": 3990000, "original_price": 4700000, "discount_pct": 15,
         "specs": ["28\" Fast IPS", "4K 144Hz", "HDMI 2.1", "Shop BH Risk"],
         "value_score": 8.5,
         "ai_verdict": "Wild 4K 144Hz specs near 4M VND, balanced by panel QC and shop-warranty risk.",
@@ -108,15 +124,9 @@ VN_SHOPEE_FEATURED = [
     },
     {
         "id": "vn-shopee-tuoshuo-al258f",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình Gaming TuoShuo AL258F (24.5\" / FHD / Fast IPS / 310Hz / HDR400)",
-        "price": 3090000,
-        "original_price": 3800000,
-        "discount_pct": 19,
+        "price": 3090000, "original_price": 3800000, "discount_pct": 19,
         "specs": ["24.5\" Fast IPS", "310Hz", "HDR400", "Shop BH"],
         "value_score": 8.4,
         "ai_verdict": "Fast 310Hz panel, though AOC 25G50Z is slightly cheaper with official warranty.",
@@ -125,26 +135,110 @@ VN_SHOPEE_FEATURED = [
     },
     {
         "id": "vn-shopee-hongxia-ak269pro",
-        "region": "VN",
-        "mode": "pc",
-        "store": "Shopee",
-        "category": "monitor",
-        "condition": "new",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "monitor", "condition": "new",
         "title": "Màn Hình Gaming HONGXIA AK269-Pro (25\" / FHD / Nano-IPS / 310Hz / 0.5ms)",
-        "price": 3755000,
-        "original_price": 4300000,
-        "discount_pct": 13,
+        "price": 3755000, "original_price": 4300000, "discount_pct": 13,
         "specs": ["25\" Nano IPS", "310Hz", "XG259CMS Panel", "Shop BH"],
         "value_score": 8.2,
         "ai_verdict": "Uses ROG XG259CMS 310Hz panel, but priced noticeably above AOC 25G50Z with shop warranty.",
         "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnyzdkzaozkca",
         "url": "https://shopee.vn/search?keyword=HONGXIA%20AK269-Pro",
     },
+    # --- Tray CPUs (Shopee VN Steals) ---
+    {
+        "id": "vn-shopee-cpu-7500f",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "cpu", "condition": "new",
+        "title": "CPU AMD Ryzen 5 7500F Tray New Chính Hãng (AM5 / 6C 12T / 5.0GHz / BH 36T)",
+        "price": 3680000, "original_price": 6285000, "discount_pct": 41,
+        "specs": ["AM5", "6C / 12T", "5.0 GHz", "36M BH"],
+        "value_score": 9.5,
+        "ai_verdict": "King of budget AM5 gaming CPUs on Shopee—huge 41% discount with 3-year warranty.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwb9vqwztnnl18",
+        "url": "https://shopee.vn/search?keyword=Ryzen%205%207500F%20Tray",
+    },
+    {
+        "id": "vn-shopee-cpu-7800x3d",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "cpu", "condition": "new",
+        "title": "CPU AMD Ryzen 7 7800X3D Tray New (AM5 / 8C 16T / 3D V-Cache / BH 36T)",
+        "price": 8479000, "original_price": 12999000, "discount_pct": 35,
+        "specs": ["AM5", "8C / 16T", "3D V-Cache", "36M BH"],
+        "value_score": 9.4,
+        "ai_verdict": "Top-tier 3D V-Cache gaming chip well below boxed retail price.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mjazbpz8cyyp3b",
+        "url": "https://shopee.vn/search?keyword=Ryzen%207%207800X3D%20Tray",
+    },
+    {
+        "id": "vn-shopee-cpu-14600kf",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "cpu", "condition": "new",
+        "title": "CPU Intel Core i5-14600KF Tray New (LGA1700 / 14C 20T / 5.3GHz / BH 36T)",
+        "price": 5440000, "original_price": 10000000, "discount_pct": 46,
+        "specs": ["LGA1700", "14C / 20T", "5.3 GHz", "36M BH"],
+        "value_score": 9.1,
+        "ai_verdict": "Massive 46% drop on a fast 14-core gaming & editing CPU.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mjeiksbmhddu3a",
+        "url": "https://shopee.vn/search?keyword=Core%20i5%2014600KF%20Tray",
+    },
+    {
+        "id": "vn-shopee-cpu-14400f",
+        "region": "VN", "mode": "pc", "store": "Shopee", "category": "cpu", "condition": "new",
+        "title": "CPU Intel Core i5-14400F Tray New (LGA1700 / 10C 16T / 4.7GHz / BH 36T)",
+        "price": 3150000, "original_price": 4800000, "discount_pct": 34,
+        "specs": ["LGA1700", "10C / 16T", "4.7 GHz", "36M BH"],
+        "value_score": 9.0,
+        "ai_verdict": "Great entry Intel 10-core gaming value near 3.15M VND.",
+        "image": "https://down-vn.img.susercontent.com/file/sg-11134253-7ravc-mawuolfvud8wa9",
+        "url": "https://shopee.vn/search?keyword=Core%20i5%2014400F%20Tray",
+    },
+    # --- Phones (Shopee VN Steals) ---
+    {
+        "id": "vn-shopee-phone-s25u",
+        "region": "VN", "mode": "mobile", "store": "Shopee", "category": "phone", "condition": "new",
+        "title": "Samsung Galaxy S25 Ultra 12GB/256GB Chính Hãng (Shopee Voucher Deal)",
+        "price": 23798000, "original_price": 36990000, "discount_pct": 36,
+        "specs": ["Snapdragon 8", "AMOLED 120Hz", "12GB/256GB", "Official BH"],
+        "value_score": 9.4,
+        "ai_verdict": "Huge 36% Shopee flagship drop vs standard retail price.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mx2bohy46k9gfd",
+        "url": "https://shopee.vn/search?keyword=Galaxy%20S25%20Ultra",
+    },
+    {
+        "id": "vn-shopee-phone-pocox8pro",
+        "region": "VN", "mode": "mobile", "store": "Shopee", "category": "phone", "condition": "new",
+        "title": "Xiaomi POCO X8 PRO 5G (AMOLED 1.5K 120Hz / 6500mAh / Sạc Nhanh 100W)",
+        "price": 10990000, "original_price": 15999000, "discount_pct": 31,
+        "specs": ["AMOLED 1.5K", "120Hz", "6500mAh", "100W"],
+        "value_score": 9.2,
+        "ai_verdict": "Killer battery and 1.5K AMOLED gaming phone deal on Shopee.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msi5dflacs96ee",
+        "url": "https://shopee.vn/search?keyword=POCO%20X8%20PRO",
+    },
+    {
+        "id": "vn-shopee-phone-pocof8pro",
+        "region": "VN", "mode": "mobile", "store": "Shopee", "category": "phone", "condition": "new",
+        "title": "Xiaomi POCO F8 Pro 12GB/512GB (AMOLED 120Hz / 6210mAh / Chính Hãng)",
+        "price": 14970000, "original_price": 18990000, "discount_pct": 21,
+        "specs": ["Flagship Chip", "12GB/512GB", "AMOLED 120Hz", "6210mAh"],
+        "value_score": 8.9,
+        "ai_verdict": "High-storage 512GB gaming phone at 4M off retail.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwii8c1bgf7x21",
+        "url": "https://shopee.vn/search?keyword=POCO%20F8%20Pro",
+    },
+    {
+        "id": "vn-shopee-phone-redmik90",
+        "region": "VN", "mode": "mobile", "store": "Shopee", "category": "phone", "condition": "new",
+        "title": "Xiaomi Redmi K90 (Snapdragon 8 Elite / 7100mAh / Sạc Nhanh 100W)",
+        "price": 12089000, "original_price": 14500000, "discount_pct": 17,
+        "specs": ["Snapdragon 8 Elite", "7100mAh", "100W", "Gaming"],
+        "value_score": 9.1,
+        "ai_verdict": "Flagship Snapdragon 8 Elite power + 7100mAh battery around 12M VND.",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrlsgfj4zoqu8f",
+        "url": "https://shopee.vn/search?keyword=Redmi%20K90",
+    },
 ]
 
 # JSON-capable Haravan / Sapo / Shopify feeds (automatically falls back to HTML if JSON is disabled)
 STOREFRONT_FEEDS = [
-    # Vietnam - GearVN (Haravan Enterprise -> JSON or HTML fallback)
+    # Vietnam - GearVN
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "man-hinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
@@ -152,13 +246,13 @@ STOREFRONT_FEEDS = [
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "laptop-gaming", "cat": "laptop", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "GearVN", "base": "https://gearvn.com", "slug": "laptop", "cat": "laptop", "pages": 3},
 
-    # Vietnam - TinHocNgoiSao (Haravan)
+    # Vietnam - TinHocNgoiSao
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "cpu-bo-vi-xu-ly", "cat": "cpu", "pages": 2},
     {"region": "VN", "min_price": 300_000, "store": "TinHocNgoiSao", "base": "https://tinhocngoisao.com", "slug": "all", "cat": "auto", "pages": 4},
 
-    # Vietnam - MemoryZone (Sapo -> specific handles + all + HTML fallback)
+    # Vietnam - MemoryZone
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "vga-card-man-hinh", "cat": "gpu", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "man-hinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "o-cung-ssd", "cat": "memory", "pages": 3},
@@ -166,14 +260,14 @@ STOREFRONT_FEEDS = [
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "laptop", "cat": "laptop", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "MemoryZone", "base": "https://memoryzone.com.vn", "slug": "all", "cat": "auto", "pages": 4},
 
-    # Vietnam - HangChinhHieu (Haravan) & Playzone (Haravan)
+    # Vietnam - HangChinhHieu & Playzone
     {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "laptop", "cat": "laptop", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "man-hinh-may-tinh", "cat": "monitor", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "HangChinhHieu", "base": "https://hangchinhhieu.vn", "slug": "all", "cat": "auto", "pages": 4},
     {"region": "VN", "min_price": 300_000, "store": "Playzone", "base": "https://playzone.vn", "slug": "man-hinh-gaming", "cat": "monitor", "pages": 2},
     {"region": "VN", "min_price": 300_000, "store": "Playzone", "base": "https://playzone.vn", "slug": "all", "cat": "auto", "pages": 3},
 
-    # Vietnam - Xgear (Magento 2 since Dec 2026 -> HTML scraper handles these automatically)
+    # Vietnam - Xgear
     {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "laptop-gaming", "cat": "laptop", "pages": 3},
     {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "man-hinh", "cat": "monitor", "pages": 2},
     {"region": "VN", "min_price": 300_000, "store": "Xgear", "base": "https://xgear.net", "slug": "vga", "cat": "gpu", "pages": 2},
@@ -214,9 +308,10 @@ OZBARGAIN_FEEDS = [
     ("https://www.ozbargain.com.au/cat/gaming/feed", [("JB Hi-Fi", ["jb hi-fi", "jbhifi"]), ("EB Games", ["eb games"]), ("Amazon AU", ["amazon"]), ("Mwave", ["mwave"]), ("Scorptec", ["scorptec"])]),
 ]
 
-SMZDM_FEEDS = [
+CN_FEEDS = [
     "https://feed.smzdm.com/",
     "https://faxian.smzdm.com/feed",
+    "https://www.ithome.com/rss/",
 ]
 
 
@@ -225,6 +320,18 @@ def to_float(val):
         return float(val) if val not in (None, "", "null") else 0.0
     except (ValueError, TypeError):
         return 0.0
+
+
+def fetch_cn_url(url, timeout=14):
+    """Route China feeds through the user's Cloudflare Worker proxy first."""
+    try:
+        r = requests.get(f"{CF_WORKER_URL}?url={quote_plus(url)}", timeout=20)
+        if r.status_code == 200:
+            return r
+        print(f"Worker returned {r.status_code} for {url}, trying direct...")
+    except Exception as e:
+        print(f"Worker error for {url}: {e}")
+    return requests.get(url, headers=HEADERS, timeout=timeout)
 
 
 def parse_vnd_prices(text):
@@ -429,7 +536,6 @@ def fetch_html_catalog(src, seen):
             soup = BeautifulSoup(resp.text, "html.parser")
             cards = soup.select(card_selectors)
             if not cards:
-                # Try JSON-LD ItemList fallback if HTML cards use custom class names
                 for script in soup.select('script[type="application/ld+json"]'):
                     try:
                         ld = json.loads(script.string or "{}")
@@ -814,10 +920,11 @@ def fetch_cn_smzdm():
         ("Suning (苏宁)", ["苏宁", "suning"]),
         ("Xianyu (闲鱼)", ["闲鱼"]),
     ]
-    for feed_url in SMZDM_FEEDS:
+    for feed_url in CN_FEEDS:
         try:
-            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
+            resp = fetch_cn_url(feed_url, timeout=12)
             if resp.status_code != 200 or "<rss" not in resp.text.lower():
+                print(f"CN feed skipped ({resp.status_code}): {feed_url}")
                 continue
             root = ET.fromstring(resp.content)
             for entry in root.findall(".//item"):
@@ -832,7 +939,8 @@ def fetch_cn_smzdm():
                 if price < 100 or price > 30000 or title.lower() in seen:
                     continue
                 seen.add(title.lower())
-                store = match_store(title + " " + desc, cn_rules, "SMZDM (什么值得买)")
+                fallback = "IT之家 / JD" if "ithome.com" in feed_url else "SMZDM (什么值得买)"
+                store = match_store(title + " " + desc, cn_rules, fallback)
                 items.append({
                     "id": f"cn-zdm-{cat}-{abs(hash(link)) % 1000000}",
                     "region": "CN",
@@ -851,7 +959,7 @@ def fetch_cn_smzdm():
                     "url": link,
                 })
         except Exception as e:
-            print(f"SMZDM RSS error {feed_url}: {e}")
+            print(f"CN feed error {feed_url}: {e}")
     return items
 
 
@@ -861,7 +969,7 @@ def diversify_by_store(items, limit=40):
     for item in items:
         by_store.setdefault(item["store"], []).append(item)
     for store_items in by_store.values():
-        store_items.sort(key=lambda x: (x["discount_pct"], x["value_score"]), reverse=True)
+        store_items.sort(key=lambda x: (x["value_score"], x["discount_pct"]), reverse=True)
 
     picked = []
     store_names = sorted(by_store.keys())
@@ -930,9 +1038,12 @@ def rate_bucket_with_gemini(client, region, category, items):
         except Exception as e:
             print(f"Gemini failed for {region}/{category}: {e}")
 
-    # Preserve store diversity in the final TOP_PER_CATEGORY slice too
-    top_balanced = diversify_by_store(candidates, limit=TOP_PER_CATEGORY)
-    return sorted(top_balanced, key=lambda x: x["value_score"], reverse=True)
+    # Guarantee curated Shopee VN picks stay included alongside balanced top picks from every store
+    featured = [d for d in items if d["id"].startswith("vn-shopee-")]
+    featured_ids = {d["id"] for d in featured}
+    remaining_pool = [d for d in candidates if d["id"] not in featured_ids]
+    top_balanced = diversify_by_store(remaining_pool, limit=max(0, TOP_PER_CATEGORY - len(featured)))
+    return sorted(featured + top_balanced, key=lambda x: x["value_score"], reverse=True)
 
 
 def main():
